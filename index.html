@@ -85,6 +85,10 @@ h3{margin:0 0 10px;color:var(--nav);font-size:16px;font-weight:600}
   background:linear-gradient(135deg,#eff6ff 0%,#f0fdf4 100%);
   border:1px solid #bfdbfe;
 }
+.exam-card{
+  border-left:4px solid #2563eb;
+  background:#fcfdff;
+}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -203,6 +207,7 @@ const DEFAULT_FIREBASE_CONFIG = {
   appId: "1:511184028863:web:5acb757370fae3df12320a"
 };
 const DEFAULT_ROOM = "lop5_em_nam";
+const DEF_VERSION = 3;
 
 const $ = s => document.querySelector(s);
 const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -276,7 +281,7 @@ const mkL = (id, date, time, subject, topic, dur, obj) => ({
   src: '', links: [],
   plan: [], ws: '', hw: '', key: '', tn: '',
   un: '', fo: '', pa: '', mis: '', good: '', prob: '', rev: '', nxt: '',
-  gen: {}, up: {}, act: '', files: []
+  gen: {}, up: {}, act: '', files: [], defVer: DEF_VERSION
 });
 
 const seed = () => ({
@@ -296,91 +301,81 @@ const seed = () => ({
   ].map((a, i) => mkL('L' + (i + 1), ...a))
 });
 
-// Kho tài liệu chuẩn SGK Kết nối tri thức & Global Success 5 + Nguồn web + Đáp án chi tiết 100%
+// Kho tài liệu chuẩn SGK Kết nối tri thức & Global Success 5 — Tham khảo trực tiếp hệ thống đề & lời giải trên VietJack & Loigiaihay
 const DEF = {
   L1: {
     src: [
-      '• Toán: SGK Toán 5 Tập 1 (Kết nối tri thức) — Chủ đề 1 & 2: Ôn tập số tự nhiên, phân số, số thập phân.',
-      '• Tiếng Việt: SGK Tiếng Việt 5 Tập 1 (Kết nối tri thức) — Đọc thành tiếng & Từ loại (Danh từ, động từ, tính từ).',
-      '• Tiếng Anh: SGK Tiếng Anh 5 Global Success (Tập 1, Unit 1–5) & Học liệu điện tử NXB Giáo dục.',
-      '• Nguồn luyện tập mở rộng: Bộ đề khảo sát chất lượng Toán – Tiếng Việt lớp 5 trên VnDoc.com, OLM.vn và Hoclieu.vn.'
+      '• VietJack.com — Bộ đề khảo sát chất lượng đầu năm & giữa học kì 1 Lớp 5 (Toán, Tiếng Việt, Tiếng Anh).',
+      '• Loigiaihay.com — Hệ thống bài tập ôn tập & đề kiểm tra Lớp 5 (Kết nối tri thức & Global Success).',
+      '• SGK Toán 5 Tập 1 (KNTT) Chủ đề 1–2; SGK Tiếng Việt 5 Tập 1 (KNTT); SGK Tiếng Anh 5 Global Success (Unit 1–5).'
     ].join('\n'),
     links: [
-      ['Học liệu NXBGD (Hoclieu.vn)', 'https://hoclieu.vn'],
-      ['Đề khảo sát Lớp 5 (VnDoc)', 'https://vndoc.com/tai-lieu-hoc-tap-lop-5'],
-      ['Luyện tập Toán 5 (OLM)', 'https://olm.vn']
+      ['Đề thi Lớp 5 (VietJack)', 'https://vietjack.com/de-thi-lop-5/index.jsp'],
+      ['Đề thi & Giải bài tập 5 (Loigiaihay)', 'https://loigiaihay.com/lop-5.html'],
+      ['Toán 5 KNTT (VietJack)', 'https://vietjack.com/toan-5-kn/index.jsp']
     ],
     p: [
       ['0–10','Làm quen & tạo tâm lý','Giải thích đây là buổi tìm hiểu cách học để giúp con tiến bộ, không chấm điểm kém','Trò chuyện thoải mái, chia sẻ môn thích/sợ'],
-      ['10–45','Khảo sát Toán (30 phút)','Phát câu 1–7, quan sát cách nháp, không gợi ý đáp án, ghi lại lỗi sai','Tự làm bài ra giấy'],
+      ['10–45','Khảo sát Toán (30 phút)','Phát câu 1–6 (Trắc nghiệm + Tự luận), quan sát cách nháp, không gợi ý đáp án','Tự làm bài ra giấy'],
       ['45–55','Nghỉ giải lao','Cho bé uống nước, vận động nhẹ 10 phút','Thư giãn'],
-      ['55–85','Khảo sát Tiếng Việt (25 phút)','Nghe bé đọc thành tiếng đoạn văn, ghi lỗi phát âm; phát câu 8–12','Đọc to, trả lời miệng và viết'],
-      ['85–110','Khảo sát Tiếng Anh (20 phút)','Hỏi nhanh bảng chữ cái, số, màu sắc; phát câu 13–17','Trả lời và viết câu ngắn'],
+      ['55–85','Khảo sát Tiếng Việt (25 phút)','Nghe bé đọc thành tiếng đoạn văn, ghi lỗi phát âm; phát câu 7–10','Đọc to, trả lời miệng và viết'],
+      ['85–110','Khảo sát Tiếng Anh (20 phút)','Hỏi nhanh bảng chữ cái, số, màu sắc; phát câu 11–14','Trả lời và viết câu ngắn'],
       ['110–120','Tổng kết & khích lệ','Khen ngợi sự cố gắng của bé, ghi nhận lỗ hổng để chốt lộ trình','Nghe nhận xét']
     ],
     ws: [
-      'Tính: 4 536 + 2 879 = ?',
-      'Tính: 3 012 − 1 478 = ?',
-      'Tính: 245 × 6 = ? và 936 : 4 = ?',
-      'Viết phân số “ba phần tư”. So sánh 1/2 và 3/4 (điền dấu >, <, =).',
-      'Viết số thập phân gồm 4 đơn vị và 7 phần mười. So sánh 3,5 và 3,25.',
-      'Hình chữ nhật dài 8 cm, rộng 5 cm. Tính chu vi và diện tích.',
-      'Mẹ mua 3 kg gạo, mỗi kg 15 000 đồng, và 2 chai nước mắm, mỗi chai 12 000 đồng. Mẹ đưa 100 000 đồng. Hỏi mẹ được trả lại bao nhiêu tiền?',
-      'Đọc to đoạn văn cho gia sư nghe: “Sáng nay, em dậy sớm giúp mẹ quét sân. Gió mát, lá cây xào xạc. Em thấy lòng nhẹ nhàng và vui vẻ.”',
-      'Trả lời câu hỏi: Em đã làm gì vào buổi sáng? Vì sao em thấy vui?',
-      'Tìm danh từ, động từ, tính từ trong câu: “Chú mèo nhỏ nhảy lên bàn.”',
-      'Đặt một câu hoàn chỉnh có sử dụng từ “vui vẻ”.',
-      'Viết 3–4 câu giới thiệu một người bạn hoặc người thân của em.',
-      'Điền chữ cái còn thiếu: A, B, _, D, E, _, G, H, _, J.',
-      'Viết bằng tiếng Anh các số sau: 5, 12, 20.',
-      'Viết bằng tiếng Anh tên các màu: màu đỏ, màu xanh lá, màu vàng.',
-      'Điền am, is hoặc are: I ___ a student. She ___ my friend.',
-      'Viết 2–3 câu tiếng Anh giới thiệu tên, tuổi và lớp của em.'
+      '[Toán - Trắc nghiệm] Chữ số 7 trong số thập phân 25,478 có giá trị là:  A. 7   |   B. 7/10   |   C. 7/100   |   D. 7/1000',
+      '[Toán - Trắc nghiệm] Hỗn số 3 và 2/5 viết dưới dạng số thập phân là:  A. 3,2   |   B. 3,4   |   C. 3,25   |   D. 3,5',
+      '[Toán - Tự luận] Đặt tính rồi tính:  a) 4 536 + 2 879     b) 3 012 − 1 478',
+      '[Toán - Tự luận] Đặt tính rồi tính:  a) 24,5 × 6          b) 93,6 : 4',
+      '[Toán - Tự luận] So sánh:  a) 1/2 và 3/4     b) 3,5 và 3,25',
+      '[Toán - Giải toán] Một mảnh vườn hình chữ nhật có chiều dài 18 m, chiều rộng bằng 2/3 chiều dài. Tính chu vi và diện tích mảnh vườn đó.',
+      '[Tiếng Việt - Đọc thành tiếng] Đọc to đoạn văn sau cho gia sư nghe: “Mùa thu, bầu trời trong xanh và cao vút. Những đám mây trắng bồng bềnh trôi như những chiếc thuyền bông. Dưới sân trường, hàng phượng vĩ khẽ rung rinh trong làn gió heo may mát rượi.”',
+      '[Tiếng Việt - Đọc hiểu] Tìm 2 tính từ trong đoạn văn trên.',
+      '[Tiếng Việt - Luyện từ và câu] Xác định danh từ, động từ trong câu: “Những đám mây trắng bồng bềnh trôi.”',
+      '[Tiếng Việt - Viết đoạn] Viết 3–4 câu giới thiệu một người bạn thân của em ở lớp.',
+      '[Tiếng Anh - Trắc nghiệm] Odd one out (Chọn từ khác loại):  A. red   |   B. yellow   |   C. ruler   |   D. green',
+      '[Tiếng Anh - Trắc nghiệm] Choose the correct answer: I ___ in Class 5C and my best friend ___ Minh.  A. am / is   |   B. is / am   |   C. am / are   |   D. are / is',
+      '[Tiếng Anh - Sắp xếp câu] Reorder the words: ten / am / I / old / years / .',
+      '[Tiếng Anh - Viết] Viết 2–3 câu tiếng Anh giới thiệu tên, tuổi và lớp của em.'
     ].join('\n'),
     hw: [
-      'Tính: 2 345 + 1 678 = ?',
-      'Đọc to một đoạn bất kỳ trong sách Tiếng Việt 5 trong 5 phút, dùng bút chì đánh dấu chỗ đọc bị vấp.',
-      'Viết tên tiếng Anh của 5 đồ vật có trong cặp sách của em.'
+      '[Toán] Đặt tính rồi tính: 2 345 + 1 678 và 45,6 − 18,4.',
+      '[Tiếng Việt] Đọc to một bài tập đọc bất kỳ trong SGK Tiếng Việt 5 Tập 1 trong 5 phút, dùng bút chì đánh dấu từ đọc bị vấp.',
+      '[Tiếng Anh] Viết tên tiếng Anh của 5 đồ dùng học tập có trong cặp sách của em.'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: 4 536 + 2 879 = 7 415.',
-      '• Câu 2: 3 012 − 1 478 = 1 534.',
-      '• Câu 3: 245 × 6 = 1 470; 936 : 4 = 234.',
-      '• Câu 4: Phân số: 3/4. So sánh: 1/2 < 3/4 (vì 1/2 = 2/4 < 3/4).',
-      '• Câu 5: Số thập phân: 4,7. So sánh: 3,5 > 3,25 (so sánh hàng phần mười: 5 > 2).',
-      '• Câu 6: Chu vi hình chữ nhật = (8 + 5) × 2 = 26 cm; Diện tích = 8 × 5 = 40 cm².',
-      '• Câu 7: Tiền 3 kg gạo: 15 000 × 3 = 45 000 đồng. Tiền 2 chai nước mắm: 12 000 × 2 = 24 000 đồng. Tổng tiền mua: 45 000 + 24 000 = 69 000 đồng. Mẹ được trả lại: 100 000 − 69 000 = 31 000 đồng.',
-      '• Câu 8: Đánh giá tốc độ đọc (mục tiêu 90–100 tiếng/phút), phát âm rõ dấu thanh, ngắt nghỉ đúng dấu câu.',
-      '• Câu 9: Buổi sáng em dậy sớm giúp mẹ quét sân. Em thấy vui vì giúp đỡ được mẹ.',
-      '• Câu 10: Danh từ: mèo, bàn; Động từ: nhảy; Tính từ: nhỏ.',
-      '• Câu 11: Ví dụ: Hôm nay em được điểm tốt nên cảm thấy rất vui vẻ.',
-      '• Câu 12: Đoạn mẫu: Người bạn thân nhất của em ở lớp là Minh. Minh có dáng người cao gầy và nụ cười rất tươi. Bạn ấy học giỏi Toán và luôn giảng bài cho em mỗi khi gặp bài khó. Em rất quý mến Minh.',
-      '• Câu 13: Các chữ còn thiếu: C, F, I.',
-      '• Câu 14: 5 = five; 12 = twelve; 20 = twenty.',
-      '• Câu 15: màu đỏ = red; màu xanh lá = green; màu vàng = yellow.',
-      '• Câu 16: I am a student. She is my friend.',
-      '• Câu 17: Mẫu: Hello! My name is Nam. I am ten years old. I am in Class 5C.',
+      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI BÀI TẬP TRÊN LỚP (Chuẩn VietJack / Loigiaihay) ===',
+      '• Câu 1: Chọn C (7/100). Giải thích: Trong số 25,478, chữ số 7 đứng ở hàng phần trăm nên có giá trị là 7/100.',
+      '• Câu 2: Chọn B (3,4). Giải thích: 3 và 2/5 = 3 + 2/5 = 3 + 0,4 = 3,4.',
+      '• Câu 3: a) 4 536 + 2 879 = 7 415;   b) 3 012 − 1 478 = 1 534.',
+      '• Câu 4: a) 24,5 × 6 = 147;   b) 93,6 : 4 = 23,4.',
+      '• Câu 5: a) 1/2 < 3/4 (vì 1/2 = 2/4 < 3/4);   b) 3,5 > 3,25 (so sánh hàng phần mười: 5 > 2).',
+      '• Câu 6: Bài giải:\n  Chiều rộng mảnh vườn là: 18 × 2 : 3 = 12 (m)\n  Chu vi mảnh vườn là: (18 + 12) × 2 = 60 (m)\n  Diện tích mảnh vườn là: 18 × 12 = 216 (m²)\n  Đáp số: Chu vi: 60 m; Diện tích: 216 m².',
+      '• Câu 7: Đánh giá tốc độ đọc (mục tiêu 90–100 tiếng/phút), phát âm rõ dấu thanh, ngắt nghỉ đúng dấu phẩy, dấu chấm.',
+      '• Câu 8: Các tính từ trong đoạn văn: trong xanh, cao vút, trắng, bồng bềnh, mát rượi (học sinh nêu đúng 2 từ là đạt).',
+      '• Câu 9: Danh từ: đám mây; Động từ: trôi.',
+      '• Câu 10: Đoạn mẫu: Người bạn thân nhất của em ở lớp là Minh. Minh có dáng người cao gầy và nụ cười rất tươi. Bạn ấy học giỏi Toán và luôn giảng bài cho em mỗi khi gặp bài khó. Em rất quý mến Minh.',
+      '• Câu 11: Chọn C (ruler = thước kẻ là đồ dùng học tập; red, yellow, green là màu sắc).',
+      '• Câu 12: Chọn A (am / is). Chủ ngữ I đi với am; my best friend (số ít) đi với is.',
+      '• Câu 13: I am ten years old.',
+      '• Câu 14: Mẫu: Hello! My name is Nam. I am ten years old. I am in Class 5C.',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
-      '• Câu 1: 2 345 + 1 678 = 4 023.',
+      '• Câu 1: 2 345 + 1 678 = 4 023;   45,6 − 18,4 = 27,2.',
       '• Câu 2: Gia sư kiểm tra các từ được đánh dấu bút chì trong sách Tiếng Việt 5 để luyện phát âm.',
-      '• Câu 3: Gợi ý 5 đồ vật: pen (bút mực), pencil (bút chì), ruler (thước kẻ), notebook (vở), book (sách).'
+      '• Câu 3: Gợi ý 5 đồ dùng: pen (bút mực), pencil (bút chì), ruler (thước kẻ), notebook (vở), rubber/eraser (cục tẩy).'
     ].join('\n'),
-    tn: 'Mục tiêu quan trọng nhất của buổi 1 là tìm đúng chỗ hổng và tạo thiện cảm với bé. Tuyệt đối không chê bai khi bé làm sai; ghi chép kỹ các lỗi vào tab Điểm danh & Nhận xét.'
+    tn: 'Buổi 1 sử dụng cấu trúc khảo sát 3 môn chuẩn VietJack & Loigiaihay để đo chính xác nền tảng của con trước kỳ thi 18/12.'
   },
   L2: {
     src: [
-      '• SGK Toán 5 Tập 1 (Kết nối tri thức với cuộc sống) — Chủ đề 5: Một số hình phẳng. Chu vi và diện tích:',
-      '  - Bài 26: Hình tam giác. Diện tích hình tam giác.',
-      '  - Bài 27: Đường tròn. Chu vi và diện tích hình tròn.',
-      '  - Bài 28: Hình thang. Diện tích hình thang.',
-      '• Nguồn luyện tập thêm: Chuyên đề Hình học lớp 5 trên VnDoc.com, Loigiaihay.com và OLM.vn.'
+      '• VietJack.com — Chuyên đề & Bài tập Toán 5 Kết nối tri thức: Bài 26 (Hình tam giác), Bài 27 (Đường tròn, hình tròn), Bài 28 (Hình thang).',
+      '• Loigiaihay.com — Giải bài tập Toán 5 Tập 1 KNTT & Tuyển tập bài toán Hình học thi cuối học kì 1 Lớp 5.'
     ].join('\n'),
     links: [
+      ['Toán 5 KNTT (VietJack)', 'https://vietjack.com/toan-5-kn/index.jsp'],
       ['Giải Toán 5 KNTT (Loigiaihay)', 'https://loigiaihay.com/toan-lop-5-ket-noi-tri-thuc-c1736.html'],
-      ['Bài tập Hình học 5 (VnDoc)', 'https://vndoc.com/toan-lop-5'],
-      ['Luyện tập Hình phẳng (OLM)', 'https://olm.vn']
+      ['Bài tập Hình học 5 (VietJack)', 'https://vietjack.com/toan-5-kn/bai-26-hinh-tam-giac-dien-tich-hinh-tam-giac.jsp']
     ],
     p: [
       ['0–10','Khởi động','Hỏi lại công thức chu vi, diện tích hình chữ nhật; đố 2 phép nhân nhẩm nhanh','Trả lời miệng, tính nhanh'],
@@ -388,241 +383,224 @@ const DEF = {
       ['25–45','Diện tích hình tam giác','Cắt giấy hình chữ nhật theo đường chéo thành 2 tam giác; chốt S = đáy × chiều cao : 2','Quan sát, chỉ đúng đáy và chiều cao'],
       ['45–60','Diện tích hình thang','Chỉ hai đáy song song và chiều cao; chốt S = (đáy lớn + đáy bé) × chiều cao : 2','Xác định đáy lớn, đáy bé, chiều cao'],
       ['60–70','Nghỉ giải lao','Cho bé đứng dậy vận động nhẹ','Thư giãn'],
-      ['70–90','Luyện tập có hướng dẫn','Giao câu 1–5; giới thiệu bán kính, đường kính hình tròn (d = r × 2)','Tự giải, đọc to công thức trước khi tính'],
-      ['90–110','Kiểm tra cuối buổi','Giao câu 6–7 làm độc lập trong 15 phút, chấm từng bước','Tự làm bài và tự soát đơn vị']
+      ['70–90','Luyện tập đề VietJack / Loigiaihay','Giao câu 1–5; nhấn mạnh bán kính, đường kính hình tròn (d = r × 2)','Tự giải, đọc to công thức trước khi tính'],
+      ['90–110','Bài toán thực tế & Kiểm tra','Giao câu 6–7 làm độc lập trong 15 phút, chấm từng bước','Tự làm bài và tự soát đơn vị']
     ],
     ws: [
-      'Hình tam giác có độ dài đáy 8 cm, chiều cao 5 cm. Tính diện tích hình tam giác đó.',
-      'Hình tam giác có độ dài đáy 12 dm, chiều cao 7 dm. Tính diện tích hình tam giác đó.',
-      'Hình thang có đáy lớn 9 cm, đáy bé 5 cm, chiều cao 4 cm. Tính diện tích hình thang đó.',
-      'Hình thang có độ dài hai đáy lần lượt là 8 cm và 6 cm, chiều cao 5 cm. Tính diện tích.',
-      'Một hình tròn có đường kính 10 cm. Hỏi bán kính của hình tròn đó dài bao nhiêu xăng-ti-mét?',
-      'Một mảnh vườn hình tam giác có đáy 20 m, chiều cao 15 m. Tính diện tích mảnh vườn đó.',
-      'Đúng hay sai? “Diện tích hình tam giác bằng độ dài đáy nhân với chiều cao.” Vì sao?'
+      '[Trắc nghiệm - Đề VietJack] Hình tam giác có độ dài đáy 12 cm, chiều cao 5 cm. Diện tích hình tam giác đó là:  A. 60 cm²   |   B. 30 cm²   |   C. 17 cm²   |   D. 34 cm²',
+      '[Trắc nghiệm - Đề Loigiaihay] Một hình tròn có đường kính 14 cm. Bán kính của hình tròn đó là:  A. 28 cm   |   B. 14 cm   |   C. 7 cm   |   D. 3,5 cm',
+      '[Tự luận] Tính diện tích hình tam giác có độ dài đáy 15 dm và chiều cao 8 dm.',
+      '[Tự luận] Tính diện tích hình thang có độ dài hai đáy lần lượt là 9,4 cm và 6,6 cm, chiều cao 5 cm.',
+      '[Tự luận] Tính chu vi và diện tích hình tròn có bán kính r = 4 cm.',
+      '[Toán có lời văn - Đề HK1 Loigiaihay] Một thửa ruộng hình thang có đáy lớn 42 m, đáy bé 28 m, chiều cao bằng trung bình cộng hai đáy. Tính diện tích thửa ruộng đó.',
+      '[Tư duy Đúng/Sai] Bạn Nam nói: “Nếu gấp chiều cao của một hình tam giác lên 2 lần và giữ nguyên độ dài đáy thì diện tích hình tam giác đó cũng tăng lên 2 lần.” Theo em, bạn Nam nói đúng hay sai? Vì sao?'
     ].join('\n'),
     hw: [
       'Hình tam giác có đáy 10 cm, chiều cao 6 cm. Tính diện tích.',
-      'Hình tam giác có đáy 14 cm, chiều cao 5 cm. Tính diện tích.',
       'Hình thang có đáy lớn 12 cm, đáy bé 8 cm, chiều cao 5 cm. Tính diện tích.',
-      'Chép lại 2 lần công thức tính diện tích hình tam giác và hình thang vào vở ghi nhớ.',
-      'Hình tròn có bán kính 6 cm. Tính đường kính của hình tròn đó.'
+      'Hình tròn có đường kính 6 cm. Tính chu vi hình tròn đó.',
+      'Chép lại 2 lần công thức tính diện tích hình tam giác, hình thang và chu vi, diện tích hình tròn vào vở ghi nhớ.'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: Diện tích hình tam giác là: 8 × 5 : 2 = 20 (cm²).',
-      '• Câu 2: Diện tích hình tam giác là: 12 × 7 : 2 = 42 (dm²).',
-      '• Câu 3: Diện tích hình thang là: (9 + 5) × 4 : 2 = 28 (cm²).',
-      '• Câu 4: Diện tích hình thang là: (8 + 6) × 5 : 2 = 35 (cm²).',
-      '• Câu 5: Bán kính hình tròn là: 10 : 2 = 5 (cm).',
-      '• Câu 6: Diện tích mảnh vườn hình tam giác là: 20 × 15 : 2 = 150 (m²).',
-      '• Câu 7: Sai. Vì muốn tính diện tích hình tam giác ta phải lấy độ dài đáy nhân với chiều cao (cùng một đơn vị đo) rồi chia cho 2.',
+      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI BÀI TẬP TRÊN LỚP (Chuẩn VietJack / Loigiaihay) ===',
+      '• Câu 1: Chọn B (30 cm²). Cách giải: Diện tích hình tam giác = 12 × 5 : 2 = 30 (cm²). (Lưu ý tránh nhầm đáp án A do quên chia 2).',
+      '• Câu 2: Chọn C (7 cm). Cách giải: Bán kính hình tròn = 14 : 2 = 7 (cm).',
+      '• Câu 3: Diện tích hình tam giác là: 15 × 8 : 2 = 60 (dm²).',
+      '• Câu 4: Diện tích hình thang là: (9,4 + 6,6) × 5 : 2 = 16 × 5 : 2 = 40 (cm²).',
+      '• Câu 5: Chu vi hình tròn là: 4 × 2 × 3,14 = 25,12 (cm).\n  Diện tích hình tròn là: 4 × 4 × 3,14 = 50,24 (cm²).',
+      '• Câu 6: Bài giải:\n  Chiều cao thửa ruộng hình thang là: (42 + 28) : 2 = 35 (m)\n  Diện tích thửa ruộng hình thang là: (42 + 28) × 35 : 2 = 1 225 (m²)\n  Đáp số: 1 225 m².',
+      '• Câu 7: Bạn Nam nói Đúng. Giải thích: Vì S = đáy × chiều cao : 2, khi giữ nguyên đáy và gấp chiều cao lên 2 lần thì tích (đáy × chiều cao) gấp lên 2 lần nên diện tích cũng tăng lên 2 lần.',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
       '• Câu 1: Diện tích hình tam giác là: 10 × 6 : 2 = 30 (cm²).',
-      '• Câu 2: Diện tích hình tam giác là: 14 × 5 : 2 = 35 (cm²).',
-      '• Câu 3: Diện tích hình thang là: (12 + 8) × 5 : 2 = 50 (cm²).',
-      '• Câu 4: Gia sư kiểm tra vở ghi nhớ của con (đủ 2 công thức tam giác và hình thang).',
-      '• Câu 5: Đường kính hình tròn là: 6 × 2 = 12 (cm).'
+      '• Câu 2: Diện tích hình thang là: (12 + 8) × 5 : 2 = 50 (cm²).',
+      '• Câu 3: Chu vi hình tròn là: 6 × 3,14 = 18,84 (cm).',
+      '• Câu 4: Gia sư kiểm tra vở ghi nhớ của con (đủ 4 công thức hình học).'
     ].join('\n'),
-    tn: 'Học sinh yếu rất hay quên chia cho 2 ở công thức tam giác và hình thang. Yêu cầu bé luôn đọc thành tiếng công thức trước khi bấm bút tính.'
+    tn: 'Học sinh yếu rất hay quên chia cho 2 ở công thức tam giác và hình thang (bẫy trắc nghiệm rất hay gặp trên VietJack). Yêu cầu bé luôn đọc to công thức trước khi tính.'
   },
   L3: {
     src: [
-      '• SGK Tiếng Việt 5 Tập 1 (Kết nối tri thức với cuộc sống):',
-      '  - Phần Viết (Tuần 14–16): Viết đoạn văn giới thiệu nhân vật trong một cuốn sách.',
-      '  - Luyện từ và câu: Đại từ xưng hô, Từ đồng nghĩa, Kết từ.',
-      '• Nguồn văn mẫu & đề đọc hiểu: Tuyển tập đoạn văn giới thiệu nhân vật lớp 5 trên VietJack.com và VnDoc.com.'
+      '• VietJack.com — Bộ đề thi học kì 1 Tiếng Việt 5 Kết nối tri thức & Tuyển tập đoạn văn giới thiệu nhân vật trong một cuốn sách.',
+      '• Loigiaihay.com — Soạn bài Tiếng Việt 5 Tập 1 KNTT (Tuần 14–16) & Đề kiểm tra đọc hiểu – viết lớp 5.'
     ].join('\n'),
     links: [
-      ['Văn mẫu 5 KNTT (VietJack)', 'https://vietjack.com/tieng-viet-5-kn/index.jsp'],
-      ['Đề đọc hiểu Tiếng Việt 5 (VnDoc)', 'https://vndoc.com/tieng-viet-lop-5'],
-      ['Soạn Tiếng Việt 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-viet-lop-5-ket-noi-tri-thuc-c1737.html']
+      ['Đề thi HK1 Tiếng Việt 5 KNTT (VietJack)', 'https://vietjack.com/de-thi-lop-5/de-thi-tieng-viet-lop-5-hoc-ki-1-ket-noi-tri-thuc.jsp'],
+      ['Tiếng Việt 5 KNTT (Loigiaihay)', 'https://loigiaihay.com/tieng-viet-lop-5-ket-noi-tri-thuc-c1737.html'],
+      ['Văn mẫu giới thiệu nhân vật 5 (VietJack)', 'https://vietjack.com/tieng-viet-5-kn/index.jsp']
     ],
     p: [
       ['0–10','Khởi động','Cho bé kể miệng 2–3 câu về một nhân vật hoạt hình hoặc truyện tranh bé thích','Kể tự nhiên bằng lời'],
-      ['10–25','Luyện đọc thành tiếng','Chọn một bài đọc trong SGK Tiếng Việt 5 tập 1; đọc nối tiếp từng câu, sửa lỗi dấu thanh','Đọc theo và tự đọc lại đoạn ngắn'],
-      ['25–45','Kỹ năng đọc hiểu','Hướng dẫn 3 bước: Đọc kỹ câu hỏi -> Gạch chân từ khóa -> Trả lời tròn câu (câu 1–4)','Làm bài tập đọc hiểu'],
+      ['10–25','Luyện đọc thành tiếng','Chọn một bài đọc trong SGK Tiếng Việt 5 Tập 1; đọc nối tiếp từng câu, sửa lỗi dấu thanh','Đọc theo và tự đọc lại đoạn ngắn'],
+      ['25–45','Kỹ năng đọc hiểu đề thi','Hướng dẫn 3 bước: Đọc kỹ câu hỏi -> Gạch chân từ khóa -> Khoanh trắc nghiệm & trả lời tròn câu (câu 1–4)','Làm bài tập đọc hiểu'],
       ['45–60','Ôn từ loại & kết từ','Ôn đại từ xưng hô, từ đồng nghĩa, kết từ qua câu 5–7','Làm bài và giải thích ngắn gọn'],
       ['60–70','Nghỉ giải lao','Nghỉ 10 phút','Thư giãn'],
-      ['70–95','Viết đoạn giới thiệu nhân vật','Hướng dẫn khung 5 ý (Tên, xuất hiện ở đâu, ngoại hình/tính cách, việc làm tiêu biểu, cảm nghĩ)','Viết đoạn văn 4–5 câu (câu 8)'],
+      ['70–95','Viết đoạn giới thiệu nhân vật','Hướng dẫn khung 5 ý chuẩn bài mẫu VietJack/Loigiaihay (Tên, tên truyện, ngoại hình/tính cách, hành động tiêu biểu, cảm nghĩ)','Viết đoạn văn 4–5 câu (câu 8)'],
       ['95–110','Chữa bài & học thuộc ý','Cùng bé gạch chân lỗi chính tả, dấu câu; luyện nói lại đoạn văn để nhớ ý thi 18/12','Tự sửa lỗi và đọc lại trôi chảy']
     ],
     ws: [
-      'Đọc đoạn văn: “Mèo Mướp là chú mèo của nhà Lan. Bộ lông của Mướp vằn vện, đôi mắt xanh sáng như hai viên bi. Mỗi tối, Mướp nằm cuộn tròn dưới chân Lan khi bạn ấy học bài. Có lần, Mướp bắt được con chuột đang cắn thủng bao gạo, cả nhà ai cũng khen.” Hỏi: Mướp là con vật gì, của ai?',
-      'Nêu một đặc điểm ngoại hình nổi bật của chú mèo Mướp.',
-      'Mướp đã làm được việc gì đáng khen?',
-      'Theo em, vì sao cả nhà Lan đều yêu quý Mướp?',
-      'Tìm các đại từ xưng hô trong câu: “Mình rất thích đọc truyện, còn cậu thì sao?”',
-      'Tìm hai từ đồng nghĩa với từ “chăm chỉ”.',
-      'Chọn kết từ thích hợp (vì, nhưng, và) điền vào chỗ trống: “Mướp rất nghịch ... cả nhà vẫn yêu quý nó.”',
-      'Viết một đoạn văn ngắn (4–5 câu) giới thiệu một nhân vật trong cuốn sách hoặc câu chuyện em đã đọc (gợi ý: Dế Mèn, Cô bé bán diêm, Thạch Sanh...).'
+      'Đọc đoạn văn (Trích đề luyện đọc hiểu Tiếng Việt 5 KNTT): “Mèo Mướp là chú mèo mướp của nhà Lan. Bộ lông của Mướp vằn vện như chiếc áo len sọc xám, đôi mắt xanh sáng long lanh như hai viên bi ve. Mỗi tối, Mướp nằm cuộn tròn dưới chân Lan khi bạn ấy học bài. Có lần, Mướp rình bắt được con chuột to đang cắn thủng bao gạo trong bếp, cả nhà ai cũng tấm tắc khen ngợi.”\n[Trắc nghiệm] Bộ lông của chú mèo Mướp được so sánh với hình ảnh nào?  A. Hai viên bi ve   |   B. Chiếc áo len sọc xám   |   C. Cuộn len tròn   |   D. Đám mây xám',
+      '[Trắc nghiệm] Vì sao cả nhà Lan đều tấm tắc khen ngợi Mướp?  A. Vì Mướp biết nằm im khi Lan học bài   |   B. Vì Mướp có đôi mắt xanh   |   C. Vì Mướp bắt được con chuột đang cắn thủng bao gạo   |   D. Vì Mướp rất hay kêu meo meo',
+      '[Tự luận] Nêu 2 đặc điểm ngoại hình nổi bật của chú mèo Mướp.',
+      '[Tự luận] Em hãy nêu nội dung chính của đoạn văn trên (1 câu).',
+      '[Luyện từ và câu] Tìm các đại từ xưng hô trong câu: “Mình rất thích đọc truyện Dế Mèn, còn cậu thì sao?”',
+      '[Luyện từ và câu] Tìm hai từ đồng nghĩa với từ “chăm chỉ” và đặt 1 câu với từ vừa tìm được.',
+      '[Luyện từ và câu] Chọn kết từ thích hợp (vì, nhưng, và) điền vào chỗ trống: “Mướp rất tinh nghịch ... cả nhà vẫn yêu quý nó.”',
+      '[Tập làm văn - Trọng tâm thi 18/12] Viết một đoạn văn ngắn (4–5 câu) giới thiệu một nhân vật trong cuốn sách hoặc câu chuyện em đã đọc (gợi ý: Dế Mèn, Thạch Sanh, Cô bé bán diêm...).'
     ].join('\n'),
     hw: [
-      'Đọc to 5 phút bài tập đọc trong sách Tiếng Việt 5 do gia sư đánh dấu.',
+      'Đọc to 5 phút bài tập đọc trong sách Tiếng Việt 5 Tập 1 do gia sư đánh dấu.',
       'Chép lại sạch đẹp đoạn văn giới thiệu nhân vật đã sửa trên lớp và học thuộc các ý chính để chuẩn bị thi ngày 18/12.',
       'Tìm 3 từ đồng nghĩa với từ “vui vẻ”.',
       'Điền kết từ thích hợp: “Trời mưa rất to ... em vẫn đến lớp đúng giờ.”'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: Mướp là chú mèo của nhà Lan.',
-      '• Câu 2: Bộ lông vằn vện, đôi mắt xanh sáng như hai viên bi.',
-      '• Câu 3: Mướp bắt được con chuột đang cắn thủng bao gạo.',
-      '• Câu 4: Vì Mướp rất gần gũi với Lan và biết bắt chuột giúp cả nhà.',
+      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI BÀI TẬP TRÊN LỚP (Chuẩn VietJack / Loigiaihay) ===',
+      '• Câu 1: Chọn B (Chiếc áo len sọc xám).',
+      '• Câu 2: Chọn C (Vì Mướp bắt được con chuột đang cắn thủng bao gạo).',
+      '• Câu 3: Hai đặc điểm ngoại hình của Mướp: bộ lông vằn vện như chiếc áo len sọc xám; đôi mắt xanh sáng long lanh như hai viên bi ve.',
+      '• Câu 4: Nội dung chính: Đoạn văn tả vẻ ngoài đáng yêu và sự nhanh nhẹn, có ích của chú mèo Mướp nhà Lan.',
       '• Câu 5: Các đại từ xưng hô: mình, cậu.',
-      '• Câu 6: Hai từ đồng nghĩa với “chăm chỉ”: siêng năng, cần cù (hoặc chịu khó).',
-      '• Câu 7: Điền từ “nhưng”: “Mướp rất nghịch nhưng cả nhà vẫn yêu quý nó.”',
-      '• Câu 8: Đoạn văn mẫu (5 câu chuẩn khung): Trong cuốn truyện “Dế Mèn phiêu lưu ký” của nhà văn Tô Hoài, nhân vật em ấn tượng nhất là Dế Mèn. Dế Mèn là một chàng dế thanh niên cường tráng với đôi càng mẫm bóng và đôi cánh dài chấm đuôi. Ban đầu, cậu tính tình kiêu căng, xốc nổi nên đã vô tình gây ra cái chết thương tâm cho Dế Choắt. Sau bài học đường đời đầu tiên ấy, Dế Mèn biết ăn năn, trở nên điềm đạm và luôn bênh vực kẻ yếu. Qua nhân vật Dế Mèn, em học được bài học quý về sự khiêm tốn và lòng nhân ái.',
+      '• Câu 6: Hai từ đồng nghĩa với “chăm chỉ”: siêng năng, cần cù (hoặc chịu khó). Ví dụ đặt câu: Bạn Lan rất siêng năng học tập.',
+      '• Câu 7: Điền từ “nhưng”: “Mướp rất tinh nghịch nhưng cả nhà vẫn yêu quý nó.”',
+      '• Câu 8: Đoạn văn mẫu chuẩn 5 ý (Tham khảo VietJack / Loigiaihay):\n  Trong cuốn truyện “Dế Mèn phiêu lưu ký” của nhà văn Tô Hoài, nhân vật em ấn tượng nhất là Dế Mèn. Dế Mèn là một chàng dế thanh niên cường tráng với đôi càng mẫm bóng và đôi cánh dài chấm đuôi. Ban đầu, cậu tính tình kiêu căng, xốc nổi nên đã vô tình gây ra cái chết thương tâm cho Dế Choắt. Sau bài học đường đời đầu tiên ấy, Dế Mèn biết ăn năn, trở nên điềm đạm và luôn bênh vực kẻ yếu. Qua nhân vật Dế Mèn, em học được bài học quý về sự khiêm tốn và lòng nhân ái.',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
       '• Câu 1–2: Gia sư kiểm tra kỹ năng đọc và đoạn văn chép sạch đẹp vào đầu buổi sau.',
-      '• Câu 3: Ba từ đồng nghĩa với “vui vẻ”: vui tươi, phấn khởi, hân hoan (hoặc vui sướng).',
+      '• Câu 3: Ba từ đồng nghĩa với “vui vẻ”: vui tươi, phấn khởi, hân hoan.',
       '• Câu 4: Điền từ “nhưng”: “Trời mưa rất to nhưng em vẫn đến lớp đúng giờ.”'
     ].join('\n'),
-    tn: 'Giáo viên chủ nhiệm lớp 5C đã dặn riêng tối ôn đoạn văn giới thiệu nhân vật trong một cuốn sách. Cần giúp bé thuộc lòng một đoạn văn mẫu ngắn gọn, dễ nhớ để vào phòng thi viết được ngay.'
+    tn: 'Giáo viên chủ nhiệm lớp 5C đã dặn riêng tối ôn đoạn văn giới thiệu nhân vật trong một cuốn sách. Cần giúp bé thuộc lòng đoạn văn mẫu 5 câu trên để vào phòng thi ngày 18/12 viết được ngay.'
   },
   L4: {
     src: [
-      '• SGK Toán 5 Tập 1 (Kết nối tri thức với cuộc sống) — Chủ đề 6: Ôn tập học kì 1 (Bài 31–35):',
-      '  - Ôn tập số thập phân và các phép tính với số thập phân.',
-      '  - Ôn tập đơn vị đo diện tích (km², ha, m², dm², cm²).',
-      '  - Ôn tập chu vi và diện tích hình tam giác, hình thang, hình tròn.',
-      '• Nguồn đề thi thử: Bộ đề thi cuối học kì 1 môn Toán lớp 5 Kết nối tri thức trên VnDoc.com và OLM.vn.'
+      '• VietJack.com — Bộ 20 Đề thi Toán lớp 5 Học kì 1 Kết nối tri thức có đáp án chi tiết.',
+      '• Loigiaihay.com — Đề thi cuối học kì 1 Toán 5 KNTT & Chuyên đề Ôn tập Học kì 1 (Bài 31–35).'
     ].join('\n'),
     links: [
-      ['Đề thi HK1 Toán 5 KNTT (VnDoc)', 'https://vndoc.com/de-thi-hoc-ki-1-lop-5-mon-toan'],
-      ['Thi thử cuối HK1 Toán 5 (OLM)', 'https://olm.vn'],
+      ['Đề thi HK1 Toán 5 KNTT (VietJack)', 'https://vietjack.com/de-thi-lop-5/de-thi-toan-lop-5-hoc-ki-1-ket-noi-tri-thuc.jsp'],
+      ['Đề thi HK1 Toán 5 (Loigiaihay)', 'https://loigiaihay.com/de-thi-hoc-ki-1-toan-lop-5-c404.html'],
       ['Ôn tập HK1 Toán 5 (Loigiaihay)', 'https://loigiaihay.com/toan-lop-5-ket-noi-tri-thuc-c1736.html']
     ],
     p: [
       ['0–10','Khởi động trí nhớ','Kiểm tra nhanh 4 công thức hình học đã học buổi trước','Đọc thuộc công thức'],
-      ['10–30','Ôn số thập phân & biểu thức','Nhắc quy tắc nhân chia trước, cộng trừ sau; đặt tính thẳng dấu phẩy (câu 1–2)','Tính từng bước ra vở'],
-      ['30–45','Đổi đơn vị đo diện tích','Chốt bảng đơn vị đo diện tích và mốc 1 ha = 10 000 m² (câu 3)','Làm bài tập đổi đơn vị'],
-      ['45–60','Luyện tập tam giác & hình thang','Làm câu 4–5, chú ý kiểm tra đơn vị đo trước khi tính','Giải bài tập'],
-      ['60–70','Nghỉ giải lao','Nghỉ 10 phút','Thư giãn'],
-      ['70–90','Chu vi & diện tích hình tròn','Chốt C = d × 3,14 và S = r × r × 3,14; lưu ý đề cho đường kính phải chia 2 ra bán kính (câu 6–7)','Giải câu 6–7'],
-      ['90–110','Thi thử mini 20 phút','Cho bé tự làm câu 8–9 không gợi ý để rèn tâm lý phòng thi 18/12','Tự làm bài và kiểm tra lại kết quả']
+      ['10–30','Phần Trắc nghiệm chuẩn đề thi HK1','Luyện câu 1–3 (cấu tạo số thập phân, đổi ha sang m², tỉ số lặp lại sự kiện)','Khoanh đáp án và giải thích'],
+      ['30–50','Đặt tính & Tính giá trị biểu thức','Luyện câu 4–6 (cộng trừ nhân chia số thập phân, tìm x)','Tính từng bước ra vở'],
+      ['50–60','Nghỉ giải lao','Nghỉ 10 phút','Thư giãn'],
+      ['60–90','Bài toán Hình học tổng hợp (Ăn điểm 9–10)','Giải câu 7 (hình thang kết hợp hình tròn) & câu 8 (tính thuận tiện)','Giải chi tiết vào vở'],
+      ['90–110','Tự soát lỗi & Rèn tâm lý thi','Hướng dẫn cách kiểm tra lại phép nhân chia số thập phân, đơn vị đo để không mất điểm oan ngày 18/12','Tự rà soát toàn bộ bài làm']
     ],
     ws: [
-      'Tính giá trị biểu thức: 12,6 + 3,4 × 2,5 = ?',
-      'Đặt tính rồi tính: 45,6 − 18,75 = ?',
-      'Viết số thích hợp vào chỗ chấm: 8 ha = ... m² ; 3,5 m² = ... dm²',
-      'Hình tam giác có đáy 8 cm, chiều cao 5 cm. Tính diện tích hình tam giác.',
-      'Hình thang có hai đáy lần lượt là 8 cm và 6 cm, chiều cao 5 cm. Tính diện tích hình thang.',
-      'Hình tròn có bán kính 8 cm. Tính chu vi hình tròn đó.',
-      'Hình tròn có đường kính 10 cm. Tính diện tích hình tròn đó.',
-      'Một mảnh đất hình thang có đáy lớn 30 m, đáy bé 20 m, chiều cao 12 m. Tính diện tích mảnh đất đó.',
-      'Bánh xe đạp có đường kính 0,6 m. Hỏi khi bánh xe lăn trên mặt đất 10 vòng thì xe đi được bao nhiêu mét?'
+      '[Trắc nghiệm - Đề HK1 VietJack] Số thập phân gồm “hai mươi lăm đơn vị, bốn phần trăm” viết là:  A. 25,4   |   B. 25,04   |   C. 25,004   |   D. 25,40',
+      '[Trắc nghiệm - Đề HK1 Loigiaihay] Số thích hợp viết vào chỗ chấm: 3 ha 500 m² = ... m² là:  A. 3 500   |   B. 30 500   |   C. 300 500   |   D. 35 000',
+      '[Trắc nghiệm - Toán 5 KNTT] Tung một đồng xu 10 lần liên tiếp thì có 6 lần xuất hiện mặt sấp. Tỉ số của số lần xuất hiện mặt sấp và tổng số lần tung là:  A. 6/10   |   B. 4/10   |   C. 10/6   |   D. 6/4',
+      '[Tự luận] Đặt tính rồi tính:  a) 38,46 + 19,75     b) 72,4 − 28,65     c) 4,25 × 3,6     d) 27,36 : 4,8',
+      '[Tự luận] Tính giá trị biểu thức:  12,6 + 3,4 × 2,5',
+      '[Tự luận] Tìm x biết:  x × 2,5 = 18,5',
+      '[Toán có lời văn - Đề HK1] Một mảnh đất hình thang có đáy lớn 30 m, đáy bé 20 m, chiều cao 12 m. Người ta đào một cái ao hình tròn ở giữa mảnh đất có bán kính 3 m. Tính diện tích phần đất còn lại.',
+      '[Tính bằng cách thuận tiện]  4,75 × 6,8 + 4,75 × 3,2'
     ].join('\n'),
     hw: [
-      'Tính: 2,5 × 4 + 3,6 = ?',
-      'Điền số: 5 ha = ... m²',
+      'Tính giá trị biểu thức: 2,5 × 4 + 3,6 = ?',
+      'Điền số thích hợp: 5 ha 40 m² = ... m²',
       'Hình tam giác có đáy 9 cm, chiều cao 6 cm. Tính diện tích.',
-      'Hình tròn có bán kính 3 cm. Tính chu vi.',
+      'Hình tròn có bán kính 3 cm. Tính chu vi và diện tích.',
       'Đọc nhẩm lại 4 công thức hình học trước khi đi ngủ.'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: 12,6 + 3,4 × 2,5 = 12,6 + 8,5 = 21,1.',
-      '• Câu 2: 45,6 − 18,75 = 26,85.',
-      '• Câu 3: 8 ha = 80 000 m²; 3,5 m² = 350 dm².',
-      '• Câu 4: Diện tích hình tam giác là: 8 × 5 : 2 = 20 (cm²).',
-      '• Câu 5: Diện tích hình thang là: (8 + 6) × 5 : 2 = 35 (cm²).',
-      '• Câu 6: Chu vi hình tròn là: 8 × 2 × 3,14 = 50,24 (cm).',
-      '• Câu 7: Bán kính hình tròn là: 10 : 2 = 5 (cm). Diện tích hình tròn là: 5 × 5 × 3,14 = 78,5 (cm²).',
-      '• Câu 8: Diện tích mảnh đất hình thang là: (30 + 20) × 12 : 2 = 300 (m²).',
-      '• Câu 9: Chu vi bánh xe đạp (1 vòng) là: 0,6 × 3,14 = 1,884 (m). Quãng đường xe đi được sau 10 vòng là: 1,884 × 10 = 18,84 (m).',
+      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI CHI TIẾT (Chuẩn VietJack / Loigiaihay) ===',
+      '• Câu 1: Chọn B (25,04). Hàng phần mười không có nên viết chữ số 0, chữ số 4 ở hàng phần trăm.',
+      '• Câu 2: Chọn B (30 500). Vì 1 ha = 10 000 m² nên 3 ha = 30 000 m²; 30 000 + 500 = 30 500 (m²).',
+      '• Câu 3: Chọn A (6/10).',
+      '• Câu 4: a) 38,46 + 19,75 = 58,21;\n  b) 72,4 − 28,65 = 43,75;\n  c) 4,25 × 3,6 = 15,3;\n  d) 27,36 : 4,8 = 5,7 (bỏ dấu phẩy ở số chia 4,8 thành 48 và chuyển dấu phẩy ở số bị chia sang phải 1 chữ số thành 273,6 : 48 = 5,7).',
+      '• Câu 5: 12,6 + 3,4 × 2,5 = 12,6 + 8,5 = 21,1 (thực hiện phép nhân trước, phép cộng sau).',
+      '• Câu 6: x × 2,5 = 18,5 => x = 18,5 : 2,5 => x = 7,4.',
+      '• Câu 7: Bài giải:\n  Diện tích mảnh đất hình thang là: (30 + 20) × 12 : 2 = 300 (m²)\n  Diện tích cái ao hình tròn là: 3 × 3 × 3,14 = 28,26 (m²)\n  Diện tích phần đất còn lại là: 300 − 28,26 = 271,74 (m²)\n  Đáp số: 271,74 m².',
+      '• Câu 8: 4,75 × 6,8 + 4,75 × 3,2 = 4,75 × (6,8 + 3,2) = 4,75 × 10 = 47,5.',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
       '• Câu 1: 2,5 × 4 + 3,6 = 10 + 3,6 = 13,6.',
-      '• Câu 2: 5 ha = 50 000 m².',
+      '• Câu 2: 5 ha 40 m² = 50 040 m².',
       '• Câu 3: Diện tích hình tam giác là: 9 × 6 : 2 = 27 (cm²).',
-      '• Câu 4: Chu vi hình tròn là: 3 × 2 × 3,14 = 18,84 (cm).',
+      '• Câu 4: Chu vi = 3 × 2 × 3,14 = 18,84 (cm); Diện tích = 3 × 3 × 3,14 = 28,26 (cm²).',
       '• Câu 5: Ôn thuộc 4 công thức diện tích/chu vi tam giác, hình thang, hình tròn.'
     ].join('\n'),
-    tn: 'Đây là buổi chốt kiến thức trước ngày thi 18/12. Tuyệt đối không nhồi nhét bài nâng cao khó; tập trung giúp bé làm chắc 100% các câu cơ bản để đạt mục tiêu an toàn.'
+    tn: 'Đây là buổi chốt kiến thức trước ngày thi 18/12. Nếu muốn cho bé làm thêm 1 đề thi thử trọn vẹn 40 phút, mở mục “Kho Giáo án, Nguồn & Đáp án” để in Đề thi thử Toán 5 KNTT.'
   },
   L5: {
     src: [
-      '• SGK Tiếng Anh 5 Global Success (Tập 1) — NXB Giáo dục Việt Nam:',
-      '  - Unit 1: All about me! (Giới thiệu tên, tuổi, lớp, sở thích).',
-      '  - Unit 2: Our homes (Nơi ở, địa chỉ).',
-      '  - Unit 3: My foreign friends (Tính cách, bạn bè).',
-      '• Nguồn luyện tập & audio chuẩn: Hoclieu.vn (Tiếng Anh 5 Global Success) và Loigiaihay.com.'
+      '• VietJack.com — Bộ đề thi Tiếng Anh lớp 5 Global Success Học kì 1 (Unit 1–10) có đáp án.',
+      '• Loigiaihay.com — Giải Tiếng Anh 5 Global Success (Unit 1–5) & Đề kiểm tra cuối học kì 1 Tiếng Anh 5.'
     ].join('\n'),
     links: [
-      ['Học liệu Global Success 5', 'https://hoclieu.vn'],
-      ['Giải Tiếng Anh 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-anh-lop-5-global-success-c1738.html'],
+      ['Đề thi HK1 Tiếng Anh 5 GS (VietJack)', 'https://vietjack.com/de-thi-lop-5/de-thi-tieng-anh-lop-5-hoc-ki-1-global-success.jsp'],
+      ['Tiếng Anh 5 Global Success (Loigiaihay)', 'https://loigiaihay.com/tieng-anh-lop-5-global-success-c1738.html'],
       ['Bài tập Tiếng Anh 5 (VietJack)', 'https://vietjack.com/tieng-anh-5-gs/index.jsp']
     ],
     p: [
       ['0–15','Khởi động trò chơi từ vựng','Đố vui bảng chữ cái và số đếm 1–20 bằng thẻ/nháp','Đọc và viết nhanh từ'],
-      ['15–40','Từ vựng Gia đình & Trường học','Ôn 12 từ cốt lõi trong Global Success 5 (Units 1–5): father, mother, teacher, pupil, classroom, library...','Đọc theo, chép nghĩa và đặt cụm từ'],
+      ['15–40','Từ vựng Gia đình, Trường học & Sở thích','Ôn 12 từ cốt lõi trong Global Success 5 (Unit 1–5): pupil, teacher, library, favourite, subject, helpful, friendly...','Đọc theo, chép nghĩa và đặt cụm từ'],
       ['40–60','Động từ To Be & Đại từ nhân xưng','Hệ thống sơ đồ: I am | He/She/It is | We/You/They are (câu 1–4)','Làm bài tập điền từ'],
       ['60–70','Nghỉ giải lao','Nghỉ 10 phút','Thư giãn'],
-      ['70–95','Mẫu câu hỏi thông tin cơ bản','Luyện cặp hỏi – đáp: What is your name? Where do you live? What is your favourite subject? (câu 5–7)','Thực hành hỏi đáp với gia sư'],
-      ['95–110','Kiểm tra ngắn cuối buổi','Bé tự hoàn thành 4 câu viết ngắn giới thiệu người thân/bạn bè','Viết câu hoàn chỉnh']
+      ['70–95','Mẫu câu hỏi thông tin & Sắp xếp câu','Luyện cặp hỏi – đáp & sắp xếp câu chuẩn đề VietJack (câu 5–7)','Thực hành hỏi đáp với gia sư'],
+      ['95–110','Kiểm tra ngắn cuối buổi','Bé tự hoàn thành 3 câu viết ngắn giới thiệu người bạn thân','Viết câu hoàn chỉnh']
     ],
     ws: [
-      'Điền am, is hoặc are vào chỗ trống: My name ___ Nam. I ___ in Class 5C.',
-      'Điền am, is hoặc are: They ___ my best friends. She ___ a good pupil.',
-      'Sắp xếp các từ sau thành câu đúng: is / My / school / big / very / .',
-      'Sắp xếp từ thành câu đúng: live / I / in / Ha Noi / .',
-      'Nối câu hỏi ở cột A với câu trả lời đúng: (1) How old are you? — (a) I like Maths. | (2) What is your favourite subject? — (b) I am ten years old.',
-      'Dịch sang tiếng Anh: “Mẹ của em là giáo viên.”',
-      'Viết 3 câu tiếng Anh giới thiệu về một người bạn của em (tên, tuổi, lớp).'
+      '[Trắc nghiệm - Đề VietJack] Choose the odd one out:  A. friendly   |   B. helpful   |   C. active   |   D. library',
+      '[Trắc nghiệm - Đề Loigiaihay] Điền am, is hoặc are: My name ___ Nam. They ___ my best friends.  A. is / is   |   B. is / are   |   C. am / are   |   D. are / is',
+      '[Trắc nghiệm] What is your favourite ___? — It is Maths.  A. colour   |   B. food   |   C. subject   |   D. animal',
+      '[Sắp xếp câu - Đề Global Success 5] Sắp xếp các từ sau thành câu đúng: is / My / school / big / very / .',
+      '[Sắp xếp câu] Sắp xếp từ thành câu đúng: live / I / in / Ha Noi / .',
+      '[Nối câu hỏi - trả lời] Nối câu hỏi với câu trả lời đúng: (1) How old are you? — (a) I like Maths. | (2) What is your favourite subject? — (b) I am ten years old.',
+      '[Viết đoạn ngắn] Viết 3 câu tiếng Anh giới thiệu về một người bạn của em (tên, tuổi, tính cách).'
     ].join('\n'),
     hw: [
-      'Chép mỗi từ mới 3 dòng: pupil, teacher, library, favourite, subject.',
-      'Điền am / is / are: He ___ my brother. We ___ students.',
+      'Chép mỗi từ mới 3 dòng: pupil, teacher, library, favourite, subject, friendly.',
+      'Điền am / is / are: He ___ my brother. We ___ students in Class 5C.',
       'Viết 2 câu giới thiệu môn học em thích bằng tiếng Anh.'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: My name is Nam. I am in Class 5C.',
-      '• Câu 2: They are my best friends. She is a good pupil.',
-      '• Câu 3: My school is very big.',
-      '• Câu 4: I live in Ha Noi.',
-      '• Câu 5: 1 – b (How old are you? — I am ten years old.); 2 – a (What is your favourite subject? — I like Maths.).',
-      '• Câu 6: My mother is a teacher.',
-      '• Câu 7: Ví dụ: His name is Minh. He is ten years old. He is in Class 5C.',
+      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI BÀI TẬP TRÊN LỚP (Chuẩn VietJack / Loigiaihay) ===',
+      '• Câu 1: Chọn D (library = thư viện là danh từ chỉ địa điểm; friendly, helpful, active là tính từ chỉ tính cách).',
+      '• Câu 2: Chọn B (is / are). My name (số ít) đi với is; They (số nhiều) đi với are.',
+      '• Câu 3: Chọn C (subject = môn học, vì câu trả lời là Maths = môn Toán).',
+      '• Câu 4: My school is very big.',
+      '• Câu 5: I live in Ha Noi.',
+      '• Câu 6: 1 – b (How old are you? — I am ten years old.);   2 – a (What is your favourite subject? — I like Maths.).',
+      '• Câu 7: Ví dụ: His name is Minh. He is ten years old. He is very friendly and helpful.',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
-      '• Câu 1: Nghĩa từ: pupil (học sinh), teacher (giáo viên), library (thư viện), favourite (yêu thích), subject (môn học).',
-      '• Câu 2: He is my brother. We are students.',
-      '• Câu 3: Ví dụ: My favourite subject is Maths. I like it because it is interesting. (hoặc I like English and Maths.)'
+      '• Câu 1: Nghĩa từ: pupil (học sinh), teacher (giáo viên), library (thư viện), favourite (yêu thích), subject (môn học), friendly (thân thiện).',
+      '• Câu 2: He is my brother. We are students in Class 5C.',
+      '• Câu 3: Ví dụ: My favourite subject is Maths. I like it very much.'
     ].join('\n'),
     tn: 'Bắt đầu giai đoạn 2 (sau thi HK1): xây lại gốc tiếng Anh từ những mẫu câu đơn giản nhất của Global Success 5 để bé không còn sợ môn này.'
   },
   L6: {
     src: [
-      '• SGK Toán 5 Tập 1 (Kết nối tri thức với cuộc sống) — Chủ đề 4: Các phép tính với số thập phân:',
-      '  - Bài 18: Cộng hai số thập phân; Bài 19: Trừ hai số thập phân.',
-      '  - Bài 21: Phép nhân số thập phân; Bài 22: Phép chia số thập phân.',
-      '• Nguồn phiếu bài tập rèn tính: Chuyên đề Số thập phân lớp 5 trên OLM.vn và VnDoc.com.'
+      '• VietJack.com — Chuyên đề Các phép tính với số thập phân Toán 5 Kết nối tri thức (Bài 18–22).',
+      '• Loigiaihay.com — Giải Toán 5 Tập 1 KNTT & Bài tập rèn kỹ năng tính toán số thập phân.'
     ].join('\n'),
     links: [
-      ['Chuyên đề Số thập phân (OLM)', 'https://olm.vn'],
-      ['Bài tập Số thập phân 5 (VnDoc)', 'https://vndoc.com/toan-lop-5'],
-      ['Giải Toán 5 KNTT (VietJack)', 'https://vietjack.com/toan-5-kn/index.jsp']
+      ['Chuyên đề Số thập phân 5 (VietJack)', 'https://vietjack.com/toan-5-kn/index.jsp'],
+      ['Giải Toán 5 KNTT (Loigiaihay)', 'https://loigiaihay.com/toan-lop-5-ket-noi-tri-thuc-c1736.html']
     ],
     p: [
-      ['0–15','Khởi động tính nhẩm','Nhân nhẩm số thập phân với 10, 100, 1000 (dịch dấu phẩy sang phải)','Tính nhẩm nhanh'],
+      ['0–15','Khởi động tính nhẩm','Nhân, chia nhẩm số thập phân với 10, 100, 1000 và 0,1; 0,01','Tính nhẩm nhanh'],
       ['15–40','Cộng và trừ số thập phân','Nhắc quy tắc vàng: “Đặt dấu phẩy thẳng cột với nhau” (câu 1–3)','Đặt tính dọc vào vở'],
-      ['40–60','Nhân số thập phân','Nhân như số tự nhiên rồi đếm chữ số ở phần thập phân để tách dấu phẩy (câu 4–5)','Làm bài tập nhân'],
+      ['40–60','Nhân số thập phân & Tính thuận tiện','Nhân như số tự nhiên rồi đếm chữ số ở phần thập phân để tách dấu phẩy (câu 4–5)','Làm bài tập nhân'],
       ['60–70','Nghỉ giải lao','Nghỉ 10 phút','Thư giãn'],
-      ['70–95','Chia số thập phân cơ bản','Luyện chia số thập phân cho số tự nhiên và chia cho 10, 100 (câu 6–7)','Thực hành chia từng bước'],
+      ['70–95','Chia số thập phân','Luyện chia số thập phân cho số tự nhiên và chia cho số thập phân (câu 6–7)','Thực hành chia từng bước'],
       ['95–110','Tìm x và kiểm tra cuối buổi','Giải 2 bài tìm x cơ bản áp dụng phép tính số thập phân (câu 8)','Tự làm và kiểm tra lại']
     ],
     ws: [
-      'Đặt tính rồi tính: 24,5 + 13,78 = ?',
-      'Đặt tính rồi tính: 56,4 − 28,65 = ?',
-      'Tính nhanh: 12,5 + 4,8 + 7,5 = ?',
-      'Đặt tính rồi tính: 3,24 × 5 = ?',
-      'Đặt tính rồi tính: 4,5 × 2,4 = ?',
-      'Đặt tính rồi tính: 18,6 : 3 = ?',
-      'Tính nhẩm: 45,8 × 10 = ? ; 45,8 : 10 = ?',
-      'Tìm x biết: x + 4,5 = 12,8 và x × 2 = 9,4'
+      '[Trắc nghiệm - VietJack] Kết quả của phép tính 45,8 : 0,1 là:  A. 4,58   |   B. 458   |   C. 0,458   |   D. 4 580',
+      '[Tự luận] Đặt tính rồi tính:  a) 24,5 + 13,78     b) 56,4 − 28,65',
+      '[Tự luận] Tính bằng cách thuận tiện nhất:  12,5 + 4,8 + 7,5',
+      '[Tự luận] Đặt tính rồi tính:  a) 3,24 × 5     b) 4,5 × 2,4',
+      '[Tự luận] Đặt tính rồi tính:  a) 18,6 : 3     b) 15,6 : 2,4',
+      '[Tự luận] Tìm x biết:  a) x + 4,5 = 12,8     b) x × 2 = 9,4',
+      '[Toán có lời văn - Loigiaihay] Mẹ mua 2,5 kg cam, mỗi ki-lô-gam giá 24 000 đồng. Mẹ đưa cô bán hàng 100 000 đồng. Hỏi cô bán hàng phải trả lại mẹ bao nhiêu tiền?'
     ].join('\n'),
     hw: [
       'Đặt tính rồi tính: 15,7 + 8,45 = ?',
@@ -631,15 +609,14 @@ const DEF = {
       'Đặt tính rồi tính: 16,4 : 4 = ?'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: 24,5 + 13,78 = 38,28.',
-      '• Câu 2: 56,4 − 28,65 = 27,75.',
+      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI BÀI TẬP TRÊN LỚP (Chuẩn VietJack / Loigiaihay) ===',
+      '• Câu 1: Chọn B (458). Quy tắc: Muốn chia một số thập phân cho 0,1 ta chỉ việc chuyển dấu phẩy của số đó sang bên phải một chữ số.',
+      '• Câu 2: a) 24,5 + 13,78 = 38,28;   b) 56,4 − 28,65 = 27,75.',
       '• Câu 3: 12,5 + 4,8 + 7,5 = (12,5 + 7,5) + 4,8 = 20 + 4,8 = 24,8.',
-      '• Câu 4: 3,24 × 5 = 16,2.',
-      '• Câu 5: 4,5 × 2,4 = 10,8.',
-      '• Câu 6: 18,6 : 3 = 6,2.',
-      '• Câu 7: 45,8 × 10 = 458; 45,8 : 10 = 4,58.',
-      '• Câu 8: x + 4,5 = 12,8 => x = 12,8 − 4,5 = 8,3;  x × 2 = 9,4 => x = 9,4 : 2 = 4,7.',
+      '• Câu 4: a) 3,24 × 5 = 16,2;   b) 4,5 × 2,4 = 10,8.',
+      '• Câu 5: a) 18,6 : 3 = 6,2;   b) 15,6 : 2,4 = 156 : 24 = 6,5.',
+      '• Câu 6: a) x + 4,5 = 12,8 => x = 12,8 − 4,5 = 8,3;\n  b) x × 2 = 9,4 => x = 9,4 : 2 = 4,7.',
+      '• Câu 7: Bài giải:\n  Số tiền mẹ mua 2,5 kg cam là: 24 000 × 2,5 = 60 000 (đồng)\n  Số tiền cô bán hàng phải trả lại mẹ là: 100 000 − 60 000 = 40 000 (đồng)\n  Đáp số: 40 000 đồng.',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
       '• Câu 1: 15,7 + 8,45 = 24,15.',
@@ -651,32 +628,29 @@ const DEF = {
   },
   L7: {
     src: [
-      '• SGK Tiếng Việt 5 Tập 1 (Kết nối tri thức với cuộc sống) — Luyện từ và câu (Tuần 4–13):',
-      '  - Từ đồng nghĩa và Từ đa nghĩa (nghĩa gốc, nghĩa chuyển).',
-      '  - Đại từ và Kết từ (cặp kết từ nối các vế câu ghép).',
-      '• Nguồn bài tập rèn câu: Chuyên đề Luyện từ và câu lớp 5 trên VietJack.com và VnDoc.com.'
+      '• VietJack.com — Chuyên đề Luyện từ và câu Lớp 5 Kết nối tri thức (Từ đồng nghĩa, Từ đa nghĩa, Đại từ, Kết từ).',
+      '• Loigiaihay.com — Giải vở bài tập & SGK Tiếng Việt 5 Tập 1 KNTT.'
     ].join('\n'),
     links: [
-      ['Luyện từ & câu 5 (VietJack)', 'https://vietjack.com/tieng-viet-5-kn/index.jsp'],
-      ['Bài tập Từ đồng nghĩa/đa nghĩa (VnDoc)', 'https://vndoc.com/tieng-viet-lop-5'],
-      ['Giải Tiếng Việt 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-viet-lop-5-ket-noi-tri-thuc-c1737.html']
+      ['Luyện từ & câu 5 KNTT (VietJack)', 'https://vietjack.com/tieng-viet-5-kn/index.jsp'],
+      ['Giải Tiếng Việt 5 KNTT (Loigiaihay)', 'https://loigiaihay.com/tieng-viet-lop-5-ket-noi-tri-thuc-c1737.html']
     ],
     p: [
       ['0–15','Khởi động mở rộng vốn từ','Trò chơi nối từ đồng nghĩa nhanh (đẹp – xinh, to – lớn...)','Phản xạ tìm từ'],
-      ['15–40','Từ đồng nghĩa & Từ đa nghĩa','Phân biệt nghĩa gốc và nghĩa chuyển qua ví dụ gần gũi (chân bàn, mũi thuyền...) (câu 1–3)','Làm bài tập phân loại'],
+      ['15–40','Từ đồng nghĩa & Từ đa nghĩa','Phân biệt nghĩa gốc và nghĩa chuyển qua ví dụ gần gũi (chân bàn, mũi thuyền, mắt na...) (câu 1–3)','Làm bài tập phân loại'],
       ['40–60','Đại từ & Kết từ nối câu','Luyện dùng kết từ phù hợp để nối hai vế câu (câu 4–5)','Điền từ và đặt câu'],
       ['60–70','Nghỉ giải lao','Nghỉ 10 phút','Thư giãn'],
       ['70–95','Chữa lỗi viết câu','Nhận diện câu thiếu chủ ngữ hoặc vị ngữ và sửa lại cho hoàn chỉnh (câu 6–7)','Sửa câu sai thành câu đúng'],
       ['95–110','Đọc hiểu đoạn văn ngắn','Đọc đoạn văn 6 câu và trả lời 2 câu hỏi kiểm tra cuối buổi','Đọc và viết câu trả lời']
     ],
     ws: [
-      'Gạch dưới từ không cùng nhóm đồng nghĩa: (a) chăm chỉ, siêng năng, lười biếng, cần cù. (b) bảo vệ, giữ gìn, phá hoại, che chở.',
-      'Trong hai cụm từ “đôi mắt bé” và “mắt na”, từ “mắt” nào mang nghĩa gốc, từ nào mang nghĩa chuyển?',
-      'Đặt một câu có từ “chạy” mang nghĩa chuyển (gợi ý: đồng hồ chạy, xe chạy).',
-      'Điền kết từ thích hợp (tuy... nhưng..., vì... nên...) vào chỗ trống: “... nhà xa ... bạn Lan luôn đi học đúng giờ.”',
-      'Tìm đại từ trong câu: “Bố mẹ rất tự hào về tôi.”',
-      'Sửa lại câu sau cho đủ chủ ngữ và vị ngữ: “Qua bài học hôm nay, đã giúp em hiểu thêm về lịch sử.”',
-      'Viết 2 câu ghép có sử dụng cặp kết từ “không những... mà còn...” hoặc “nếu... thì...”.'
+      '[Trắc nghiệm - VietJack] Dòng nào dưới đây chỉ gồm các từ đồng nghĩa với từ “chăm chỉ”?  A. siêng năng, cần cù, lười biếng   |   B. siêng năng, cần cù, chịu khó   |   C. cần cù, thông minh, nhanh nhẹn   |   D. chịu khó, hiền lành, thật thà',
+      '[Tự luận] Trong hai cụm từ “đôi mắt bé” và “mắt na”, từ “mắt” nào mang nghĩa gốc, từ nào mang nghĩa chuyển?',
+      '[Tự luận] Đặt một câu có từ “chạy” mang nghĩa chuyển (gợi ý: đồng hồ chạy, xe chạy).',
+      '[Tự luận] Điền cặp kết từ thích hợp (Tuy... nhưng..., Vì... nên...) vào chỗ trống: “... nhà xa ... bạn Lan luôn đi học đúng giờ.”',
+      '[Tự luận] Tìm đại từ trong câu: “Bố mẹ rất tự hào về tôi.”',
+      '[Sửa lỗi câu - Loigiaihay] Sửa lại câu sau cho đủ chủ ngữ và vị ngữ: “Qua bài học hôm nay, đã giúp em hiểu thêm về lịch sử.”',
+      '[Tự luận] Viết 2 câu ghép có sử dụng cặp kết từ “không những... mà còn...” hoặc “nếu... thì...”.'
     ].join('\n'),
     hw: [
       'Tìm 3 từ đồng nghĩa với từ “dũng cảm”.',
@@ -684,9 +658,9 @@ const DEF = {
       'Hoàn thiện câu ghép: “Nếu trời nắng đẹp thì ...”'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: (a) lười biếng; (b) phá hoại.',
-      '• Câu 2: “đôi mắt bé” là nghĩa gốc (chỉ cơ quan thị giác); “mắt na” là nghĩa chuyển (chỉ các mắt trên vỏ quả na).',
+      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI BÀI TẬP TRÊN LỚP (Chuẩn VietJack / Loigiaihay) ===',
+      '• Câu 1: Chọn B (siêng năng, cần cù, chịu khó).',
+      '• Câu 2: “đôi mắt bé” là nghĩa gốc (chỉ cơ quan thị giác của người/động vật); “mắt na” là nghĩa chuyển (chỉ các mắt trên vỏ quả na).',
       '• Câu 3: Ví dụ: Chiếc đồng hồ trên tường vẫn chạy đều đặn.',
       '• Câu 4: Tuy nhà xa nhưng bạn Lan luôn đi học đúng giờ.',
       '• Câu 5: Đại từ: tôi.',
@@ -702,30 +676,28 @@ const DEF = {
   },
   L8: {
     src: [
-      '• SGK Tiếng Anh 5 Global Success (Tập 1) — NXB Giáo dục Việt Nam:',
-      '  - Unit 4: Our free-time activities; Unit 6: Our school rooms (Hoạt động hằng ngày & Thì hiện tại đơn).',
-      '• Nguồn luyện tập & audio chuẩn: Hoclieu.vn (Tiếng Anh 5 Global Success) và Loigiaihay.com.'
+      '• VietJack.com — Bài tập Tiếng Anh 5 Global Success Unit 4 (Our free-time activities) & Unit 6 (Our school rooms).',
+      '• Loigiaihay.com — Ngữ pháp Thì hiện tại đơn Tiếng Anh 5 Global Success & Đề luyện tập.'
     ].join('\n'),
     links: [
-      ['Học liệu Global Success 5', 'https://hoclieu.vn'],
-      ['Ngữ pháp Tiếng Anh 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-anh-lop-5-global-success-c1738.html'],
-      ['Bài tập Thì hiện tại đơn 5 (VietJack)', 'https://vietjack.com/tieng-anh-5-gs/index.jsp']
+      ['Tiếng Anh 5 GS Unit 4 (VietJack)', 'https://vietjack.com/tieng-anh-5-gs/index.jsp'],
+      ['Tiếng Anh 5 Global Success (Loigiaihay)', 'https://loigiaihay.com/tieng-anh-lop-5-global-success-c1738.html']
     ],
     p: [
       ['0–15','Khởi động ôn từ cũ','Kiểm tra nhanh 5 từ vựng và 2 câu tiếng Anh của buổi trước','Đọc và viết lại'],
-      ['15–40','Từ vựng hoạt động hằng ngày','Học 10 cụm từ Global Success 5: get up, have breakfast, go to school, do homework, watch TV...','Đọc theo và ghép với giờ trong ngày'],
+      ['15–40','Từ vựng hoạt động hằng ngày','Học 10 cụm từ Global Success 5: get up, have breakfast, go to school, do homework, watch TV, surf the Internet...','Đọc theo và ghép với giờ trong ngày'],
       ['40–60','Thì hiện tại đơn (Ngôi I/You vs He/She)','So sánh: I go to school vs She goes to school; I watch TV vs He watches TV (câu 1–4)','Làm bài chia động từ'],
       ['60–70','Nghỉ giải lao','Nghỉ 10 phút','Thư giãn'],
-      ['70–95','Đọc hiểu đoạn văn ngắn','Đọc đoạn văn 50 từ về thời gian biểu của bạn Mai và trả lời câu hỏi (câu 5–6)','Đọc và khoanh đáp án'],
+      ['70–95','Đọc hiểu đoạn văn ngắn','Đọc đoạn văn 50 từ về thời gian biểu của bạn Mai và trả lời câu hỏi (câu 5)','Đọc và trả lời câu hỏi'],
       ['95–110','Viết đoạn ngắn 4 câu','Bé viết 4 câu kể về một ngày của em (sáng, chiều, tối)','Tự viết và đọc to']
     ],
     ws: [
-      'Chọn từ đúng trong ngoặc: I (get / gets) up at 6 o’clock every morning.',
-      'Chọn từ đúng trong ngoặc: My brother (go / goes) to school at 7 o’clock.',
-      'Chọn từ đúng trong ngoặc: She (watch / watches) TV in the evening.',
-      'Điền từ thích hợp (breakfast, homework, bed): In the evening, I do my ___ and go to ___ at 9.30.',
-      'Đọc đoạn văn: “Hello, I am Mai. Every day, I get up at 6.15. I have breakfast at 6.45 and go to school at 7.15. In the afternoon, I play badminton with my friends.” Hỏi: (a) What time does Mai get up? (b) What does she do in the afternoon?',
-      'Viết 3–4 câu tiếng Anh kể về hoạt động hằng ngày của em.'
+      '[Trắc nghiệm - VietJack] I ___ up at 6 o’clock every morning.  A. get   |   B. gets   |   C. getting   |   D. to get',
+      '[Trắc nghiệm - Loigiaihay] My brother ___ to school at 7 o’clock.  A. go   |   B. goes   |   C. going   |   D. is go',
+      '[Trắc nghiệm] She often ___ TV in the evening.  A. watch   |   B. watchs   |   C. watches   |   D. watching',
+      '[Điền từ] Điền từ thích hợp (breakfast, homework, bed): In the evening, I do my ___ and go to ___ at 9.30.',
+      '[Đọc hiểu - Đề Global Success 5] Đọc đoạn văn: “Hello, I am Mai. Every day, I get up at 6.15. I have breakfast at 6.45 and go to school at 7.15. In the afternoon, I play badminton with my friends.”\nTrả lời câu hỏi: (a) What time does Mai get up?   (b) What does she do in the afternoon?',
+      '[Viết đoạn] Viết 3–4 câu tiếng Anh kể về hoạt động hằng ngày của em.'
     ].join('\n'),
     hw: [
       'Chép mỗi cụm từ 3 lần: get up, have breakfast, do homework, play badminton.',
@@ -733,12 +705,12 @@ const DEF = {
       'Dịch sang tiếng Anh: “Em đi ngủ lúc 9 giờ tối.”'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: I get up at 6 o’clock every morning.',
-      '• Câu 2: My brother goes to school at 7 o’clock.',
-      '• Câu 3: She watches TV in the evening.',
+      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI BÀI TẬP TRÊN LỚP (Chuẩn VietJack / Loigiaihay) ===',
+      '• Câu 1: Chọn A (get). Chủ ngữ I dùng động từ nguyên thể.',
+      '• Câu 2: Chọn B (goes). Chủ ngữ My brother (ngôi thứ 3 số ít) nên động từ go thêm es -> goes.',
+      '• Câu 3: Chọn C (watches). Động từ tận cùng bằng ch thêm es -> watches.',
       '• Câu 4: In the evening, I do my homework and go to bed at 9.30.',
-      '• Câu 5: (a) She gets up at 6.15.  (b) She plays badminton with her friends.',
+      '• Câu 5: (a) She gets up at 6.15.   (b) She plays badminton with her friends.',
       '• Câu 6: Ví dụ: I get up at 6.30. I have breakfast and go to school at 7.15. In the evening, I do my homework.',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
@@ -750,15 +722,12 @@ const DEF = {
   },
   L9: {
     src: [
-      '• SGK Toán 5 Tập 2 (Kết nối tri thức với cuộc sống) — Chủ đề 7: Tỉ số và các bài toán liên quan:',
-      '  - Bài 40: Tìm tỉ số phần trăm của hai số.',
-      '  - Bài 41: Tìm giá trị phần trăm của một số.',
-      '• Nguồn bài tập cơ bản: Chuyên đề Tỉ số phần trăm lớp 5 trên OLM.vn và VnDoc.com.'
+      '• VietJack.com — Toán 5 Tập 2 Kết nối tri thức: Bài 40 (Tìm tỉ số phần trăm của hai số) & Bài 41 (Tìm giá trị phần trăm của một số).',
+      '• Loigiaihay.com — Giải Toán 5 Tập 2 KNTT & Chuyên đề Tỉ số phần trăm lớp 5.'
     ].join('\n'),
     links: [
-      ['Tỉ số phần trăm Lớp 5 (OLM)', 'https://olm.vn'],
-      ['Bài tập Tỉ số phần trăm (VnDoc)', 'https://vndoc.com/toan-lop-5'],
-      ['Giải Toán 5 Tập 2 KNTT (Loigiaihay)', 'https://loigiaihay.com/toan-lop-5-ket-noi-tri-thuc-c1736.html']
+      ['Toán 5 Tập 2 KNTT (VietJack)', 'https://vietjack.com/toan-5-kn/index.jsp'],
+      ['Giải Toán 5 KNTT (Loigiaihay)', 'https://loigiaihay.com/toan-lop-5-ket-noi-tri-thuc-c1736.html']
     ],
     p: [
       ['0–15','Khởi động phân số & số thập phân','Chuyển đổi nhanh phân số thập phân (1/2 = 0,5 = 50%; 1/4 = 0,25 = 25%)','Tính nhẩm và ghi nhớ'],
@@ -766,17 +735,17 @@ const DEF = {
       ['40–60','Dạng 1: Tìm tỉ số phần trăm của hai số','Chốt công thức: Lấy số thứ nhất chia số thứ hai rồi nhân nhẩm với 100 và viết thêm % (câu 4–5)','Giải bài tập áp dụng'],
       ['60–70','Nghỉ giải lao','Nghỉ 10 phút','Thư giãn'],
       ['70–95','Dạng 2: Tìm giá trị phần trăm của một số','Chốt công thức: Lấy số đó chia cho 100 rồi nhân với số phần trăm (câu 6–7)','Giải toán có lời văn'],
-      ['95–110','Kiểm tra cuối buổi','Bé tự giải 1 bài toán tổng hợp ngắn (câu 8)','Tự làm và trình bày lời giải']
+      ['95–110','Kiểm tra cuối buổi','Bé tự giải 1 bài toán giảm giá thực tế (câu 8)','Tự làm và trình bày lời giải']
     ],
     ws: [
-      'Viết các số thập phân sau dưới dạng tỉ số phần trăm: 0,45 = ... ; 0,08 = ... ; 1,2 = ...',
-      'Viết các tỉ số phần trăm sau dưới dạng số thập phân: 35% = ... ; 5% = ... ; 150% = ...',
-      'Tính: 25% + 37% = ? ; 100% − 42% = ?',
-      'Tìm tỉ số phần trăm của hai số: 15 và 60.',
-      'Lớp 5C có 40 học sinh, trong đó có 24 học sinh nam. Tính tỉ số phần trăm của số học sinh nam và số học sinh cả lớp.',
-      'Tính 20% của 150 kg.',
-      'Một cửa hàng có 500 kg gạo. Buổi sáng cửa hàng đã bán được 30% số gạo đó. Hỏi buổi sáng cửa hàng đã bán được bao nhiêu ki-lô-gam gạo?',
-      'Một chiếc cặp sách có giá 200 000 đồng. Nhân dịp năm mới, cửa hàng giảm giá 15%. Hỏi chiếc cặp sách được giảm bao nhiêu tiền?'
+      '[Trắc nghiệm - VietJack] Số thập phân 0,08 viết dưới dạng tỉ số phần trăm là:  A. 80%   |   B. 8%   |   C. 0,8%   |   D. 800%',
+      '[Tự luận] Viết các tỉ số phần trăm sau dưới dạng số thập phân:  35% = ... ;   5% = ... ;   150% = ...',
+      '[Tự luận] Tính:  25% + 37% = ? ;   100% − 42% = ?',
+      '[Tự luận] Tìm tỉ số phần trăm của hai số:  15 và 60.',
+      '[Toán có lời văn - Loigiaihay] Lớp 5C có 40 học sinh, trong đó có 24 học sinh nam. Tính tỉ số phần trăm của số học sinh nam và số học sinh cả lớp.',
+      '[Tự luận] Tính 20% của 150 kg.',
+      '[Toán có lời văn] Một cửa hàng có 500 kg gạo. Buổi sáng cửa hàng đã bán được 30% số gạo đó. Hỏi buổi sáng cửa hàng đã bán được bao nhiêu ki-lô-gam gạo?',
+      '[Toán thực tế] Một chiếc cặp sách có giá 200 000 đồng. Nhân dịp năm mới, cửa hàng giảm giá 15%. Hỏi sau khi giảm giá, chiếc cặp sách có giá bao nhiêu tiền?'
     ].join('\n'),
     hw: [
       'Viết dưới dạng tỉ số phần trăm: 0,6 = ... ; 0,12 = ...',
@@ -785,18 +754,18 @@ const DEF = {
       'Một vườn cây có 200 cây, trong đó 45% là cây cam. Hỏi vườn đó có bao nhiêu cây cam?'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: 0,45 = 45%; 0,08 = 8%; 1,2 = 120%.',
-      '• Câu 2: 35% = 0,35; 5% = 0,05; 150% = 1,5.',
-      '• Câu 3: 25% + 37% = 62%; 100% − 42% = 58%.',
+      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI BÀI TẬP TRÊN LỚP (Chuẩn VietJack / Loigiaihay) ===',
+      '• Câu 1: Chọn B (8%). Vì 0,08 = 8/100 = 8%.',
+      '• Câu 2: 35% = 0,35;   5% = 0,05;   150% = 1,5.',
+      '• Câu 3: 25% + 37% = 62%;   100% − 42% = 58%.',
       '• Câu 4: Tỉ số phần trăm của 15 và 60 là: 15 : 60 = 0,25 = 25%.',
       '• Câu 5: Tỉ số phần trăm của số học sinh nam và số học sinh cả lớp là: 24 : 40 = 0,6 = 60%.',
       '• Câu 6: 20% của 150 kg là: 150 : 100 × 20 = 30 (kg).',
       '• Câu 7: Buổi sáng cửa hàng đã bán được số gạo là: 500 : 100 × 30 = 150 (kg).',
-      '• Câu 8: Chiếc cặp sách được giảm số tiền là: 200 000 : 100 × 15 = 30 000 (đồng).',
+      '• Câu 8: Số tiền chiếc cặp sách được giảm là: 200 000 : 100 × 15 = 30 000 (đồng).\n  Giá bán chiếc cặp sách sau khi giảm giá là: 200 000 − 30 000 = 170 000 (đồng).',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
-      '• Câu 1: 0,6 = 60%; 0,12 = 12%.',
+      '• Câu 1: 0,6 = 60%;   0,12 = 12%.',
       '• Câu 2: Tỉ số phần trăm của 12 và 40 là: 12 : 40 = 0,3 = 30%.',
       '• Câu 3: 15% của 300 m là: 300 : 100 × 15 = 45 (m).',
       '• Câu 4: Vườn đó có số cây cam là: 200 : 100 × 45 = 90 (cây).'
@@ -805,14 +774,12 @@ const DEF = {
   },
   L10: {
     src: [
-      '• SGK Tiếng Việt 5 Tập 1 & Tập 2 (Kết nối tri thức với cuộc sống):',
-      '  - Phần Viết: Viết đoạn văn nêu tình cảm, cảm xúc về một người, một sự việc hoặc một câu chuyện.',
-      '• Nguồn dàn ý & đoạn văn mẫu: Tuyển tập đoạn văn nêu tình cảm, cảm xúc lớp 5 trên VietJack.com và Loigiaihay.com.'
+      '• VietJack.com — Tuyển tập đoạn văn nêu tình cảm, cảm xúc lớp 5 Kết nối tri thức.',
+      '• Loigiaihay.com — Hướng dẫn viết đoạn văn nêu tình cảm, cảm xúc về một người, một sự việc Lớp 5.'
     ].join('\n'),
     links: [
-      ['Đoạn văn nêu cảm xúc 5 (VietJack)', 'https://vietjack.com/tieng-viet-5-kn/index.jsp'],
-      ['Tập làm văn lớp 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-viet-lop-5-ket-noi-tri-thuc-c1737.html'],
-      ['Văn mẫu lớp 5 (VnDoc)', 'https://vndoc.com/van-mau-lop-5']
+      ['Văn mẫu nêu cảm xúc 5 (VietJack)', 'https://vietjack.com/tieng-viet-5-kn/index.jsp'],
+      ['Tiếng Việt 5 KNTT (Loigiaihay)', 'https://loigiaihay.com/tieng-viet-lop-5-ket-noi-tri-thuc-c1737.html']
     ],
     p: [
       ['0–15','Khởi động quan sát & cảm xúc','Cho bé xem 1 bức ảnh hoặc nhớ lại 1 kỷ niệm vui với thầy cô/bạn bè','Kể 3 chi tiết nhớ nhất'],
@@ -823,21 +790,21 @@ const DEF = {
       ['95–110','Đọc soát lỗi & Tổng kết chặng 1','Cùng bé đọc to bài viết, sửa lỗi chính tả, dấu câu; khen ngợi sự tiến bộ sau 10 buổi','Đọc bài và nhận lời khen']
     ],
     ws: [
-      'Thêm từ ngữ gợi tả để câu sau sinh động hơn: “Cô giáo em có nụ cười đẹp.”',
-      'Viết 1 câu mở đoạn giới thiệu tình cảm của em dành cho bà (hoặc mẹ).',
-      'Viết 1 câu kết đoạn khẳng định tình cảm và lời hứa của em.',
-      'Dựa vào dàn ý 3 phần vừa lập, hãy viết một đoạn văn (5–7 câu) nêu tình cảm, cảm xúc của em đối với một người thân trong gia đình hoặc một thầy/cô giáo mà em yêu quý.'
+      '[Luyện viết câu - VietJack] Thêm từ ngữ gợi tả để câu sau sinh động hơn: “Cô giáo em có nụ cười đẹp.”',
+      '[Luyện viết mở đoạn] Viết 1 câu mở đoạn giới thiệu tình cảm của em dành cho bà (hoặc mẹ).',
+      '[Luyện viết kết đoạn] Viết 1 câu kết đoạn khẳng định tình cảm và lời hứa của em.',
+      '[Tập làm văn - Đề Loigiaihay] Dựa vào dàn ý 3 phần vừa lập, hãy viết một đoạn văn (5–7 câu) nêu tình cảm, cảm xúc của em đối với một người thân trong gia đình hoặc một thầy/cô giáo mà em yêu quý.'
     ].join('\n'),
     hw: [
       'Đọc lại đoạn văn đã viết cho bố mẹ nghe và nhờ bố mẹ nhận xét.',
       'Chép lại đoạn văn vào vở luyện viết sạch đẹp để làm tài liệu mẫu cho Học kỳ 2.'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '=== I. ĐÁP ÁN & GỢI Ý LÀM BÀI (Chuẩn VietJack / Loigiaihay) ===',
       '• Câu 1: Gợi ý: “Cô giáo em có nụ cười hiền hậu, ấm áp như ánh nắng ban mai, luôn làm chúng em thấy vui vẻ mỗi khi đến lớp.”',
       '• Câu 2: Gợi ý mở đoạn: “Trong gia đình, người em yêu thương và kính trọng nhất là bà ngoại của em.”',
       '• Câu 3: Gợi ý kết đoạn: “Em luôn yêu quý bà và tự nhủ sẽ chăm ngoan, học giỏi để bà luôn vui lòng.”',
-      '• Câu 4: Đoạn văn mẫu gợi ý (6 câu): Trong gia đình, người em yêu thương và gắn bó nhất là mẹ của em. Mẹ năm nay ngoài ba mươi tuổi, dáng người mảnh mai với mái tóc đen dài luôn được buộc gọn gàng. Hằng ngày, dù công việc ở cơ quan rất bận rộn, mẹ vẫn dậy sớm chuẩn bị bữa sáng và đưa em đến trường đúng giờ. Mỗi tối, mẹ lại kiên nhẫn ngồi bên bàn học, nhẹ nhàng giảng giải từng bài toán khó cho em. Ánh mắt dịu dàng và bàn tay ấm áp của mẹ luôn tiếp thêm động lực giúp em tự tin hơn trong học tập. Em rất yêu mẹ và hứa sẽ cố gắng học thật chăm chỉ để không phụ lòng mong mỏi của mẹ.',
+      '• Câu 4: Đoạn văn mẫu gợi ý (6 câu — Tham khảo VietJack / Loigiaihay):\n  Trong gia đình, người em yêu thương và gắn bó nhất là mẹ của em. Mẹ năm nay ngoài ba mươi tuổi, dáng người mảnh mai với mái tóc đen dài luôn được buộc gọn gàng. Hằng ngày, dù công việc ở cơ quan rất bận rộn, mẹ vẫn dậy sớm chuẩn bị bữa sáng và đưa em đến trường đúng giờ. Mỗi tối, mẹ lại kiên nhẫn ngồi bên bàn học, nhẹ nhàng giảng giải từng bài toán khó cho em. Ánh mắt dịu dàng và bàn tay ấm áp của mẹ luôn tiếp thêm động lực giúp em tự tin hơn trong học tập. Em rất yêu mẹ và hứa sẽ cố gắng học thật chăm chỉ để không phụ lòng mong mỏi của mẹ.',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
       '• Câu 1–2: Gia sư kiểm tra vở luyện viết sạch đẹp vào buổi học tiếp theo.'
@@ -845,6 +812,141 @@ const DEF = {
     tn: 'Tổng kết 10 buổi đầu tiên: xuất báo cáo tổng hợp và gửi lời nhắn động viên phụ huynh về những tiến bộ của con.'
   }
 };
+
+// Bộ 3 Đề thi thử Cuối học kì 1 chuẩn cấu trúc VietJack & Loigiaihay (Sách Kết nối tri thức & Global Success 5)
+const MOCK_EXAMS = [
+  {
+    id: 'M1',
+    subject: 'Toán',
+    title: 'Đề thi thử Cuối học kì 1 — Toán Lớp 5 (Kết nối tri thức) — Đề số 01',
+    source: 'Tổng hợp chuẩn cấu trúc Bộ đề thi HK1 Toán 5 KNTT trên VietJack & Loigiaihay (Thời gian: 40 phút)',
+    url: 'https://vietjack.com/de-thi-lop-5/de-thi-toan-lop-5-hoc-ki-1-ket-noi-tri-thuc.jsp',
+    urlLabel: 'Xem thêm đề Toán 5 trên VietJack',
+    url2: 'https://loigiaihay.com/de-thi-hoc-ki-1-toan-lop-5-c404.html',
+    url2Label: 'Xem thêm đề Toán 5 trên Loigiaihay',
+    questions: [
+      'PHẦN I. TRẮC NGHIỆM (3 điểm — Khoanh vào chữ đặt trước câu trả lời đúng)',
+      'Câu 1 (0,5đ): Số thập phân gồm “mười tám đơn vị, sáu phần trăm” được viết là:  A. 18,6   |   B. 18,06   |   C. 18,006   |   D. 18,60',
+      'Câu 2 (0,5đ): Chữ số 5 trong số thập phân 34,259 thuộc hàng nào?  A. Hàng chục   |   B. Hàng phần mười   |   C. Hàng phần trăm   |   D. Hàng phần nghìn',
+      'Câu 3 (0,5đ): Số thích hợp điền vào chỗ chấm: 2 ha 400 m² = ... m² là:  A. 2 400   |   B. 20 400   |   C. 200 400   |   D. 24 000',
+      'Câu 4 (0,5đ): Kết quả của phép tính 12,5 × 8 là:  A. 10   |   B. 100   |   C. 1 000   |   D. 1,0',
+      'Câu 5 (0,5đ): Một hình tam giác có độ dài đáy 14 cm, chiều cao 6 cm. Diện tích hình tam giác đó là:  A. 84 cm²   |   B. 42 cm²   |   C. 20 cm²   |   D. 40 cm²',
+      'Câu 6 (0,5đ): Một hình tròn có bán kính r = 5 cm. Chu vi hình tròn đó là:  A. 15,7 cm   |   B. 31,4 cm   |   C. 78,5 cm   |   D. 314 cm',
+      'PHẦN II. TỰ LUẬN (7 điểm)',
+      'Bài 1 (2 điểm): Đặt tính rồi tính:  a) 46,8 + 27,95     b) 85,2 − 39,46     c) 6,5 × 3,4     d) 31,5 : 4,5',
+      'Bài 2 (1,5 điểm): Tìm x biết:  a) x + 14,6 = 32,9     b) x × 2,5 = 18,5',
+      'Bài 3 (2,5 điểm): Một mảnh vườn hình thang có đáy lớn 24 m, đáy bé 16 m, chiều cao 15 m. Tính diện tích mảnh vườn hình thang đó.',
+      'Bài 4 (1 điểm): Tính bằng cách thuận tiện nhất:  3,6 × 7,5 + 3,6 × 2,5'
+    ].join('\n'),
+    answerKey: [
+      '=== ĐÁP ÁN & HƯỚNG DẪN CHẤM CHI TIẾT (ĐỀ THI THỬ TOÁN 5 KNTT — ĐỀ 01) ===',
+      'PHẦN I. TRẮC NGHIỆM (3 điểm — Mỗi câu đúng được 0,5 điểm)',
+      '• Câu 1: Chọn B (18,06).',
+      '• Câu 2: Chọn C (Hàng phần trăm).',
+      '• Câu 3: Chọn B (20 400). Vì 2 ha = 20 000 m²; 20 000 + 400 = 20 400 (m²).',
+      '• Câu 4: Chọn B (100).',
+      '• Câu 5: Chọn B (42 cm²). Giải thích: 14 × 6 : 2 = 42 (cm²).',
+      '• Câu 6: Chọn B (31,4 cm). Giải thích: 5 × 2 × 3,14 = 31,4 (cm).',
+      '',
+      'PHẦN II. TỰ LUẬN (7 điểm)',
+      '• Bài 1 (2 điểm — Mỗi phép tính đúng 0,5 điểm):\n  a) 46,8 + 27,95 = 74,75\n  b) 85,2 − 39,46 = 45,74\n  c) 6,5 × 3,4 = 22,1\n  d) 31,5 : 4,5 = 7',
+      '• Bài 2 (1,5 điểm — Mỗi ý đúng 0,75 điểm):\n  a) x + 14,6 = 32,9 => x = 32,9 − 14,6 = 18,3\n  b) x × 2,5 = 18,5 => x = 18,5 : 2,5 = 7,4',
+      '• Bài 3 (2,5 điểm):\n  Bài giải:\n  Diện tích mảnh vườn hình thang là: (24 + 16) × 15 : 2 = 300 (m²)\n  Đáp số: 300 m².',
+      '• Bài 4 (1 điểm):\n  3,6 × 7,5 + 3,6 × 2,5 = 3,6 × (7,5 + 2,5) = 3,6 × 10 = 36.'
+    ].join('\n')
+  },
+  {
+    id: 'M2',
+    subject: 'Tiếng Việt',
+    title: 'Đề thi thử Cuối học kì 1 — Tiếng Việt Lớp 5 (Kết nối tri thức) — Đề số 01',
+    source: 'Tổng hợp chuẩn cấu trúc Bộ đề thi HK1 Tiếng Việt 5 KNTT trên VietJack & Loigiaihay (Thời gian: 40 phút)',
+    url: 'https://vietjack.com/de-thi-lop-5/de-thi-tieng-viet-lop-5-hoc-ki-1-ket-noi-tri-thuc.jsp',
+    urlLabel: 'Xem thêm đề Tiếng Việt 5 trên VietJack',
+    url2: 'https://loigiaihay.com/de-thi-hoc-ki-1-tieng-viet-lop-5-c405.html',
+    url2Label: 'Xem thêm đề Tiếng Việt 5 trên Loigiaihay',
+    questions: [
+      'PHẦN I. ĐỌC HIỂU & LUYỆN TỪ VÀ CÂU (6 điểm)',
+      'Đọc đoạn văn sau và trả lời các câu hỏi:',
+      '“Buổi sáng trên bản vùng cao thật yên bình. Sương mù giăng nhẹ trên những mái nhà sàn lợp gỗ. Từ phía chân núi, mặt trời từ từ nhô lên, tỏa những tia nắng ấm áp xuống thửa ruộng bậc thang vàng óng. Tiếng suối chảy róc rách hòa cùng tiếng chim hót líu lo tạo nên một bản nhạc vui tươi của núi rừng.”',
+      'Câu 1 (0,5đ): Đoạn văn trên miêu tả cảnh vật vào thời điểm nào trong ngày?  A. Buổi trưa   |   B. Buổi sáng   |   C. Buổi chiều   |   D. Buổi tối',
+      'Câu 2 (0,5đ): Những âm thanh nào được nhắc đến trong đoạn văn?  A. Tiếng gió thổi và tiếng lá rơi   |   B. Tiếng suối chảy róc rách và tiếng chim hót líu lo   |   C. Tiếng gà gáy và tiếng bước chân   |   D. Tiếng mưa rơi và tiếng sấm',
+      'Câu 3 (1đ): Tìm 3 tính từ miêu tả màu sắc hoặc đặc điểm của cảnh vật trong đoạn văn trên.',
+      'Câu 4 (1đ): Tìm 2 từ đồng nghĩa với từ “yên bình”.',
+      'Câu 5 (1đ): Xác định danh từ, động từ trong câu: “Sương mù giăng nhẹ trên những mái nhà sàn.”',
+      'Câu 6 (2đ): Điền cặp kết từ thích hợp vào chỗ trống và đặt 1 câu ghép có sử dụng cặp kết từ “Không những... mà còn...”:  “... trời rét đậm ... các bạn nhỏ vùng cao vẫn đến trường đầy đủ.”',
+      'PHẦN II. TẬP LÀM VĂN (4 điểm)',
+      'Đề bài: Viết một đoạn văn (4–5 câu) giới thiệu một nhân vật trong cuốn sách hoặc câu chuyện mà em yêu thích.'
+    ].join('\n'),
+    answerKey: [
+      '=== ĐÁP ÁN & HƯỚNG DẪN CHẤM CHI TIẾT (ĐỀ THI THỬ TIẾNG VIỆT 5 KNTT — ĐỀ 01) ===',
+      'PHẦN I. ĐỌC HIỂU & LUYỆN TỪ VÀ CÂU (6 điểm)',
+      '• Câu 1 (0,5đ): Chọn B (Buổi sáng).',
+      '• Câu 2 (0,5đ): Chọn B (Tiếng suối chảy róc rách và tiếng chim hót líu lo).',
+      '• Câu 3 (1đ): Các tính từ trong đoạn văn: yên bình, nhẹ, ấm áp, vàng óng, vui tươi (nêu đúng 3 từ đạt điểm tối đa).',
+      '• Câu 4 (1đ): Hai từ đồng nghĩa với “yên bình”: thanh bình, bình yên (hoặc yên tĩnh, thái bình).',
+      '• Câu 5 (1đ): Danh từ: sương mù, mái nhà sàn; Động từ: giăng.',
+      '• Câu 6 (2đ):\n  - Điền cặp kết từ: “Tuy trời rét đậm nhưng các bạn nhỏ vùng cao vẫn đến trường đầy đủ.” (1đ)\n  - Đặt câu ghép: “Bạn Minh không những học giỏi Toán mà còn vẽ rất đẹp.” (1đ)',
+      '',
+      'PHẦN II. TẬP LÀM VĂN (4 điểm)',
+      '• Yêu cầu: Viết đúng đoạn văn 4–5 câu giới thiệu được nhân vật trong sách/truyện (nêu tên nhân vật, tên câu chuyện, ngoại hình/tính cách, hành động tiêu biểu và cảm nghĩ của em), đúng chính tả, diễn đạt trôi chảy.',
+      '• Đoạn văn mẫu (Chuẩn VietJack / Loigiaihay):\n  Trong câu chuyện cổ tích “Thạch Sanh”, nhân vật mà em yêu mến và khâm phục nhất là chàng Thạch Sanh. Thạch Sanh có vóc dáng vạm vỡ, khỏe mạnh cùng tính tình hiền lành, thật thà và dũng cảm. Chàng đã không quản nguy hiểm, dũng cảm tiêu diệt chằn tinh và đại bàng hung dữ để cứu công chúa và người dân. Dù bị Lí Thông nhiều lần lừa gạt, hãm hại nhưng Thạch Sanh vẫn rộng lượng tha thứ. Qua nhân vật Thạch Sanh, em học được bài học quý về lòng nhân hậu, sự trung thực và tinh thần dũng cảm.'
+    ].join('\n')
+  },
+  {
+    id: 'M3',
+    subject: 'Tiếng Anh',
+    title: 'Đề thi thử Cuối học kì 1 — Tiếng Anh Lớp 5 (Global Success) — Đề số 01',
+    source: 'Tổng hợp chuẩn cấu trúc Bộ đề thi HK1 Tiếng Anh 5 Global Success trên VietJack & Loigiaihay (Thời gian: 35 phút)',
+    url: 'https://vietjack.com/de-thi-lop-5/de-thi-tieng-anh-lop-5-hoc-ki-1-global-success.jsp',
+    urlLabel: 'Xem thêm đề Tiếng Anh 5 trên VietJack',
+    url2: 'https://loigiaihay.com/de-thi-hoc-ki-1-tieng-anh-lop-5-c406.html',
+    url2Label: 'Xem thêm đề Tiếng Anh 5 trên Loigiaihay',
+    questions: [
+      'PART 1. ODD ONE OUT (2 points — Chọn từ khác loại)',
+      '1. A. Vietnamese   |   B. American   |   C. Malaysia   |   D. Japanese',
+      '2. A. library   |   B. classroom   |   C. playground   |   D. friendly',
+      '3. A. Maths   |   B. Science   |   C. Tuesday   |   D. English',
+      '4. A. play   |   B. watch   |   C. read   |   D. weekend',
+      'PART 2. CHOOSE THE CORRECT ANSWER (3 points — Chọn đáp án đúng)',
+      '5. Where ___ you from? — I am from Viet Nam.  A. is   |   B. am   |   C. are   |   D. do',
+      '6. What is she like? — She is very ___ and helpful.  A. friend   |   B. friendly   |   C. friends   |   D. friendship',
+      '7. What do you do at the weekend? — I often ___ the Internet.  A. surf   |   B. surfs   |   C. surfing   |   D. to surf',
+      '8. My sister ___ TV in the evening.  A. watch   |   B. watches   |   C. watching   |   D. is watch',
+      '9. Would you like to be a teacher in the future? — Yes, I ___.  A. do   |   B. am   |   C. would   |   D. can',
+      '10. Reorder the words: favourite / What / your / subject / is / ?',
+      'PART 3. READ AND ANSWER (3 points — Đọc đoạn văn và trả lời câu hỏi)',
+      '“Hi! My name is Linh. I am in Class 5A at Nguyen Trai Primary School. My best friend is Hoa. She is ten years old. She is active and clever. Her favourite subject is English. At the weekend, we often go to the library and read books together.”',
+      '11. What class is Linh in?',
+      '12. What is Hoa like?',
+      '13. What do Linh and Hoa often do at the weekend?',
+      'PART 4. WRITING (2 points — Viết 3–4 câu tiếng Anh giới thiệu bản thân em: tên, tuổi, lớp, môn học yêu thích)'
+    ].join('\n'),
+    answerKey: [
+      '=== ĐÁP ÁN & HƯỚNG DẪN CHẤM CHI TIẾT (ĐỀ THI THỬ TIẾNG ANH 5 GLOBAL SUCCESS — ĐỀ 01) ===',
+      'PART 1. ODD ONE OUT (2 points — Mỗi câu đúng 0,5 điểm)',
+      '• 1. C (Malaysia là tên đất nước; Vietnamese, American, Japanese là từ chỉ quốc tịch).',
+      '• 2. D (friendly là tính từ chỉ tính cách; library, classroom, playground là địa điểm trong trường).',
+      '• 3. C (Tuesday là thứ trong tuần; Maths, Science, English là tên môn học).',
+      '• 4. D (weekend là danh từ; play, watch, read là động từ).',
+      '',
+      'PART 2. CHOOSE THE CORRECT ANSWER (3 points — Mỗi câu đúng 0,5 điểm)',
+      '• 5. C (are). Chủ ngữ you đi với to be là are.',
+      '• 6. B (friendly). Cần tính từ nối với helpful để miêu tả tính cách.',
+      '• 7. A (surf). Cụm từ cố định: surf the Internet (lướt mạng).',
+      '• 8. B (watches). Chủ ngữ My sister (số ít) -> động từ watch thêm es.',
+      '• 9. C (would). Câu hỏi bắt đầu bằng Would you like... -> trả lời Yes, I would.',
+      '• 10. What is your favourite subject?',
+      '',
+      'PART 3. READ AND ANSWER (3 points — Mỗi câu đúng 1 điểm)',
+      '• 11. She is in Class 5A (at Nguyen Trai Primary School).',
+      '• 12. She is active and clever.',
+      '• 13. They often go to the library and read books together.',
+      '',
+      'PART 4. WRITING (2 points)',
+      '• Đoạn viết mẫu chuẩn Global Success 5:\n  Hello! My name is Nam. I am ten years old. I am in Class 5C. My favourite subject is Maths.'
+    ].join('\n')
+  }
+];
 
 // Lưu trữ cục bộ dự phòng
 const rd = () => new Promise(r => {
@@ -911,10 +1013,11 @@ async function pullCloud(silent = false) {
     const data = await res.json();
     if (data && Array.isArray(data.lessons)) {
       const incoming = normalizeState(data);
-      mig(incoming);
+      const upgraded = mig(incoming);
       if ((incoming.settings?.updatedAt || 0) > (S.settings?.updatedAt || 0) || !silent) {
         S = incoming;
         wrLocal();
+        if (upgraded) pushCloud();
         const snEl = $('#sn');
         if (snEl) snEl.value = S.student.name || '';
         R();
@@ -970,8 +1073,9 @@ function normalizeState(raw) {
   };
 }
 
-function mig(target = S) {
-  if (!target || !Array.isArray(target.lessons)) return;
+function mig(target = S, forceRefresh = false) {
+  if (!target || !Array.isArray(target.lessons)) return false;
+  let changed = false;
   target.lessons.forEach(l => {
     l.files = l.files || [];
     l.links = Array.isArray(l.links) ? l.links : [];
@@ -980,21 +1084,49 @@ function mig(target = S) {
     if (d) {
       if (!l.seeded) {
         l.seeded = 1;
-        if (!l.plan.length) {
-          l.plan = d.p.map(([t, a, te, st]) => ({ t, a, te, st }));
-        }
+        if (!l.plan.length) l.plan = d.p.map(([t, a, te, st]) => ({ t, a, te, st }));
         ['ws', 'hw', 'tn'].forEach(k => {
           if (!String(l[k] || '').trim()) l[k] = d[k];
         });
         l.up = {};
+        changed = true;
       }
-      if (!String(l.src || '').trim()) l.src = d.src;
-      if (!l.links.length && d.links) l.links = d.links;
-      if (!String(l.key || '').includes('ĐÁP ÁN BÀI TẬP VỀ NHÀ')) {
-        l.key = d.key;
+      if (forceRefresh || (l.defVer || 0) < DEF_VERSION) {
+        l.src = d.src;
+        l.links = d.links;
+        if (forceRefresh || !l.customEdited) {
+          l.ws = d.ws;
+          l.hw = d.hw;
+          l.key = d.key;
+          l.tn = d.tn;
+          if (!l.plan.length || forceRefresh) {
+            l.plan = d.p.map(([t, a, te, st]) => ({ t, a, te, st }));
+          }
+        }
+        l.defVer = DEF_VERSION;
+        changed = true;
       }
+      if (!String(l.src || '').trim()) { l.src = d.src; changed = true; }
+      if (!l.links.length && d.links) { l.links = d.links; changed = true; }
+      if (!String(l.key || '').trim()) { l.key = d.key; changed = true; }
     }
   });
+  return changed;
+}
+
+function refreshVietJackBank() {
+  ask = {
+    m: 'Cập nhật lại toàn bộ nguồn, bài tập & đáp án 10 buổi theo bộ đề VietJack & Loigiaihay mới nhất?',
+    f: () => {
+      mig(S, true);
+      ask = 0;
+      persist();
+      R();
+      toast('Đã cập nhật trọn bộ đề & đáp án VietJack / Loigiaihay cho cả 10 buổi!');
+    }
+  };
+  R();
+  window.scrollTo(0, 0);
 }
 
 // Helpers
@@ -1027,6 +1159,7 @@ const open_ = id => {
 function set(f, v) {
   const l = cl();
   l[f] = v;
+  if (['ws', 'hw', 'key', 'src', 'plan', 'obj', 'tn'].includes(f)) l.customEdited = true;
   (MAP[f] || []).forEach(k => l.up[k] = Date.now());
   persist();
 }
@@ -1041,9 +1174,9 @@ function chg(f, v) {
   setR(f, v);
 }
 
-const setP = (i, f, v) => { const l = cl(); l.plan[i][f] = v; l.up.plan = Date.now(); persist(); };
-const addP = () => { const l = cl(); l.plan.push({ t: '', a: '', te: '', st: '' }); l.up.plan = Date.now(); persist(); R(); };
-const delP = i => { const l = cl(); l.plan.splice(i, 1); l.up.plan = Date.now(); persist(); R(); };
+const setP = (i, f, v) => { const l = cl(); l.plan[i][f] = v; l.customEdited = true; l.up.plan = Date.now(); persist(); };
+const addP = () => { const l = cl(); l.plan.push({ t: '', a: '', te: '', st: '' }); l.customEdited = true; l.up.plan = Date.now(); persist(); R(); };
+const delP = i => { const l = cl(); l.plan.splice(i, 1); l.customEdited = true; l.up.plan = Date.now(); persist(); R(); };
 const tpl = () => {
   const l = cl();
   l.plan = [
@@ -1051,6 +1184,7 @@ const tpl = () => {
     ['45–60','Luyện tập có hướng dẫn'],['60–70','Nghỉ giải lao'],['70–95','Luyện tập độc lập'],
     ['95–110','Kiểm tra cuối buổi']
   ].map(([t, a]) => ({ t, a, te: '', st: '' }));
+  l.customEdited = true;
   l.up.plan = Date.now();
   persist();
   R();
@@ -1068,7 +1202,7 @@ function renderNav() {
   const items = [
     ['dash', 'Tổng quan'],
     ['sched', 'Lịch học & Buổi học'],
-    ['repo', 'Kho Giáo án, Nguồn & Đáp án'],
+    ['repo', 'Kho Đề VietJack & Lời giải'],
     ['time', 'Chấm công'],
     ['data', 'Đồng bộ & Sao lưu']
   ];
@@ -1147,7 +1281,7 @@ function dash() {
       <div class="between">
         <div>
           <b style="font-size:16px;color:var(--nav)">${days >= 0 ? `Còn ${days} ngày đến kỳ kiểm tra Cuối học kỳ 1 (18/12/2026)` : 'Giai đoạn 2: Lộ trình bứt phá Học kỳ 2'}</b>
-          <div class="m" style="margin-top:3px">Lớp ${S.student.grade} (Sách Kết nối tri thức & Global Success 5) • Mục tiêu cuối kỳ: <b>Trên 7.0 cả 3 môn Toán, Tiếng Việt, Tiếng Anh</b>.</div>
+          <div class="m" style="margin-top:3px">Lớp ${S.student.grade} (Sách Kết nối tri thức & Global Success 5 — Tham khảo hệ thống đề VietJack & Loigiaihay) • Mục tiêu: <b>Trên 7.0 cả 3 môn</b>.</div>
         </div>
         <span class="tag ok">Tiến độ: ${done}/${act.length} buổi (${pctDone}%)</span>
       </div>
@@ -1172,7 +1306,10 @@ function dash() {
     <div class="card">
       <div class="between" style="margin-bottom:8px">
         <h3 style="margin:0">Các buổi học sắp tới</h3>
-        <button class="sm" onclick="go('sched')">Xem toàn bộ lịch</button>
+        <div class="row">
+          <button class="sm" onclick="go('repo')">Mở Kho Đề VietJack & Lời giải</button>
+          <button class="sm" onclick="go('sched')">Xem toàn bộ lịch</button>
+        </div>
       </div>
       ${nx.slice(0, 4).map(row).join('') || '<div class="m">Không còn buổi học nào sắp tới.</div>'}
     </div>`;
@@ -1231,7 +1368,7 @@ function addL() {
   open_(l.id);
 }
 
-// 3. KHO GIÁO ÁN, NGUỒN TÀI LIỆU & ĐÁP ÁN
+// 3. KHO ĐỀ VIETJACK, LOIGIAIHAY & LỜI GIẢI CHI TIẾT
 function copyKey(id) {
   const l = S.lessons.find(x => x.id == id);
   if (!l || !l.key) return;
@@ -1240,21 +1377,135 @@ function copyKey(id) {
     .catch(() => toast('Không tự sao chép được.'));
 }
 
+function copyMockKey(mid) {
+  const m = MOCK_EXAMS.find(x => x.id == mid);
+  if (!m) return;
+  navigator.clipboard?.writeText(`${m.title}\n\n${m.answerKey}`)
+    .then(() => toast('Đã sao chép đáp án đề thi thử!'))
+    .catch(() => toast('Không tự sao chép được.'));
+}
+
+function addMockToSchedule(mid) {
+  const m = MOCK_EXAMS.find(x => x.id == mid);
+  if (!m) return;
+  let d = today(), t = '19:00';
+  while (S.lessons.some(x => x.date == d && x.time == t && x.status != 'Đã hủy')) {
+    d = new Date(new Date(d + 'T12:00').getTime() + 864e5).toISOString().slice(0, 10);
+  }
+  const l = mkL(
+    'L' + Date.now(),
+    d, t, m.subject,
+    m.title,
+    60,
+    'Làm bài thi thử đúng thời gian quy định như phòng thi thật\nRà soát kỹ lỗi tính toán, chính tả và ngữ pháp dựa trên đáp án VietJack / Loigiaihay'
+  );
+  l.src = `• ${m.source}\n• Link gốc: ${m.url}`;
+  l.links = [[m.urlLabel, m.url], [m.url2Label, m.url2]];
+  l.plan = [
+    { t: '0–5', a: 'Phổ biến quy chế làm bài', te: 'Phát đề, nhắc con đọc kỹ yêu cầu từng phần', st: 'Ghi họ tên, chuẩn bị giấy nháp' },
+    { t: '5–45', a: 'Làm bài thi thử độc lập', te: 'Bấm giờ, quan sát thái độ làm bài, không nhắc bài', st: 'Tự làm bài nghiêm túc' },
+    { t: '45–60', a: 'Chấm điểm & Sửa lỗi chi tiết', te: 'Chấm điểm theo thang 10, chữa từng câu sai', st: 'Ghi lại lỗi sai vào sổ tay' }
+  ];
+  l.ws = m.questions;
+  l.key = m.answerKey;
+  l.hw = 'Xem lại toàn bộ các câu làm sai trong đề thi thử và làm lại ra vở nháp.';
+  l.customEdited = true;
+  S.lessons.push(l);
+  persist();
+  toast('Đã thêm đề thi thử vào Lịch học!');
+  open_(l.id);
+}
+
+async function dlMockDocx(mid, part) {
+  if (!window.docx) {
+    toast('Chưa tải được thư viện xuất file Word. Vui lòng kiểm tra kết nối mạng.');
+    return;
+  }
+  const m = MOCK_EXAMS.find(x => x.id == mid);
+  if (!m) return;
+  const nm = S.student.name || '.'.repeat(30);
+  const lines = Ln(part === 'exam' ? m.questions : m.answerKey);
+  const title = part === 'exam' ? m.title.toUpperCase() : ('ĐÁP ÁN & HƯỚNG DẪN CHẤM: ' + m.title);
+  const children = [
+    TT(title, { s: 32 }),
+    P(m.source, { s: 24, a: 120 }),
+    ...(part === 'exam' ? [P(`Họ và tên học sinh: ${nm}     Lớp: 5     Điểm: .......... / 10`, { s: 26, a: 180 })] : []),
+    ...lines.map(line => {
+      const isHeader = line.startsWith('PHẦN ') || line.startsWith('PART ') || line.startsWith('===');
+      return P(line, { bold: isHeader, s: isHeader ? 28 : 25, b: isHeader ? 160 : 0, a: 90 });
+    })
+  ];
+  const doc = new docx.Document({
+    sections: [{
+      properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } },
+      children
+    }]
+  });
+  const slug = `${SUB_SLUG[m.subject] || 'De-thi'}_${part === 'exam' ? 'De-thi-thu-HK1' : 'Dap-an-HK1'}.docx`;
+  await sv(slug, await docx.Packer.toBlob(doc));
+}
+
 function repoV() {
   const L = sorted().filter(l => !fsub || l.subject == fsub);
+  const M = MOCK_EXAMS.filter(m => !fsub || m.subject == fsub);
   return `
     <div class="between" style="margin-bottom:14px">
       <div>
-        <h2 style="margin:0">Kho Giáo án, Nguồn tài liệu & Đáp án</h2>
-        <div class="m">Tổng hợp nguồn SGK Kết nối tri thức, Global Success 5, học liệu web (Hoclieu.vn, OLM, VnDoc, VietJack, Loigiaihay) và đáp án chi tiết từng buổi.</div>
+        <h2 style="margin:0">Kho Đề VietJack, Loigiaihay & Lời giải chi tiết</h2>
+        <div class="m">Tổng hợp đề thi thử, bài tập trắc nghiệm + tự luận và hướng dẫn giải chi tiết chuẩn cấu trúc <b>VietJack.com</b> & <b>Loigiaihay.com</b> (Lớp 5 Kết nối tri thức & Global Success).</div>
       </div>
-      <div style="min-width:190px">
-        <select onchange="fsub=this.value;R()">
+      <div class="row">
+        <select style="width:185px" onchange="fsub=this.value;R()">
           <option value="">Tất cả các môn</option>
           ${Object.keys(SUB_SLUG).map(s => `<option${s == fsub ? ' selected' : ''}>${s}</option>`).join('')}
         </select>
+        <button class="sm" onclick="refreshVietJackBank()">Nạp lại đề chuẩn VietJack</button>
       </div>
     </div>
+
+    <div class="card hero">
+      <div class="between" style="margin-bottom:10px">
+        <div>
+          <h3 style="margin:0">Bộ 3 Đề thi thử Cuối học kì 1 (Chuẩn cấu trúc VietJack & Loigiaihay — Thi 18/12)</h3>
+          <div class="m">Có đầy đủ Trắc nghiệm + Tự luận, biểu điểm 10, hướng dẫn giải chi tiết và nút xuất file Word in cho con làm thử.</div>
+        </div>
+        <div class="row">
+          <a class="btn-link sm" href="https://vietjack.com/de-thi-lop-5/index.jsp" target="_blank" rel="noopener noreferrer">Kho đề Lớp 5 VietJack ↗</a>
+          <a class="btn-link sm" href="https://loigiaihay.com/lop-5.html" target="_blank" rel="noopener noreferrer">Kho đề & Giải Lớp 5 Loigiaihay ↗</a>
+        </div>
+      </div>
+
+      ${M.map(m => `
+        <div class="card exam-card" style="margin-bottom:12px">
+          <div class="between" style="margin-bottom:8px">
+            <div>
+              <span class="tag ${SUB_CLS[m.subject] || ''}">${e(m.subject)}</span>
+              <b style="font-size:15px;color:var(--nav)">${e(m.title)}</b>
+              <div class="m" style="margin-top:2px">${e(m.source)}</div>
+            </div>
+            <div class="row">
+              <a class="btn-link sm" href="${e(m.url)}" target="_blank" rel="noopener noreferrer">VietJack ↗</a>
+              <a class="btn-link sm" href="${e(m.url2)}" target="_blank" rel="noopener noreferrer">Loigiaihay ↗</a>
+              <button class="sm" onclick="dlMockDocx('${m.id}','exam')">Tải Đề (.docx)</button>
+              <button class="sm" onclick="dlMockDocx('${m.id}','key')">Tải Đáp án (.docx)</button>
+              <button class="p sm" onclick="addMockToSchedule('${m.id}')">+ Đưa vào Lịch học</button>
+            </div>
+          </div>
+          <div class="info-box">${e(m.questions)}</div>
+          <details class="ans-toggle">
+            <summary>Xem Hướng dẫn giải & Biểu điểm chi tiết (${e(m.subject)})</summary>
+            <div style="margin-top:8px">
+              <div class="row" style="justify-content:flex-end;margin-bottom:6px">
+                <button class="sm" onclick="copyMockKey('${m.id}')">Sao chép đáp án đề thi</button>
+              </div>
+              <div style="white-space:pre-line;line-height:1.6;color:#14532d">${e(m.answerKey)}</div>
+            </div>
+          </details>
+        </div>
+      `).join('')}
+    </div>
+
+    <h3 style="margin:18px 0 10px">Bộ bài tập & Lời giải chi tiết theo từng buổi học (${L.length} buổi)</h3>
     ${L.map(l => `
       <div class="card">
         <div class="between" style="margin-bottom:10px">
@@ -1271,7 +1522,7 @@ function repoV() {
         </div>
 
         <div class="src-box">
-          <div style="font-weight:600;color:#0369a1;margin-bottom:4px">Nguồn SGK & Học liệu tham khảo trên web:</div>
+          <div style="font-weight:600;color:#0369a1;margin-bottom:4px">Nguồn tham khảo trên VietJack, Loigiaihay & SGK:</div>
           <div style="white-space:pre-line;margin-bottom:${(l.links && l.links.length) ? '8px' : '0'}">${e(l.src || 'Chưa cập nhật nguồn tài liệu')}</div>
           ${(l.links && l.links.length) ? `<div class="row">${l.links.map(([name, url]) => `<a class="btn-link sm" href="${e(url)}" target="_blank" rel="noopener noreferrer">Mở ${e(name)} ↗</a>`).join('')}</div>` : ''}
         </div>
@@ -1288,7 +1539,7 @@ function repoV() {
         </div>
 
         <details class="ans-toggle">
-          <summary>Xem Đáp án & Hướng dẫn chấm chi tiết (Buổi ${pad(no(l))})</summary>
+          <summary>Xem Đáp án & Hướng dẫn giải chi tiết (Buổi ${pad(no(l))})</summary>
           <div style="margin-top:8px">
             <div class="row" style="justify-content:flex-end;margin-bottom:6px">
               <button class="sm" onclick="copyKey('${l.id}')">Sao chép đáp án</button>
@@ -1333,7 +1584,7 @@ function les() {
   if (tab == 'plan') {
     b = `
       <div class="card">
-        ${ta('src', 'Nguồn tài liệu tham khảo (SGK Kết nối tri thức / Global Success 5 & Trang web)', l.src, 90)}
+        ${ta('src', 'Nguồn tài liệu tham khảo (VietJack, Loigiaihay & SGK Kết nối tri thức / Global Success 5)', l.src, 90)}
         ${(l.links && l.links.length) ? `<div class="row" style="margin-top:8px">${l.links.map(([name, url]) => `<a class="btn-link sm" href="${e(url)}" target="_blank" rel="noopener noreferrer">Mở ${e(name)} ↗</a>`).join('')}</div>` : ''}
         ${ta('obj', 'Mục tiêu buổi học (mỗi dòng một mục tiêu cụ thể, đo lường được)', l.obj)}
       </div>
@@ -1360,7 +1611,7 @@ function les() {
     b = `
       <div class="card">
         ${ta('ws', 'Phiếu bài tập trên lớp (mỗi dòng một câu hỏi, không ghi đáp án)', l.ws, 210)}
-        ${ta('key', 'Đáp án & Hướng dẫn chấm chi tiết (cho cả bài trên lớp và về nhà)', l.key, 240)}
+        ${ta('key', 'Đáp án & Hướng dẫn giải chi tiết (cho cả bài trên lớp và về nhà)', l.key, 240)}
       </div>` + fup('ws');
   }
   if (tab == 'hw') {
@@ -1698,13 +1949,13 @@ function mk(l, k) {
         ['Ngày dạy', `${wd(l.date)}, ${fd(l.date)} lúc ${l.time}`],
         ['Thời lượng', l.dur + ' phút']
       ], [2400, 7238]),
-      ...(n(l.src).length ? [H('0. Nguồn tài liệu tham khảo'), ...n(l.src).map(x => P(x))] : []),
+      ...(n(l.src).length ? [H('0. Nguồn tài liệu tham khảo (VietJack / Loigiaihay / SGK)'), ...n(l.src).map(x => P(x))] : []),
       H('1. Mục tiêu buổi học'), ...n(l.obj).map(x => P('• ' + x)),
       H('2. Tiến trình dạy chi tiết'),
       TB([['Thời gian', 'Hoạt động', 'Gia sư làm gì', 'Học sinh làm gì'], ...l.plan.map(r => [r.t, r.a, r.te, r.st])], [1300, 2300, 3300, 2738], 1)
     ];
     if (n(l.ws).length) c.push(H('3. Bài tập luyện tập trên lớp'), ...n(l.ws).map((x, i) => P(`Câu ${i + 1}. ${x}`)));
-    if (n(l.key).length) c.push(H('4. Đáp án & Hướng dẫn chấm'), ...n(l.key).map(x => P(x)));
+    if (n(l.key).length) c.push(H('4. Đáp án & Hướng dẫn giải chi tiết'), ...n(l.key).map(x => P(x)));
     if (n(l.hw).length) c.push(H('5. Bài tập về nhà'), ...n(l.hw).map(x => P('• ' + x)));
     if (n(l.tn).length) c.push(H('6. Ghi chú giảng dạy'), ...n(l.tn).map(x => P(x)));
   } else if (k == 'ws') {
@@ -1728,7 +1979,7 @@ function mk(l, k) {
   } else {
     if (!n(l.key).length) return;
     t = 'Đáp án';
-    c = [TT('ĐÁP ÁN & HƯỚNG DẪN CHẤM: ' + l.topic), ...n(l.key).map(x => P(x))];
+    c = [TT('ĐÁP ÁN & HƯỚNG DẪN GIẢI CHI TIẾT: ' + l.topic), ...n(l.key).map(x => P(x))];
   }
   return new docx.Document({
     sections: [{
@@ -1789,7 +2040,8 @@ async function zipAll(id) {
     } catch (err) {}
 
     S = normalizeState(lsData || seed());
-    mig();
+    const upgradedLs = mig();
+    if (upgradedLs) wrLocal();
     $('#sn').value = S.student.name || '';
     R();
 
