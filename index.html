@@ -47,11 +47,6 @@ aside{
 }
 .brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.2px}
-.role-badge{
-  font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;
-  background:#fef3c7;color:#92400e;white-space:nowrap;
-}
-.role-badge.tutor{background:#ccfbf1;color:#0f766e}
 aside input{
   background:rgba(255,255,255,.12);
   color:#fff;
@@ -61,7 +56,6 @@ aside input{
   font-weight:600;
 }
 aside input::placeholder{color:#cbd5e1}
-aside input:disabled{opacity:.95;cursor:default;border-color:transparent;background:rgba(255,255,255,.08)}
 nav{display:flex;flex-direction:column;gap:4px}
 nav button{
   display:flex;align-items:center;gap:9px;width:100%;text-align:left;
@@ -72,11 +66,6 @@ nav button{
 nav button:hover{background:rgba(255,255,255,.1);color:#fff}
 nav button.on{background:#fff;color:var(--nav);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 
-.mode-switch{
-  padding:10px 12px;border-radius:9px;
-  background:rgba(255,255,255,.1);
-  display:flex;flex-direction:column;gap:8px;
-}
 .sync-box{
   margin-top:auto;padding:10px 12px;border-radius:9px;
   background:rgba(255,255,255,.09);font-size:12px;color:#e2e8f0;
@@ -85,7 +74,7 @@ nav button.on{background:#fff;color:var(--nav);font-weight:600;box-shadow:0 2px 
 .sync-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .dot-ok{background:#34d399}.dot-loc{background:#fbbf24}.dot-err{background:#f87171}
 
-main{padding:24px 28px;max-width:1100px;width:100%}
+main{padding:24px 28px;max-width:1120px;width:100%}
 h2{margin:0 0 16px;color:var(--nav);font-size:22px;font-weight:700}
 h3{margin:0 0 10px;color:var(--nav);font-size:16px;font-weight:600}
 .card{
@@ -97,7 +86,7 @@ h3{margin:0 0 10px;color:var(--nav);font-size:16px;font-weight:600}
   border:1px solid #bfdbfe;
 }
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .k{padding:14px 16px;margin-bottom:0}
@@ -115,19 +104,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box
 textarea{min-height:84px;resize:vertical}
 label{display:block;font-weight:600;font-size:13px;color:#334155;margin:10px 0 5px}
 
-button{
+button, a.btn-link{
   font:inherit;font-weight:500;border:1px solid #cbd5e1;background:#fff;
   border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--txt);
   transition:all .15s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;
 }
-button:hover{background:#f8fafc;border-color:#94a3b8}
+button:hover, a.btn-link:hover{background:#f8fafc;border-color:#94a3b8}
 button.p{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
 button.p:hover{background:var(--pri-h);border-color:var(--pri-h)}
 button.ok-btn{background:#0f766e;border-color:#0f766e;color:#fff;font-weight:600}
 button.ok-btn:hover{background:#115e59}
 button.danger{color:var(--bad);border-color:#fecaca;background:#fef2f2}
 button.danger:hover{background:#fee2e2}
-button.sm{padding:6px 11px;font-size:12.5px}
+button.sm, a.btn-link.sm{padding:5px 10px;font-size:12.5px}
 
 .tag{
   display:inline-flex;align-items:center;padding:2px 10px;border-radius:99px;
@@ -161,11 +151,9 @@ th{background:#f8fafc;color:#475569;font-size:12.5px;font-weight:600}
 .tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
 div.wa-box{border-color:#fcd34d;background:#fffbeb}
 .info-box{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:12px;white-space:pre-line;font-size:13.5px}
-.pin-overlay{
-  position:fixed;inset:0;background:rgba(15,23,42,.72);backdrop-filter:blur(4px);
-  display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;
-}
-.pin-card{background:#fff;border-radius:16px;padding:24px;max-width:360px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.25);text-align:center}
+.src-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:12px;font-size:13.5px;margin-bottom:10px}
+details.ans-toggle{margin-top:10px;border:1px solid #bbf7d0;border-radius:9px;background:#f0fdf4;padding:8px 12px}
+details.ans-toggle summary{cursor:pointer;font-weight:600;color:#0f766e;user-select:none}
 #toast{
   position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%);background:#0f172a;color:#fff;
@@ -177,7 +165,7 @@ div.wa-box{border-color:#fcd34d;background:#fffbeb}
   aside{padding:14px 16px}
   nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
   nav button{width:auto;white-space:nowrap;padding:8px 11px;font-size:13px}
-  .mode-switch,.sync-box{margin-top:4px;flex-direction:row;justify-content:space-between;align-items:center}
+  .sync-box{margin-top:4px;flex-direction:row;justify-content:space-between;align-items:center}
   main{padding:16px}
   .ls{grid-template-columns:38px 1fr;gap:10px}
   .ls > div:last-child{grid-column:2}
@@ -189,11 +177,9 @@ div.wa-box{border-color:#fcd34d;background:#fffbeb}
   <aside>
     <div class="brand">
       <h1>Sổ Tay Gia Sư 1-1</h1>
-      <span id="roleBadge" class="role-badge">Phụ huynh</span>
     </div>
     <input id="sn" placeholder="Học sinh: Em Nam" oninput="updateStudentName(this.value)">
     <nav id="mainNav"></nav>
-    <div class="mode-switch" id="modeSwitchBox"></div>
     <div class="sync-box" id="syncBox">
       <div><span class="sync-dot dot-ok" id="syncDot"></span><span id="syncTxt">Đang kết nối dữ liệu...</span></div>
       <button class="sm" style="background:rgba(255,255,255,.16);color:#fff;border:0" onclick="manualSync()">Cập nhật</button>
@@ -201,13 +187,12 @@ div.wa-box{border-color:#fcd34d;background:#fffbeb}
   </aside>
   <main id="m">Đang tải dữ liệu học tập...</main>
 </div>
-<div id="pinModal"></div>
 <div id="toast" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/docx@7.8.2/build/index.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
-// Cấu hình Firebase mặc định đã gắn sẵn cho lớp của Em Nam
+// Cấu hình Firebase Realtime Database
 const DEFAULT_FIREBASE_CONFIG = {
   apiKey: "AIzaSyB9AAvbi1kQdL6j-DE5NK7a42hIoPO8V0o",
   authDomain: "giasuemnam.firebaseapp.com",
@@ -217,7 +202,6 @@ const DEFAULT_FIREBASE_CONFIG = {
   messagingSenderId: "511184028863",
   appId: "1:511184028863:web:5acb757370fae3df12320a"
 };
-const DEFAULT_PIN = "1234";
 const DEFAULT_ROOM = "lop5_em_nam";
 
 const $ = s => document.querySelector(s);
@@ -262,16 +246,14 @@ const SUF = {
   zip:'Tron-bo-tai-lieu'
 };
 const MAP = {
-  ws:['ws'], hw:['hw'], key:['key'], obj:['plan'], tn:['plan'], plan:['plan'],
+  ws:['ws'], hw:['hw'], key:['key'], obj:['plan'], tn:['plan'], src:['plan'], plan:['plan'],
   topic:['plan','ws','hw','key'], date:['plan','ws','hw','key'], subject:['plan','ws','hw','key']
 };
 
-// Mặc định isTutor = false (ai mở web cũng vào thẳng giao diện Phụ huynh chỉ xem)
 let S, view = 'dash', cur = null, tab = 'plan', fsub = '', ask = 0, canSave = true, pt, tt, cloudTimer;
-let isTutor = false;
+let isDirty = false;
 let fbUrl = DEFAULT_FIREBASE_CONFIG.databaseURL;
 let roomId = DEFAULT_ROOM;
-let cloudLoaded = false;
 
 const pad = n => String(n).padStart(2, '0');
 const fd = d => d ? d.split('-').reverse().join('/') : '';
@@ -291,6 +273,7 @@ const toast = m => {
 const mkL = (id, date, time, subject, topic, dur, obj) => ({
   id, date, time, subject, topic, dur, obj: obj || '',
   status: 'Đã lên lịch', att: 'Chưa điểm danh', start: '', end: '', reason: '',
+  src: '', links: [],
   plan: [], ws: '', hw: '', key: '', tn: '',
   un: '', fo: '', pa: '', mis: '', good: '', prob: '', rev: '', nxt: '',
   gen: {}, up: {}, act: '', files: []
@@ -298,7 +281,7 @@ const mkL = (id, date, time, subject, topic, dur, obj) => ({
 
 const seed = () => ({
   student: { name: 'Em Nam (Lớp 5C)', grade: 5, year: '2026–2027' },
-  settings: { pin: DEFAULT_PIN, updatedAt: 0 },
+  settings: { updatedAt: 0 },
   lessons: [
     ['2026-12-09','19:00','Chẩn đoán','Đánh giá đầu vào cả 3 môn (Toán, Tiếng Việt, Tiếng Anh)',120,'Xác định chính xác lỗ hổng kiến thức nền ở cả 3 môn trước kỳ thi 18/12\nTạo tâm lý thoải mái, không áp lực điểm số'],
     ['2026-12-13','15:00','Toán','Hình học: Chu vi và diện tích tam giác, hình thang, hình tròn',110,'Thuộc và áp dụng đúng công thức diện tích hình tam giác, hình thang\nNhận biết bán kính, đường kính hình tròn\nKhông quên chia 2 và ghi đúng đơn vị đo'],
@@ -313,9 +296,20 @@ const seed = () => ({
   ].map((a, i) => mkL('L' + (i + 1), ...a))
 });
 
-// Nội dung soạn sẵn đầy đủ cho cả 10 buổi (Kết nối tri thức & Global Success 5)
+// Kho tài liệu chuẩn SGK Kết nối tri thức & Global Success 5 + Nguồn web + Đáp án chi tiết 100%
 const DEF = {
   L1: {
+    src: [
+      '• Toán: SGK Toán 5 Tập 1 (Kết nối tri thức) — Chủ đề 1 & 2: Ôn tập số tự nhiên, phân số, số thập phân.',
+      '• Tiếng Việt: SGK Tiếng Việt 5 Tập 1 (Kết nối tri thức) — Đọc thành tiếng & Từ loại (Danh từ, động từ, tính từ).',
+      '• Tiếng Anh: SGK Tiếng Anh 5 Global Success (Tập 1, Unit 1–5) & Học liệu điện tử NXB Giáo dục.',
+      '• Nguồn luyện tập mở rộng: Bộ đề khảo sát chất lượng Toán – Tiếng Việt lớp 5 trên VnDoc.com, OLM.vn và Hoclieu.vn.'
+    ].join('\n'),
+    links: [
+      ['Học liệu NXBGD (Hoclieu.vn)', 'https://hoclieu.vn'],
+      ['Đề khảo sát Lớp 5 (VnDoc)', 'https://vndoc.com/tai-lieu-hoc-tap-lop-5'],
+      ['Luyện tập Toán 5 (OLM)', 'https://olm.vn']
+    ],
     p: [
       ['0–10','Làm quen & tạo tâm lý','Giải thích đây là buổi tìm hiểu cách học để giúp con tiến bộ, không chấm điểm kém','Trò chuyện thoải mái, chia sẻ môn thích/sợ'],
       ['10–45','Khảo sát Toán (30 phút)','Phát câu 1–7, quan sát cách nháp, không gợi ý đáp án, ghi lại lỗi sai','Tự làm bài ra giấy'],
@@ -349,19 +343,45 @@ const DEF = {
       'Viết tên tiếng Anh của 5 đồ vật có trong cặp sách của em.'
     ].join('\n'),
     key: [
-      'Câu 1: 7 415. Câu 2: 1 534. Câu 3: 1 470 và 234.',
-      'Câu 4: 3/4; 1/2 < 3/4. Câu 5: 4,7; 3,5 > 3,25.',
-      'Câu 6: Chu vi = (8 + 5) × 2 = 26 cm; Diện tích = 8 × 5 = 40 cm².',
-      'Câu 7: Tiền gạo 45 000đ + tiền nước mắm 24 000đ = 69 000đ; Trả lại: 100 000 − 69 000 = 31 000 đồng.',
-      'Câu 8–9: Ghi nhận tốc độ đọc, lỗi ngắt nghỉ. Gợi ý: giúp mẹ quét sân; vui vì giúp được mẹ.',
-      'Câu 10: Danh từ: mèo, bàn; Động từ: nhảy; Tính từ: nhỏ.',
-      'Câu 11–12: Chấm theo tiêu chí viết hoa đầu câu, có dấu chấm cuối câu, đủ ý.',
-      'Câu 13: C, F, I. Câu 14: five, twelve, twenty. Câu 15: red, green, yellow. Câu 16: am; is.',
-      'Câu 17: My name is ... I am 10 years old. I am in grade 5.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: 4 536 + 2 879 = 7 415.',
+      '• Câu 2: 3 012 − 1 478 = 1 534.',
+      '• Câu 3: 245 × 6 = 1 470; 936 : 4 = 234.',
+      '• Câu 4: Phân số: 3/4. So sánh: 1/2 < 3/4 (vì 1/2 = 2/4 < 3/4).',
+      '• Câu 5: Số thập phân: 4,7. So sánh: 3,5 > 3,25 (so sánh hàng phần mười: 5 > 2).',
+      '• Câu 6: Chu vi hình chữ nhật = (8 + 5) × 2 = 26 cm; Diện tích = 8 × 5 = 40 cm².',
+      '• Câu 7: Tiền 3 kg gạo: 15 000 × 3 = 45 000 đồng. Tiền 2 chai nước mắm: 12 000 × 2 = 24 000 đồng. Tổng tiền mua: 45 000 + 24 000 = 69 000 đồng. Mẹ được trả lại: 100 000 − 69 000 = 31 000 đồng.',
+      '• Câu 8: Đánh giá tốc độ đọc (mục tiêu 90–100 tiếng/phút), phát âm rõ dấu thanh, ngắt nghỉ đúng dấu câu.',
+      '• Câu 9: Buổi sáng em dậy sớm giúp mẹ quét sân. Em thấy vui vì giúp đỡ được mẹ.',
+      '• Câu 10: Danh từ: mèo, bàn; Động từ: nhảy; Tính từ: nhỏ.',
+      '• Câu 11: Ví dụ: Hôm nay em được điểm tốt nên cảm thấy rất vui vẻ.',
+      '• Câu 12: Đoạn mẫu: Người bạn thân nhất của em ở lớp là Minh. Minh có dáng người cao gầy và nụ cười rất tươi. Bạn ấy học giỏi Toán và luôn giảng bài cho em mỗi khi gặp bài khó. Em rất quý mến Minh.',
+      '• Câu 13: Các chữ còn thiếu: C, F, I.',
+      '• Câu 14: 5 = five; 12 = twelve; 20 = twenty.',
+      '• Câu 15: màu đỏ = red; màu xanh lá = green; màu vàng = yellow.',
+      '• Câu 16: I am a student. She is my friend.',
+      '• Câu 17: Mẫu: Hello! My name is Nam. I am ten years old. I am in Class 5C.',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1: 2 345 + 1 678 = 4 023.',
+      '• Câu 2: Gia sư kiểm tra các từ được đánh dấu bút chì trong sách Tiếng Việt 5 để luyện phát âm.',
+      '• Câu 3: Gợi ý 5 đồ vật: pen (bút mực), pencil (bút chì), ruler (thước kẻ), notebook (vở), book (sách).'
     ].join('\n'),
-    tn: 'Mục tiêu quan trọng nhất của buổi 1 là tìm đúng chỗ hổng và tạo thiện cảm với bé. Tuyệt đối không chê bai khi bé làm sai; ghi chép kỹ các lỗi vào tab Điểm danh & Nhận xét để báo cáo phụ huynh.'
+    tn: 'Mục tiêu quan trọng nhất của buổi 1 là tìm đúng chỗ hổng và tạo thiện cảm với bé. Tuyệt đối không chê bai khi bé làm sai; ghi chép kỹ các lỗi vào tab Điểm danh & Nhận xét.'
   },
   L2: {
+    src: [
+      '• SGK Toán 5 Tập 1 (Kết nối tri thức với cuộc sống) — Chủ đề 5: Một số hình phẳng. Chu vi và diện tích:',
+      '  - Bài 26: Hình tam giác. Diện tích hình tam giác.',
+      '  - Bài 27: Đường tròn. Chu vi và diện tích hình tròn.',
+      '  - Bài 28: Hình thang. Diện tích hình thang.',
+      '• Nguồn luyện tập thêm: Chuyên đề Hình học lớp 5 trên VnDoc.com, Loigiaihay.com và OLM.vn.'
+    ].join('\n'),
+    links: [
+      ['Giải Toán 5 KNTT (Loigiaihay)', 'https://loigiaihay.com/toan-lop-5-ket-noi-tri-thuc-c1736.html'],
+      ['Bài tập Hình học 5 (VnDoc)', 'https://vndoc.com/toan-lop-5'],
+      ['Luyện tập Hình phẳng (OLM)', 'https://olm.vn']
+    ],
     p: [
       ['0–10','Khởi động','Hỏi lại công thức chu vi, diện tích hình chữ nhật; đố 2 phép nhân nhẩm nhanh','Trả lời miệng, tính nhanh'],
       ['10–25','Ôn kiến thức nền','Ôn phép nhân, chia cho 2 và phân biệt đơn vị cm với cm²','Làm 4 phép tính ngắn ra nháp'],
@@ -388,14 +408,36 @@ const DEF = {
       'Hình tròn có bán kính 6 cm. Tính đường kính của hình tròn đó.'
     ].join('\n'),
     key: [
-      'Bài trên lớp: Câu 1: 8 × 5 : 2 = 20 cm². Câu 2: 12 × 7 : 2 = 42 dm². Câu 3: (9 + 5) × 4 : 2 = 28 cm².',
-      'Câu 4: (8 + 6) × 5 : 2 = 35 cm². Câu 5: 10 : 2 = 5 cm. Câu 6: 20 × 15 : 2 = 150 m².',
-      'Câu 7: Sai, vì còn phải chia cho 2.',
-      'Bài về nhà: Câu 1: 30 cm². Câu 2: 35 cm². Câu 3: 50 cm². Câu 4: Gia sư kiểm tra vở. Câu 5: 12 cm.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: Diện tích hình tam giác là: 8 × 5 : 2 = 20 (cm²).',
+      '• Câu 2: Diện tích hình tam giác là: 12 × 7 : 2 = 42 (dm²).',
+      '• Câu 3: Diện tích hình thang là: (9 + 5) × 4 : 2 = 28 (cm²).',
+      '• Câu 4: Diện tích hình thang là: (8 + 6) × 5 : 2 = 35 (cm²).',
+      '• Câu 5: Bán kính hình tròn là: 10 : 2 = 5 (cm).',
+      '• Câu 6: Diện tích mảnh vườn hình tam giác là: 20 × 15 : 2 = 150 (m²).',
+      '• Câu 7: Sai. Vì muốn tính diện tích hình tam giác ta phải lấy độ dài đáy nhân với chiều cao (cùng một đơn vị đo) rồi chia cho 2.',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1: Diện tích hình tam giác là: 10 × 6 : 2 = 30 (cm²).',
+      '• Câu 2: Diện tích hình tam giác là: 14 × 5 : 2 = 35 (cm²).',
+      '• Câu 3: Diện tích hình thang là: (12 + 8) × 5 : 2 = 50 (cm²).',
+      '• Câu 4: Gia sư kiểm tra vở ghi nhớ của con (đủ 2 công thức tam giác và hình thang).',
+      '• Câu 5: Đường kính hình tròn là: 6 × 2 = 12 (cm).'
     ].join('\n'),
     tn: 'Học sinh yếu rất hay quên chia cho 2 ở công thức tam giác và hình thang. Yêu cầu bé luôn đọc thành tiếng công thức trước khi bấm bút tính.'
   },
   L3: {
+    src: [
+      '• SGK Tiếng Việt 5 Tập 1 (Kết nối tri thức với cuộc sống):',
+      '  - Phần Viết (Tuần 14–16): Viết đoạn văn giới thiệu nhân vật trong một cuốn sách.',
+      '  - Luyện từ và câu: Đại từ xưng hô, Từ đồng nghĩa, Kết từ.',
+      '• Nguồn văn mẫu & đề đọc hiểu: Tuyển tập đoạn văn giới thiệu nhân vật lớp 5 trên VietJack.com và VnDoc.com.'
+    ].join('\n'),
+    links: [
+      ['Văn mẫu 5 KNTT (VietJack)', 'https://vietjack.com/tieng-viet-5-kn/index.jsp'],
+      ['Đề đọc hiểu Tiếng Việt 5 (VnDoc)', 'https://vndoc.com/tieng-viet-lop-5'],
+      ['Soạn Tiếng Việt 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-viet-lop-5-ket-noi-tri-thuc-c1737.html']
+    ],
     p: [
       ['0–10','Khởi động','Cho bé kể miệng 2–3 câu về một nhân vật hoạt hình hoặc truyện tranh bé thích','Kể tự nhiên bằng lời'],
       ['10–25','Luyện đọc thành tiếng','Chọn một bài đọc trong SGK Tiếng Việt 5 tập 1; đọc nối tiếp từng câu, sửa lỗi dấu thanh','Đọc theo và tự đọc lại đoạn ngắn'],
@@ -422,14 +464,36 @@ const DEF = {
       'Điền kết từ thích hợp: “Trời mưa rất to ... em vẫn đến lớp đúng giờ.”'
     ].join('\n'),
     key: [
-      'Câu 1: Mướp là chú mèo của nhà Lan. Câu 2: Bộ lông vằn vện (hoặc đôi mắt xanh sáng như hai viên bi).',
-      'Câu 3: Mướp bắt được con chuột đang cắn thủng bao gạo. Câu 4: Vì Mướp gần gũi với Lan và biết bắt chuột giúp cả nhà.',
-      'Câu 5: mình, cậu. Câu 6: siêng năng, cần cù, chịu khó. Câu 7: nhưng.',
-      'Câu 8: Chấm đủ 5 ý (tên nhân vật, tên truyện/sách, đặc điểm, việc làm tiêu biểu, tình cảm của em), viết hoa đầu câu và có dấu chấm cuối câu.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: Mướp là chú mèo của nhà Lan.',
+      '• Câu 2: Bộ lông vằn vện, đôi mắt xanh sáng như hai viên bi.',
+      '• Câu 3: Mướp bắt được con chuột đang cắn thủng bao gạo.',
+      '• Câu 4: Vì Mướp rất gần gũi với Lan và biết bắt chuột giúp cả nhà.',
+      '• Câu 5: Các đại từ xưng hô: mình, cậu.',
+      '• Câu 6: Hai từ đồng nghĩa với “chăm chỉ”: siêng năng, cần cù (hoặc chịu khó).',
+      '• Câu 7: Điền từ “nhưng”: “Mướp rất nghịch nhưng cả nhà vẫn yêu quý nó.”',
+      '• Câu 8: Đoạn văn mẫu (5 câu chuẩn khung): Trong cuốn truyện “Dế Mèn phiêu lưu ký” của nhà văn Tô Hoài, nhân vật em ấn tượng nhất là Dế Mèn. Dế Mèn là một chàng dế thanh niên cường tráng với đôi càng mẫm bóng và đôi cánh dài chấm đuôi. Ban đầu, cậu tính tình kiêu căng, xốc nổi nên đã vô tình gây ra cái chết thương tâm cho Dế Choắt. Sau bài học đường đời đầu tiên ấy, Dế Mèn biết ăn năn, trở nên điềm đạm và luôn bênh vực kẻ yếu. Qua nhân vật Dế Mèn, em học được bài học quý về sự khiêm tốn và lòng nhân ái.',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1–2: Gia sư kiểm tra kỹ năng đọc và đoạn văn chép sạch đẹp vào đầu buổi sau.',
+      '• Câu 3: Ba từ đồng nghĩa với “vui vẻ”: vui tươi, phấn khởi, hân hoan (hoặc vui sướng).',
+      '• Câu 4: Điền từ “nhưng”: “Trời mưa rất to nhưng em vẫn đến lớp đúng giờ.”'
     ].join('\n'),
     tn: 'Giáo viên chủ nhiệm lớp 5C đã dặn riêng tối ôn đoạn văn giới thiệu nhân vật trong một cuốn sách. Cần giúp bé thuộc lòng một đoạn văn mẫu ngắn gọn, dễ nhớ để vào phòng thi viết được ngay.'
   },
   L4: {
+    src: [
+      '• SGK Toán 5 Tập 1 (Kết nối tri thức với cuộc sống) — Chủ đề 6: Ôn tập học kì 1 (Bài 31–35):',
+      '  - Ôn tập số thập phân và các phép tính với số thập phân.',
+      '  - Ôn tập đơn vị đo diện tích (km², ha, m², dm², cm²).',
+      '  - Ôn tập chu vi và diện tích hình tam giác, hình thang, hình tròn.',
+      '• Nguồn đề thi thử: Bộ đề thi cuối học kì 1 môn Toán lớp 5 Kết nối tri thức trên VnDoc.com và OLM.vn.'
+    ].join('\n'),
+    links: [
+      ['Đề thi HK1 Toán 5 KNTT (VnDoc)', 'https://vndoc.com/de-thi-hoc-ki-1-lop-5-mon-toan'],
+      ['Thi thử cuối HK1 Toán 5 (OLM)', 'https://olm.vn'],
+      ['Ôn tập HK1 Toán 5 (Loigiaihay)', 'https://loigiaihay.com/toan-lop-5-ket-noi-tri-thuc-c1736.html']
+    ],
     p: [
       ['0–10','Khởi động trí nhớ','Kiểm tra nhanh 4 công thức hình học đã học buổi trước','Đọc thuộc công thức'],
       ['10–30','Ôn số thập phân & biểu thức','Nhắc quy tắc nhân chia trước, cộng trừ sau; đặt tính thẳng dấu phẩy (câu 1–2)','Tính từng bước ra vở'],
@@ -458,14 +522,39 @@ const DEF = {
       'Đọc nhẩm lại 4 công thức hình học trước khi đi ngủ.'
     ].join('\n'),
     key: [
-      'Câu 1: 3,4 × 2,5 = 8,5; 12,6 + 8,5 = 21,1. Câu 2: 26,85. Câu 3: 80 000 m²; 350 dm².',
-      'Câu 4: 20 cm². Câu 5: 35 cm². Câu 6: 8 × 2 × 3,14 = 50,24 cm.',
-      'Câu 7: Bán kính r = 10 : 2 = 5 cm; Diện tích = 5 × 5 × 3,14 = 78,5 cm².',
-      'Câu 8: (30 + 20) × 12 : 2 = 300 m². Câu 9: Chu vi 1 vòng = 0,6 × 3,14 = 1,884 m; 10 vòng = 18,84 m.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: 12,6 + 3,4 × 2,5 = 12,6 + 8,5 = 21,1.',
+      '• Câu 2: 45,6 − 18,75 = 26,85.',
+      '• Câu 3: 8 ha = 80 000 m²; 3,5 m² = 350 dm².',
+      '• Câu 4: Diện tích hình tam giác là: 8 × 5 : 2 = 20 (cm²).',
+      '• Câu 5: Diện tích hình thang là: (8 + 6) × 5 : 2 = 35 (cm²).',
+      '• Câu 6: Chu vi hình tròn là: 8 × 2 × 3,14 = 50,24 (cm).',
+      '• Câu 7: Bán kính hình tròn là: 10 : 2 = 5 (cm). Diện tích hình tròn là: 5 × 5 × 3,14 = 78,5 (cm²).',
+      '• Câu 8: Diện tích mảnh đất hình thang là: (30 + 20) × 12 : 2 = 300 (m²).',
+      '• Câu 9: Chu vi bánh xe đạp (1 vòng) là: 0,6 × 3,14 = 1,884 (m). Quãng đường xe đi được sau 10 vòng là: 1,884 × 10 = 18,84 (m).',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1: 2,5 × 4 + 3,6 = 10 + 3,6 = 13,6.',
+      '• Câu 2: 5 ha = 50 000 m².',
+      '• Câu 3: Diện tích hình tam giác là: 9 × 6 : 2 = 27 (cm²).',
+      '• Câu 4: Chu vi hình tròn là: 3 × 2 × 3,14 = 18,84 (cm).',
+      '• Câu 5: Ôn thuộc 4 công thức diện tích/chu vi tam giác, hình thang, hình tròn.'
     ].join('\n'),
     tn: 'Đây là buổi chốt kiến thức trước ngày thi 18/12. Tuyệt đối không nhồi nhét bài nâng cao khó; tập trung giúp bé làm chắc 100% các câu cơ bản để đạt mục tiêu an toàn.'
   },
   L5: {
+    src: [
+      '• SGK Tiếng Anh 5 Global Success (Tập 1) — NXB Giáo dục Việt Nam:',
+      '  - Unit 1: All about me! (Giới thiệu tên, tuổi, lớp, sở thích).',
+      '  - Unit 2: Our homes (Nơi ở, địa chỉ).',
+      '  - Unit 3: My foreign friends (Tính cách, bạn bè).',
+      '• Nguồn luyện tập & audio chuẩn: Hoclieu.vn (Tiếng Anh 5 Global Success) và Loigiaihay.com.'
+    ].join('\n'),
+    links: [
+      ['Học liệu Global Success 5', 'https://hoclieu.vn'],
+      ['Giải Tiếng Anh 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-anh-lop-5-global-success-c1738.html'],
+      ['Bài tập Tiếng Anh 5 (VietJack)', 'https://vietjack.com/tieng-anh-5-gs/index.jsp']
+    ],
     p: [
       ['0–15','Khởi động trò chơi từ vựng','Đố vui bảng chữ cái và số đếm 1–20 bằng thẻ/nháp','Đọc và viết nhanh từ'],
       ['15–40','Từ vựng Gia đình & Trường học','Ôn 12 từ cốt lõi trong Global Success 5 (Units 1–5): father, mother, teacher, pupil, classroom, library...','Đọc theo, chép nghĩa và đặt cụm từ'],
@@ -489,13 +578,34 @@ const DEF = {
       'Viết 2 câu giới thiệu môn học em thích bằng tiếng Anh.'
     ].join('\n'),
     key: [
-      'Câu 1: is; am. Câu 2: are; is. Câu 3: My school is very big. Câu 4: I live in Ha Noi.',
-      'Câu 5: 1-b, 2-a. Câu 6: My mother is a teacher.',
-      'Câu 7: Ví dụ: His name is Minh. He is ten years old. He is in Class 5C.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: My name is Nam. I am in Class 5C.',
+      '• Câu 2: They are my best friends. She is a good pupil.',
+      '• Câu 3: My school is very big.',
+      '• Câu 4: I live in Ha Noi.',
+      '• Câu 5: 1 – b (How old are you? — I am ten years old.); 2 – a (What is your favourite subject? — I like Maths.).',
+      '• Câu 6: My mother is a teacher.',
+      '• Câu 7: Ví dụ: His name is Minh. He is ten years old. He is in Class 5C.',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1: Nghĩa từ: pupil (học sinh), teacher (giáo viên), library (thư viện), favourite (yêu thích), subject (môn học).',
+      '• Câu 2: He is my brother. We are students.',
+      '• Câu 3: Ví dụ: My favourite subject is Maths. I like it because it is interesting. (hoặc I like English and Maths.)'
     ].join('\n'),
     tn: 'Bắt đầu giai đoạn 2 (sau thi HK1): xây lại gốc tiếng Anh từ những mẫu câu đơn giản nhất của Global Success 5 để bé không còn sợ môn này.'
   },
   L6: {
+    src: [
+      '• SGK Toán 5 Tập 1 (Kết nối tri thức với cuộc sống) — Chủ đề 4: Các phép tính với số thập phân:',
+      '  - Bài 18: Cộng hai số thập phân; Bài 19: Trừ hai số thập phân.',
+      '  - Bài 21: Phép nhân số thập phân; Bài 22: Phép chia số thập phân.',
+      '• Nguồn phiếu bài tập rèn tính: Chuyên đề Số thập phân lớp 5 trên OLM.vn và VnDoc.com.'
+    ].join('\n'),
+    links: [
+      ['Chuyên đề Số thập phân (OLM)', 'https://olm.vn'],
+      ['Bài tập Số thập phân 5 (VnDoc)', 'https://vndoc.com/toan-lop-5'],
+      ['Giải Toán 5 KNTT (VietJack)', 'https://vietjack.com/toan-5-kn/index.jsp']
+    ],
     p: [
       ['0–15','Khởi động tính nhẩm','Nhân nhẩm số thập phân với 10, 100, 1000 (dịch dấu phẩy sang phải)','Tính nhẩm nhanh'],
       ['15–40','Cộng và trừ số thập phân','Nhắc quy tắc vàng: “Đặt dấu phẩy thẳng cột với nhau” (câu 1–3)','Đặt tính dọc vào vở'],
@@ -521,13 +631,36 @@ const DEF = {
       'Đặt tính rồi tính: 16,4 : 4 = ?'
     ].join('\n'),
     key: [
-      'Câu 1: 38,28. Câu 2: 27,75. Câu 3: (12,5 + 7,5) + 4,8 = 24,8.',
-      'Câu 4: 16,2. Câu 5: 10,8. Câu 6: 6,2. Câu 7: 458; 4,58.',
-      'Câu 8: x = 12,8 − 4,5 = 8,3; x = 9,4 : 2 = 4,7.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: 24,5 + 13,78 = 38,28.',
+      '• Câu 2: 56,4 − 28,65 = 27,75.',
+      '• Câu 3: 12,5 + 4,8 + 7,5 = (12,5 + 7,5) + 4,8 = 20 + 4,8 = 24,8.',
+      '• Câu 4: 3,24 × 5 = 16,2.',
+      '• Câu 5: 4,5 × 2,4 = 10,8.',
+      '• Câu 6: 18,6 : 3 = 6,2.',
+      '• Câu 7: 45,8 × 10 = 458; 45,8 : 10 = 4,58.',
+      '• Câu 8: x + 4,5 = 12,8 => x = 12,8 − 4,5 = 8,3;  x × 2 = 9,4 => x = 9,4 : 2 = 4,7.',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1: 15,7 + 8,45 = 24,15.',
+      '• Câu 2: 30,5 − 14,8 = 15,7.',
+      '• Câu 3: 2,35 × 4 = 9,4.',
+      '• Câu 4: 16,4 : 4 = 4,1.'
     ].join('\n'),
     tn: 'Quan sát kỹ bước đặt tính trừ (ví dụ 56,4 − 28,65): học sinh yếu hay quên thêm chữ số 0 vào hàng phần trăm của số bị trừ.'
   },
   L7: {
+    src: [
+      '• SGK Tiếng Việt 5 Tập 1 (Kết nối tri thức với cuộc sống) — Luyện từ và câu (Tuần 4–13):',
+      '  - Từ đồng nghĩa và Từ đa nghĩa (nghĩa gốc, nghĩa chuyển).',
+      '  - Đại từ và Kết từ (cặp kết từ nối các vế câu ghép).',
+      '• Nguồn bài tập rèn câu: Chuyên đề Luyện từ và câu lớp 5 trên VietJack.com và VnDoc.com.'
+    ].join('\n'),
+    links: [
+      ['Luyện từ & câu 5 (VietJack)', 'https://vietjack.com/tieng-viet-5-kn/index.jsp'],
+      ['Bài tập Từ đồng nghĩa/đa nghĩa (VnDoc)', 'https://vndoc.com/tieng-viet-lop-5'],
+      ['Giải Tiếng Việt 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-viet-lop-5-ket-noi-tri-thuc-c1737.html']
+    ],
     p: [
       ['0–15','Khởi động mở rộng vốn từ','Trò chơi nối từ đồng nghĩa nhanh (đẹp – xinh, to – lớn...)','Phản xạ tìm từ'],
       ['15–40','Từ đồng nghĩa & Từ đa nghĩa','Phân biệt nghĩa gốc và nghĩa chuyển qua ví dụ gần gũi (chân bàn, mũi thuyền...) (câu 1–3)','Làm bài tập phân loại'],
@@ -551,15 +684,33 @@ const DEF = {
       'Hoàn thiện câu ghép: “Nếu trời nắng đẹp thì ...”'
     ].join('\n'),
     key: [
-      'Câu 1: (a) lười biếng; (b) phá hoại. Câu 2: “đôi mắt bé” là nghĩa gốc; “mắt na” là nghĩa chuyển.',
-      'Câu 3: Chiếc đồng hồ trên tường vẫn chạy đều đặn.',
-      'Câu 4: Tuy nhà xa nhưng bạn Lan luôn đi học đúng giờ. Câu 5: tôi.',
-      'Câu 6: Bỏ chữ “Qua” -> “Bài học hôm nay đã giúp em hiểu thêm về lịch sử.”',
-      'Câu 7: Chấm theo cấu trúc đủ 2 vế câu và dùng đúng cặp kết từ.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: (a) lười biếng; (b) phá hoại.',
+      '• Câu 2: “đôi mắt bé” là nghĩa gốc (chỉ cơ quan thị giác); “mắt na” là nghĩa chuyển (chỉ các mắt trên vỏ quả na).',
+      '• Câu 3: Ví dụ: Chiếc đồng hồ trên tường vẫn chạy đều đặn.',
+      '• Câu 4: Tuy nhà xa nhưng bạn Lan luôn đi học đúng giờ.',
+      '• Câu 5: Đại từ: tôi.',
+      '• Câu 6: Bỏ chữ “Qua” ở đầu câu -> “Bài học hôm nay đã giúp em hiểu thêm về lịch sử.”',
+      '• Câu 7: Ví dụ: Bạn Nam không những học giỏi mà còn rất tốt bụng. / Nếu trời nắng đẹp thì cả nhà em sẽ đi công viên.',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1: Ba từ đồng nghĩa với “dũng cảm”: gan dạ, anh dũng, can đảm.',
+      '• Câu 2: Ví dụ: Cô giáo có giọng nói rất ngọt ngào.',
+      '• Câu 3: Ví dụ: Nếu trời nắng đẹp thì chúng em sẽ được ra sân tập thể dục.'
     ].join('\n'),
     tn: 'Lỗi sai điển hình khi viết văn của học sinh lớp 5 là viết câu cụt hoặc thừa chữ “Qua... đã...”. Luyện kỹ câu 6 để bé tránh mất điểm phần Tập làm văn.'
   },
   L8: {
+    src: [
+      '• SGK Tiếng Anh 5 Global Success (Tập 1) — NXB Giáo dục Việt Nam:',
+      '  - Unit 4: Our free-time activities; Unit 6: Our school rooms (Hoạt động hằng ngày & Thì hiện tại đơn).',
+      '• Nguồn luyện tập & audio chuẩn: Hoclieu.vn (Tiếng Anh 5 Global Success) và Loigiaihay.com.'
+    ].join('\n'),
+    links: [
+      ['Học liệu Global Success 5', 'https://hoclieu.vn'],
+      ['Ngữ pháp Tiếng Anh 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-anh-lop-5-global-success-c1738.html'],
+      ['Bài tập Thì hiện tại đơn 5 (VietJack)', 'https://vietjack.com/tieng-anh-5-gs/index.jsp']
+    ],
     p: [
       ['0–15','Khởi động ôn từ cũ','Kiểm tra nhanh 5 từ vựng và 2 câu tiếng Anh của buổi trước','Đọc và viết lại'],
       ['15–40','Từ vựng hoạt động hằng ngày','Học 10 cụm từ Global Success 5: get up, have breakfast, go to school, do homework, watch TV...','Đọc theo và ghép với giờ trong ngày'],
@@ -582,13 +733,33 @@ const DEF = {
       'Dịch sang tiếng Anh: “Em đi ngủ lúc 9 giờ tối.”'
     ].join('\n'),
     key: [
-      'Câu 1: get. Câu 2: goes. Câu 3: watches. Câu 4: homework; bed.',
-      'Câu 5: (a) She gets up at 6.15. (b) She plays badminton with her friends.',
-      'Câu 6: Ví dụ: I get up at 6.30. I go to school at 7.15. In the evening, I do my homework.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: I get up at 6 o’clock every morning.',
+      '• Câu 2: My brother goes to school at 7 o’clock.',
+      '• Câu 3: She watches TV in the evening.',
+      '• Câu 4: In the evening, I do my homework and go to bed at 9.30.',
+      '• Câu 5: (a) She gets up at 6.15.  (b) She plays badminton with her friends.',
+      '• Câu 6: Ví dụ: I get up at 6.30. I have breakfast and go to school at 7.15. In the evening, I do my homework.',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1: Nghĩa cụm từ: get up (thức dậy), have breakfast (ăn sáng), do homework (làm bài tập về nhà), play badminton (chơi cầu lông).',
+      '• Câu 2: He plays football after school. I do my homework.',
+      '• Câu 3: I go to bed at 9 o’clock in the evening. (hoặc I go to bed at 9 p.m.)'
     ].join('\n'),
     tn: 'Chỉ cần bé nắm chắc quy tắc thêm s/es với ngôi He/She và thuộc 8–10 cụm động từ cơ bản là đã đủ ăn điểm phần đọc hiểu và viết câu trong đề thi.'
   },
   L9: {
+    src: [
+      '• SGK Toán 5 Tập 2 (Kết nối tri thức với cuộc sống) — Chủ đề 7: Tỉ số và các bài toán liên quan:',
+      '  - Bài 40: Tìm tỉ số phần trăm của hai số.',
+      '  - Bài 41: Tìm giá trị phần trăm của một số.',
+      '• Nguồn bài tập cơ bản: Chuyên đề Tỉ số phần trăm lớp 5 trên OLM.vn và VnDoc.com.'
+    ].join('\n'),
+    links: [
+      ['Tỉ số phần trăm Lớp 5 (OLM)', 'https://olm.vn'],
+      ['Bài tập Tỉ số phần trăm (VnDoc)', 'https://vndoc.com/toan-lop-5'],
+      ['Giải Toán 5 Tập 2 KNTT (Loigiaihay)', 'https://loigiaihay.com/toan-lop-5-ket-noi-tri-thuc-c1736.html']
+    ],
     p: [
       ['0–15','Khởi động phân số & số thập phân','Chuyển đổi nhanh phân số thập phân (1/2 = 0,5 = 50%; 1/4 = 0,25 = 25%)','Tính nhẩm và ghi nhớ'],
       ['15–40','Khái niệm Tỉ số phần trăm','Giải thích ý nghĩa thực tế (giảm giá 20%, đạt 80% số câu); đọc viết kí hiệu % (câu 1–3)','Làm bài chuyển đổi'],
@@ -614,14 +785,35 @@ const DEF = {
       'Một vườn cây có 200 cây, trong đó 45% là cây cam. Hỏi vườn đó có bao nhiêu cây cam?'
     ].join('\n'),
     key: [
-      'Câu 1: 45%; 8%; 120%. Câu 2: 0,35; 0,05; 1,5. Câu 3: 62%; 58%.',
-      'Câu 4: 15 : 60 = 0,25 = 25%. Câu 5: 24 : 40 = 0,6 = 60%.',
-      'Câu 6: 150 : 100 × 20 = 30 kg. Câu 7: 500 : 100 × 30 = 150 kg.',
-      'Câu 8: 200 000 : 100 × 15 = 30 000 đồng.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: 0,45 = 45%; 0,08 = 8%; 1,2 = 120%.',
+      '• Câu 2: 35% = 0,35; 5% = 0,05; 150% = 1,5.',
+      '• Câu 3: 25% + 37% = 62%; 100% − 42% = 58%.',
+      '• Câu 4: Tỉ số phần trăm của 15 và 60 là: 15 : 60 = 0,25 = 25%.',
+      '• Câu 5: Tỉ số phần trăm của số học sinh nam và số học sinh cả lớp là: 24 : 40 = 0,6 = 60%.',
+      '• Câu 6: 20% của 150 kg là: 150 : 100 × 20 = 30 (kg).',
+      '• Câu 7: Buổi sáng cửa hàng đã bán được số gạo là: 500 : 100 × 30 = 150 (kg).',
+      '• Câu 8: Chiếc cặp sách được giảm số tiền là: 200 000 : 100 × 15 = 30 000 (đồng).',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1: 0,6 = 60%; 0,12 = 12%.',
+      '• Câu 2: Tỉ số phần trăm của 12 và 40 là: 12 : 40 = 0,3 = 30%.',
+      '• Câu 3: 15% của 300 m là: 300 : 100 × 15 = 45 (m).',
+      '• Câu 4: Vườn đó có số cây cam là: 200 : 100 × 45 = 90 (cây).'
     ].join('\n'),
     tn: 'Tỉ số phần trăm là mảng kiến thức chiếm điểm lớn trong Học kỳ 2 lớp 5. Cho bé học trước từ cuối tháng 12 giúp bé tự tin hẳn khi vào kỳ 2 trên lớp.'
   },
   L10: {
+    src: [
+      '• SGK Tiếng Việt 5 Tập 1 & Tập 2 (Kết nối tri thức với cuộc sống):',
+      '  - Phần Viết: Viết đoạn văn nêu tình cảm, cảm xúc về một người, một sự việc hoặc một câu chuyện.',
+      '• Nguồn dàn ý & đoạn văn mẫu: Tuyển tập đoạn văn nêu tình cảm, cảm xúc lớp 5 trên VietJack.com và Loigiaihay.com.'
+    ].join('\n'),
+    links: [
+      ['Đoạn văn nêu cảm xúc 5 (VietJack)', 'https://vietjack.com/tieng-viet-5-kn/index.jsp'],
+      ['Tập làm văn lớp 5 (Loigiaihay)', 'https://loigiaihay.com/tieng-viet-lop-5-ket-noi-tri-thuc-c1737.html'],
+      ['Văn mẫu lớp 5 (VnDoc)', 'https://vndoc.com/van-mau-lop-5']
+    ],
     p: [
       ['0–15','Khởi động quan sát & cảm xúc','Cho bé xem 1 bức ảnh hoặc nhớ lại 1 kỷ niệm vui với thầy cô/bạn bè','Kể 3 chi tiết nhớ nhất'],
       ['15–40','Cấu trúc đoạn văn 3 phần','Hướng dẫn lập sơ đồ tư duy 3 phần: Mở đoạn (giới thiệu) – Thân đoạn (kể/tả + từ ngữ cảm xúc) – Kết đoạn (khẳng định tình cảm)','Lập dàn ý gạch đầu dòng'],
@@ -641,9 +833,14 @@ const DEF = {
       'Chép lại đoạn văn vào vở luyện viết sạch đẹp để làm tài liệu mẫu cho Học kỳ 2.'
     ].join('\n'),
     key: [
-      'Câu 1: Gợi ý: “Cô giáo em có nụ cười hiền hậu, ấm áp như ánh nắng ban mai.”',
-      'Câu 2–3: Đúng nhiệm vụ mở đoạn (nêu đối tượng + cảm xúc chung) và kết đoạn (tình cảm bền chặt).',
-      'Câu 4: Tiêu chí đạt trên 7.0: Đủ 3 phần mở – thân – kết, dài 5–7 câu, không mắc quá 2 lỗi chính tả/dấu câu, có ít nhất 2 hình ảnh hoặc từ ngữ thể hiện cảm xúc chân thật.'
+      '=== I. ĐÁP ÁN BÀI TẬP TRÊN LỚP ===',
+      '• Câu 1: Gợi ý: “Cô giáo em có nụ cười hiền hậu, ấm áp như ánh nắng ban mai, luôn làm chúng em thấy vui vẻ mỗi khi đến lớp.”',
+      '• Câu 2: Gợi ý mở đoạn: “Trong gia đình, người em yêu thương và kính trọng nhất là bà ngoại của em.”',
+      '• Câu 3: Gợi ý kết đoạn: “Em luôn yêu quý bà và tự nhủ sẽ chăm ngoan, học giỏi để bà luôn vui lòng.”',
+      '• Câu 4: Đoạn văn mẫu gợi ý (6 câu): Trong gia đình, người em yêu thương và gắn bó nhất là mẹ của em. Mẹ năm nay ngoài ba mươi tuổi, dáng người mảnh mai với mái tóc đen dài luôn được buộc gọn gàng. Hằng ngày, dù công việc ở cơ quan rất bận rộn, mẹ vẫn dậy sớm chuẩn bị bữa sáng và đưa em đến trường đúng giờ. Mỗi tối, mẹ lại kiên nhẫn ngồi bên bàn học, nhẹ nhàng giảng giải từng bài toán khó cho em. Ánh mắt dịu dàng và bàn tay ấm áp của mẹ luôn tiếp thêm động lực giúp em tự tin hơn trong học tập. Em rất yêu mẹ và hứa sẽ cố gắng học thật chăm chỉ để không phụ lòng mong mỏi của mẹ.',
+      '',
+      '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
+      '• Câu 1–2: Gia sư kiểm tra vở luyện viết sạch đẹp vào buổi học tiếp theo.'
     ].join('\n'),
     tn: 'Tổng kết 10 buổi đầu tiên: xuất báo cáo tổng hợp và gửi lời nhắn động viên phụ huynh về những tiến bộ của con.'
   }
@@ -686,9 +883,9 @@ function updateSyncUI(state, text) {
   txt.textContent = text;
 }
 
-// Đồng bộ Firebase Realtime Database (giasuemnam-default-rtdb)
+// Đồng bộ Firebase Realtime Database
 async function pushCloud() {
-  if (!isTutor || !fbUrl) return;
+  if (!fbUrl) return;
   try {
     updateSyncUI('ok', 'Đang lưu lên Cloud...');
     const payload = { ...S, settings: { ...S.settings, updatedAt: Date.now() } };
@@ -698,8 +895,8 @@ async function pushCloud() {
       body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    cloudLoaded = true;
-    updateSyncUI('ok', 'Đã đồng bộ cho Phụ huynh');
+    isDirty = false;
+    updateSyncUI('ok', 'Đã đồng bộ Cloud');
   } catch (err) {
     updateSyncUI('err', 'Lỗi lưu Cloud (kiểm tra Rules)');
   }
@@ -713,26 +910,20 @@ async function pullCloud(silent = false) {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (data && Array.isArray(data.lessons)) {
-      cloudLoaded = true;
       const incoming = normalizeState(data);
-      // Chỉ cập nhật lại giao diện nếu dữ liệu mới hơn hoặc đang mở lần đầu
-      if ((incoming.settings?.updatedAt || 0) >= (S.settings?.updatedAt || 0) || !silent) {
+      mig(incoming);
+      if ((incoming.settings?.updatedAt || 0) > (S.settings?.updatedAt || 0) || !silent) {
         S = incoming;
         wrLocal();
         const snEl = $('#sn');
         if (snEl) snEl.value = S.student.name || '';
         R();
       }
-      updateSyncUI('ok', isTutor ? 'Đã đồng bộ Cloud' : 'Đã cập nhật mới nhất');
+      updateSyncUI('ok', 'Đã đồng bộ Cloud');
       if (!silent) toast('Đã cập nhật dữ liệu mới nhất!');
       return true;
     } else {
-      // Lần đầu tiên chạy khi database trên Firebase còn trống
-      if (isTutor) {
-        await pushCloud();
-      } else {
-        updateSyncUI('ok', 'Sẵn sàng theo dõi');
-      }
+      await pushCloud();
     }
   } catch (err) {
     updateSyncUI('err', 'Chưa kết nối được mạng');
@@ -742,13 +933,14 @@ async function pullCloud(silent = false) {
 }
 
 function manualSync() {
+  isDirty = false;
   pullCloud(false);
 }
 
 const persist = () => {
-  if (!isTutor) return;
-  if (!S.settings) S.settings = { pin: DEFAULT_PIN };
+  if (!S.settings) S.settings = {};
   S.settings.updatedAt = Date.now();
+  isDirty = true;
   clearTimeout(pt);
   pt = setTimeout(() => {
     wrLocal();
@@ -770,6 +962,7 @@ function normalizeState(raw) {
       if (LEGACY_MAP[m.fo]) m.fo = LEGACY_MAP[m.fo];
       if (LEGACY_MAP[m.pa]) m.pa = LEGACY_MAP[m.pa];
       m.files = m.files || [];
+      m.links = Array.isArray(m.links) ? m.links : [];
       m.plan = Array.isArray(m.plan) ? m.plan : [];
       if (m.act == null) m.act = '';
       return m;
@@ -777,20 +970,29 @@ function normalizeState(raw) {
   };
 }
 
-function mig() {
-  S.lessons.forEach(l => {
+function mig(target = S) {
+  if (!target || !Array.isArray(target.lessons)) return;
+  target.lessons.forEach(l => {
     l.files = l.files || [];
+    l.links = Array.isArray(l.links) ? l.links : [];
     if (l.act == null) l.act = '';
     const d = DEF[l.id];
-    if (d && !l.seeded) {
-      l.seeded = 1;
-      if (!l.plan.length) {
-        l.plan = d.p.map(([t, a, te, st]) => ({ t, a, te, st }));
+    if (d) {
+      if (!l.seeded) {
+        l.seeded = 1;
+        if (!l.plan.length) {
+          l.plan = d.p.map(([t, a, te, st]) => ({ t, a, te, st }));
+        }
+        ['ws', 'hw', 'tn'].forEach(k => {
+          if (!String(l[k] || '').trim()) l[k] = d[k];
+        });
+        l.up = {};
       }
-      ['ws', 'hw', 'key', 'tn'].forEach(k => {
-        if (!String(l[k] || '').trim()) l[k] = d[k];
-      });
-      l.up = {};
+      if (!String(l.src || '').trim()) l.src = d.src;
+      if (!l.links.length && d.links) l.links = d.links;
+      if (!String(l.key || '').includes('ĐÁP ÁN BÀI TẬP VỀ NHÀ')) {
+        l.key = d.key;
+      }
     }
   });
 }
@@ -801,13 +1003,11 @@ const no = l => sorted().indexOf(l) + 1;
 const cl = () => S.lessons.find(l => l.id == cur);
 
 function updateStudentName(val) {
-  if (!isTutor) return;
   S.student.name = val;
   persist();
 }
 
 const go = v => {
-  if (!isTutor && ['repo', 'time', 'data'].includes(v)) v = 'dash';
   view = v;
   cur = null;
   ask = 0;
@@ -818,14 +1018,13 @@ const go = v => {
 const open_ = id => {
   cur = id;
   view = 'les';
-  tab = isTutor ? 'plan' : 'eval';
+  tab = 'plan';
   ask = 0;
   R();
   window.scrollTo(0, 0);
 };
 
 function set(f, v) {
-  if (!isTutor) return;
   const l = cl();
   l[f] = v;
   (MAP[f] || []).forEach(k => l.up[k] = Date.now());
@@ -834,7 +1033,6 @@ function set(f, v) {
 const setR = (f, v) => { set(f, v); R(); };
 
 function chg(f, v) {
-  if (!isTutor) return;
   const l = cl(), d = f == 'date' ? v : l.date, t = f == 'time' ? v : l.time;
   if (!v || S.lessons.some(x => x != l && x.status != 'Đã hủy' && x.date == d && x.time == t)) {
     toast('Ngày giờ đang trống hoặc bị trùng với một buổi học khác.');
@@ -843,11 +1041,10 @@ function chg(f, v) {
   setR(f, v);
 }
 
-const setP = (i, f, v) => { if (!isTutor) return; const l = cl(); l.plan[i][f] = v; l.up.plan = Date.now(); persist(); };
-const addP = () => { if (!isTutor) return; const l = cl(); l.plan.push({ t: '', a: '', te: '', st: '' }); l.up.plan = Date.now(); persist(); R(); };
-const delP = i => { if (!isTutor) return; const l = cl(); l.plan.splice(i, 1); l.up.plan = Date.now(); persist(); R(); };
+const setP = (i, f, v) => { const l = cl(); l.plan[i][f] = v; l.up.plan = Date.now(); persist(); };
+const addP = () => { const l = cl(); l.plan.push({ t: '', a: '', te: '', st: '' }); l.up.plan = Date.now(); persist(); R(); };
+const delP = i => { const l = cl(); l.plan.splice(i, 1); l.up.plan = Date.now(); persist(); R(); };
 const tpl = () => {
-  if (!isTutor) return;
   const l = cl();
   l.plan = [
     ['0–10','Khởi động'],['10–25','Ôn kiến thức nền'],['25–45','Bài mới trọng tâm'],
@@ -867,33 +1064,14 @@ function ds(l, k) {
   return !has(l, k) ? ['Chưa tạo', ''] : !l.gen[k] ? ['Bản nháp', 'wa'] : l.gen[k] < (l.up[k] || 0) ? ['Cần xuất lại', 'no'] : ['Đã xuất', 'ok'];
 }
 
-function applyRoleUI() {
-  const badge = $('#roleBadge');
-  const sn = $('#sn');
-  const box = $('#modeSwitchBox');
-  if (isTutor) {
-    if (badge) { badge.textContent = 'Gia sư (Đang chỉnh sửa)'; badge.classList.add('tutor'); }
-    if (sn) { sn.disabled = false; }
-    if (box) {
-      box.innerHTML = `
-        <div style="font-size:12px;color:#dbeafe">Đang ở quyền quản lý của Gia sư</div>
-        <button class="sm" style="background:rgba(255,255,255,.15);color:#fff;border:0;width:100%" onclick="lockToParent()">Khóa về chế độ Phụ huynh</button>`;
-    }
-  } else {
-    if (badge) { badge.textContent = 'Phụ huynh (Chỉ xem)'; badge.classList.remove('tutor'); }
-    if (sn) { sn.disabled = true; sn.value = S?.student?.name || 'Em Nam (Lớp 5C)'; }
-    if (box) {
-      box.innerHTML = `
-        <div style="font-size:12px;color:#dbeafe">Phụ huynh xem tiến độ & nhận xét</div>
-        <button class="sm" style="background:#fff;color:var(--nav);border:0;font-weight:600;width:100%" onclick="openPinModal()">Chế độ Gia sư (Nhập PIN)</button>`;
-    }
-  }
-}
-
 function renderNav() {
-  const items = isTutor
-    ? [['dash', 'Tổng quan'], ['sched', 'Lịch học & Buổi học'], ['repo', 'Kho Giáo án & Bài tập'], ['time', 'Chấm công'], ['data', 'Bảo mật & Sao lưu']]
-    : [['dash', 'Tổng quan tiến độ'], ['sched', 'Lịch học & Nhận xét']];
+  const items = [
+    ['dash', 'Tổng quan'],
+    ['sched', 'Lịch học & Buổi học'],
+    ['repo', 'Kho Giáo án, Nguồn & Đáp án'],
+    ['time', 'Chấm công'],
+    ['data', 'Đồng bộ & Sao lưu']
+  ];
   $('#mainNav').innerHTML = items.map(([k, label]) =>
     `<button class="${(view == 'les' ? 'sched' : view) == k ? 'on' : ''}" onclick="go('${k}')">${label}</button>`
   ).join('');
@@ -901,7 +1079,6 @@ function renderNav() {
 
 function R() {
   try {
-    applyRoleUI();
     renderNav();
     const bn = ask ? `<div class="card wa-box"><div class="between"><b>${e(ask.m)}</b><div class="row"><button class="p sm" onclick="ask.f()">Xác nhận</button><button class="sm" onclick="ask=0;R()">Hủy</button></div></div></div>` : '';
     let content = '';
@@ -929,16 +1106,14 @@ function dash() {
   const pctDone = act.length ? Math.round(done / act.length * 100) : 0;
 
   const al = [];
-  if (isTutor) {
-    nx.filter(l => dd(td, l.date) <= 3).forEach(l => {
-      const n = 'Buổi ' + pad(no(l)) + ' (' + fd(l.date) + ')';
-      if (!l.plan.length) al.push(`${n} chưa có giáo án`);
-      if (!l.ws.trim()) al.push(`${n} chưa có bài tập trên lớp`);
-    });
-    sorted().filter(l => l.date < td && l.att == 'Chưa điểm danh' && l.status != 'Đã hủy').forEach(l =>
-      al.push(`Buổi ${pad(no(l))} (${fd(l.date)}) đã qua nhưng chưa xác nhận điểm danh`)
-    );
-  }
+  nx.filter(l => dd(td, l.date) <= 3).forEach(l => {
+    const n = 'Buổi ' + pad(no(l)) + ' (' + fd(l.date) + ')';
+    if (!l.plan.length) al.push(`${n} chưa có giáo án`);
+    if (!l.ws.trim()) al.push(`${n} chưa có bài tập trên lớp`);
+  });
+  sorted().filter(l => l.date < td && l.att == 'Chưa điểm danh' && l.status != 'Đã hủy').forEach(l =>
+    al.push(`Buổi ${pad(no(l))} (${fd(l.date)}) đã qua nhưng chưa xác nhận điểm danh`)
+  );
   const lastCompleted = [...sorted()].reverse().find(l => l.status == 'Đã hoàn thành' || l.good.trim() || l.rev.trim());
   if (lastCompleted && lastCompleted.rev.trim()) {
     al.push(`Kiến thức cần ôn lại (từ Buổi ${pad(no(lastCompleted))}): ${lastCompleted.rev}`);
@@ -946,9 +1121,9 @@ function dash() {
 
   const K = (n, v, sub) => `<div class="card k"><b>${v}</b><div style="font-weight:600;font-size:13px">${n}</div>${sub ? `<div class="m">${sub}</div>` : ''}</div>`;
 
-  let parentLatestCard = '';
+  let latestCard = '';
   if (lastCompleted) {
-    parentLatestCard = `
+    latestCard = `
       <div class="card" style="border-left:4px solid #0f766e">
         <div class="between">
           <h3>Nhận xét buổi học gần nhất — Buổi ${pad(no(lastCompleted))}: ${e(lastCompleted.topic)}</h3>
@@ -987,7 +1162,7 @@ function dash() {
       ${K('Tỷ lệ chuyên cần', el ? Math.round((P + La) / el * 100) + '%' : 'Chưa có')}
     </div>
 
-    ${parentLatestCard}
+    ${latestCard}
 
     <div class="card" style="margin-top:14px">
       <h3>Cần chú ý & Nhắc nhở</h3>
@@ -1018,7 +1193,7 @@ function row(l) {
         <div>
           <span class="tag ${stCls}">${e(l.status)}</span>
           ${l.att != 'Chưa điểm danh' ? `<span class="tag ok">${e(l.att)}</span>` : ''}
-          ${!isTutor ? (has(l, 'hw') ? '<span class="tag ok">Có bài tập về nhà</span>' : '') : (b('plan') + b('ws') + b('hw'))}
+          ${b('plan') + b('ws') + b('hw')}
         </div>
       </div>
       <div><button class="sm">Chi tiết →</button></div>
@@ -1031,7 +1206,7 @@ function sched() {
   return `
     <div class="between" style="margin-bottom:14px">
       <h2 style="margin:0">Lịch học & Danh sách buổi học</h2>
-      ${!isTutor ? '' : `<button class="p" onclick="addL()">+ Thêm buổi học mới</button>`}
+      <button class="p" onclick="addL()">+ Thêm buổi học mới</button>
     </div>
     <div class="card row">
       <div style="min-width:200px">
@@ -1046,7 +1221,6 @@ function sched() {
 }
 
 function addL() {
-  if (!isTutor) return;
   let d = today(), t = '19:00';
   while (S.lessons.some(x => x.date == d && x.time == t && x.status != 'Đã hủy')) {
     d = new Date(new Date(d + 'T12:00').getTime() + 864e5).toISOString().slice(0, 10);
@@ -1057,13 +1231,23 @@ function addL() {
   open_(l.id);
 }
 
-// 3. KHO GIÁO ÁN & BÀI TẬP (Chỉ Gia sư thấy)
+// 3. KHO GIÁO ÁN, NGUỒN TÀI LIỆU & ĐÁP ÁN
+function copyKey(id) {
+  const l = S.lessons.find(x => x.id == id);
+  if (!l || !l.key) return;
+  navigator.clipboard?.writeText(`ĐÁP ÁN BUỔI ${pad(no(l))}: ${l.topic}\n\n${l.key}`)
+    .then(() => toast('Đã sao chép toàn bộ đáp án buổi học!'))
+    .catch(() => toast('Không tự sao chép được.'));
+}
+
 function repoV() {
-  if (!isTutor) return dash();
   const L = sorted().filter(l => !fsub || l.subject == fsub);
   return `
     <div class="between" style="margin-bottom:14px">
-      <h2 style="margin:0">Kho Giáo án & Bài tập (Lớp 5 - Kết nối tri thức)</h2>
+      <div>
+        <h2 style="margin:0">Kho Giáo án, Nguồn tài liệu & Đáp án</h2>
+        <div class="m">Tổng hợp nguồn SGK Kết nối tri thức, Global Success 5, học liệu web (Hoclieu.vn, OLM, VnDoc, VietJack, Loigiaihay) và đáp án chi tiết từng buổi.</div>
+      </div>
       <div style="min-width:190px">
         <select onchange="fsub=this.value;R()">
           <option value="">Tất cả các môn</option>
@@ -1073,27 +1257,45 @@ function repoV() {
     </div>
     ${L.map(l => `
       <div class="card">
-        <div class="between" style="margin-bottom:8px">
+        <div class="between" style="margin-bottom:10px">
           <div>
             <span class="tag ${SUB_CLS[l.subject] || ''}">${e(l.subject)}</span>
-            <b style="font-size:15px;color:var(--nav)">Buổi ${pad(no(l))} (${fd(l.date)}): ${e(l.topic)}</b>
+            <b style="font-size:15.5px;color:var(--nav)">Buổi ${pad(no(l))} (${fd(l.date)}): ${e(l.topic)}</b>
           </div>
           <div class="row">
             <button class="sm" onclick="copyZalo('${l.id}')">Copy gửi Zalo PH</button>
             <button class="sm" onclick="dl('${l.id}','ws')">Tải Phiếu BT (.docx)</button>
+            <button class="sm" onclick="dl('${l.id}','key')">Tải Đáp án (.docx)</button>
             <button class="p sm" onclick="open_('${l.id}')">Sửa chi tiết</button>
           </div>
         </div>
+
+        <div class="src-box">
+          <div style="font-weight:600;color:#0369a1;margin-bottom:4px">Nguồn SGK & Học liệu tham khảo trên web:</div>
+          <div style="white-space:pre-line;margin-bottom:${(l.links && l.links.length) ? '8px' : '0'}">${e(l.src || 'Chưa cập nhật nguồn tài liệu')}</div>
+          ${(l.links && l.links.length) ? `<div class="row">${l.links.map(([name, url]) => `<a class="btn-link sm" href="${e(url)}" target="_blank" rel="noopener noreferrer">Mở ${e(name)} ↗</a>`).join('')}</div>` : ''}
+        </div>
+
         <div class="g2">
           <div>
             <label style="margin-top:4px">Mục tiêu & Tiến trình (${l.plan.length} bước)</label>
             <div class="info-box">${e(l.obj || 'Chưa nhập mục tiêu')}${l.plan.length ? '\n\n' + l.plan.map(r => `• [${r.t}] ${r.a}`).join('\n') : ''}</div>
           </div>
           <div>
-            <label style="margin-top:4px">Bài tập trên lớp & Bài tập về nhà</label>
-            <div class="info-box"><b>Trên lớp:</b>\n${e(l.ws || 'Chưa có')}\n\n<b>Về nhà:</b>\n${e(l.hw || 'Chưa có')}</div>
+            <label style="margin-top:4px">Phiếu bài tập trên lớp & Bài tập về nhà</label>
+            <div class="info-box"><b>1. Bài tập trên lớp:</b>\n${e(l.ws || 'Chưa có')}\n\n<b>2. Bài tập về nhà:</b>\n${e(l.hw || 'Chưa có')}</div>
           </div>
         </div>
+
+        <details class="ans-toggle">
+          <summary>Xem Đáp án & Hướng dẫn chấm chi tiết (Buổi ${pad(no(l))})</summary>
+          <div style="margin-top:8px">
+            <div class="row" style="justify-content:flex-end;margin-bottom:6px">
+              <button class="sm" onclick="copyKey('${l.id}')">Sao chép đáp án</button>
+            </div>
+            <div style="white-space:pre-line;line-height:1.6;color:#14532d">${e(l.key || 'Chưa có đáp án.')}</div>
+          </div>
+        </details>
       </div>
     `).join('')}`;
 }
@@ -1120,49 +1322,9 @@ function les() {
   const l = cl();
   if (!l) return sched();
 
-  // Giao diện Phụ huynh (Chỉ đọc, tự động ẩn đáp án, ghi chú riêng, chấm công)
-  if (!isTutor) {
-    return `
-      <button onclick="go('sched')">← Quay lại lịch học</button>
-      <h2 style="margin-top:12px">Buổi ${pad(no(l))}: ${e(l.topic)}</h2>
-      <div class="card">
-        <div class="row" style="margin-bottom:8px">
-          <span class="tag ${SUB_CLS[l.subject] || ''}">${e(l.subject)}</span>
-          <span class="tag">${wd(l.date)}, ${fd(l.date)} • ${l.time} (${l.dur} phút)</span>
-          <span class="tag ok">${e(l.status)}</span>
-          <span class="tag">${e(l.att)}</span>
-        </div>
-        ${l.obj ? `<div><b>Mục tiêu buổi học:</b><div class="info-box" style="margin-top:6px">${e(l.obj)}</div></div>` : ''}
-      </div>
-
-      <div class="card">
-        <h3>Nhận xét của gia sư sau buổi học</h3>
-        <div class="row" style="margin-bottom:10px">
-          ${l.un ? `<span class="tag ok">Hiểu bài: ${e(l.un)}</span>` : ''}
-          ${l.fo ? `<span class="tag">Tập trung: ${e(l.fo)}</span>` : ''}
-          ${l.pa ? `<span class="tag">Tham gia: ${e(l.pa)}</span>` : ''}
-        </div>
-        ${l.good ? `<label>Điểm tốt của con</label><div class="info-box">${e(l.good)}</div>` : ''}
-        ${l.mis ? `<label>Lỗi sai cần khắc phục</label><div class="info-box">${e(l.mis)}</div>` : ''}
-        ${l.prob ? `<label>Vấn đề con còn lúng túng</label><div class="info-box">${e(l.prob)}</div>` : ''}
-        ${l.rev ? `<label>Kiến thức cần ôn lại ở nhà</label><div class="info-box">${e(l.rev)}</div>` : ''}
-        ${l.nxt ? `<label>Kế hoạch buổi học tiếp theo</label><div class="info-box">${e(l.nxt)}</div>` : ''}
-        ${(!l.good && !l.mis && !l.rev && !l.un) ? '<div class="m">Gia sư chưa cập nhật nhận xét cho buổi học này.</div>' : ''}
-      </div>
-
-      <div class="card">
-        <div class="between">
-          <h3 style="margin:0">Bài tập về nhà của con</h3>
-          ${l.hw ? `<button class="sm" onclick="navigator.clipboard?.writeText(${JSON.stringify(l.hw)});toast('Đã sao chép bài tập về nhà')">Sao chép bài tập</button>` : ''}
-        </div>
-        <div class="info-box" style="margin-top:8px">${e(l.hw || 'Buổi này không có bài tập về nhà.')}</div>
-      </div>`;
-  }
-
-  // Giao diện Gia sư (Đầy đủ tính năng)
   const T = [
-    ['plan', '1. Giáo án'],
-    ['ws', '2. Bài tập trên lớp'],
+    ['plan', '1. Giáo án & Nguồn'],
+    ['ws', '2. Bài tập trên lớp & Đáp án'],
     ['hw', '3. Bài tập về nhà'],
     ['eval', '4. Điểm danh & Nhận xét'],
     ['docs', '5. Xuất Word & Tài liệu']
@@ -1170,7 +1332,11 @@ function les() {
   let b = '';
   if (tab == 'plan') {
     b = `
-      <div class="card">${ta('obj', 'Mục tiêu buổi học (mỗi dòng một mục tiêu cụ thể, đo lường được)', l.obj)}</div>
+      <div class="card">
+        ${ta('src', 'Nguồn tài liệu tham khảo (SGK Kết nối tri thức / Global Success 5 & Trang web)', l.src, 90)}
+        ${(l.links && l.links.length) ? `<div class="row" style="margin-top:8px">${l.links.map(([name, url]) => `<a class="btn-link sm" href="${e(url)}" target="_blank" rel="noopener noreferrer">Mở ${e(name)} ↗</a>`).join('')}</div>` : ''}
+        ${ta('obj', 'Mục tiêu buổi học (mỗi dòng một mục tiêu cụ thể, đo lường được)', l.obj)}
+      </div>
       <div class="card">
         <div class="between" style="margin-bottom:10px">
           <b>Tiến trình dạy chi tiết</b>
@@ -1188,13 +1354,13 @@ function les() {
           </table>
         </div>
       </div>
-      <div class="card">${ta('tn', 'Ghi chú riêng cho gia sư (kiến thức nền cần nhắc, mẹo giữ tập trung — Phụ huynh sẽ không thấy mục này)', l.tn, 100)}</div>` + fup('plan');
+      <div class="card">${ta('tn', 'Ghi chú giảng dạy (kiến thức nền cần nhắc, mẹo giữ tập trung)', l.tn, 100)}</div>` + fup('plan');
   }
   if (tab == 'ws') {
     b = `
       <div class="card">
         ${ta('ws', 'Phiếu bài tập trên lớp (mỗi dòng một câu hỏi, không ghi đáp án)', l.ws, 210)}
-        ${ta('key', 'Đáp án & Hướng dẫn chấm dành riêng cho gia sư (cho cả bài trên lớp và về nhà)', l.key, 160)}
+        ${ta('key', 'Đáp án & Hướng dẫn chấm chi tiết (cho cả bài trên lớp và về nhà)', l.key, 240)}
       </div>` + fup('ws');
   }
   if (tab == 'hw') {
@@ -1220,7 +1386,7 @@ function les() {
       </div>
       <div class="card">
         <div class="between">
-          <h3 style="margin:0">Đánh giá & Nhận xét (Tự động cập nhật cho Phụ huynh)</h3>
+          <h3 style="margin:0">Đánh giá & Nhận xét buổi học</h3>
           <button class="sm" onclick="copyZalo('${l.id}')">Copy báo cáo gửi Zalo</button>
         </div>
         <div class="g">
@@ -1314,7 +1480,6 @@ const taught = l => l.status == 'Đã hoàn thành' || l.att == 'Có mặt' || l
 const hm = m => Math.floor(m / 60) + ' giờ ' + pad(m % 60) + ' phút';
 
 function timeV() {
-  if (!isTutor) return dash();
   const L = sorted().filter(l => l.date.slice(0, 7) == tm && l.status != 'Đã hủy');
   const T = L.filter(taught);
   const tot = T.reduce((s, l) => s + mins(l), 0);
@@ -1355,27 +1520,14 @@ function csvT() {
   ].map(r => r.map(q).join(',')).join('\n'));
 }
 
-// 6. BẢO MẬT & SAO LƯU
-function savePin() {
-  const p = ($('#pinInput')?.value || '').trim();
-  if (!/^\d{4}$/.test(p)) {
-    toast('Mã PIN phải gồm đúng 4 chữ số (ví dụ: 1234).');
-    return;
-  }
-  S.settings.pin = p;
-  persist();
-  toast('Đã đổi mã PIN Gia sư thành công!');
-  R();
-}
-
+// 6. ĐỒNG BỘ & SAO LƯU
 function dataV() {
-  if (!isTutor) return dash();
   const mainUrl = location.href.split('?')[0].split('#')[0];
   return `
-    <h2>Bảo mật & Sao lưu dữ liệu</h2>
+    <h2>Đồng bộ & Sao lưu dữ liệu</h2>
     <div class="card hero">
-      <h3>1. Trạng thái đồng bộ Phụ huynh</h3>
-      <p class="m">Hệ thống đã gắn sẵn kết nối tới <b>${e(fbUrl)}</b>. Phụ huynh chỉ cần mở trực tiếp trang web chính <b>${e(mainUrl)}</b> là xem được ngay toàn bộ tiến độ, điểm danh, nhận xét và bài tập về nhà của con.</p>
+      <h3>1. Trạng thái đồng bộ Cloud</h3>
+      <p class="m">Mọi chỉnh sửa đều tự động lưu lên <b>${e(fbUrl)}</b>. Mở trực tiếp đường dẫn <b>${e(mainUrl)}</b> trên bất kỳ thiết bị nào để xem và cập nhật chung.</p>
       <div class="row">
         <button class="p" onclick="pushCloud();toast('Đã đẩy dữ liệu mới nhất lên Cloud!')">Đồng bộ ngay lên Cloud</button>
         <button onclick="navigator.clipboard?.writeText('${e(mainUrl)}');toast('Đã sao chép địa chỉ trang web!')">Sao chép link trang web</button>
@@ -1383,16 +1535,7 @@ function dataV() {
     </div>
 
     <div class="card">
-      <h3>2. Đổi mã PIN đăng nhập Gia sư</h3>
-      <p class="m">Mã PIN mặc định hiện tại là <b>${e(S.settings?.pin || DEFAULT_PIN)}</b>. Bạn có thể đổi sang 4 số bất kỳ dễ nhớ với riêng bạn.</p>
-      <div class="row">
-        <input id="pinInput" maxlength="4" inputmode="numeric" placeholder="Nhập 4 chữ số mới" style="width:200px" value="${e(S.settings?.pin || DEFAULT_PIN)}">
-        <button class="ok-btn" onclick="savePin()">Lưu mã PIN mới</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>3. Sao lưu & Khôi phục dữ liệu dự phòng</h3>
+      <h3>2. Sao lưu & Khôi phục dữ liệu dự phòng</h3>
       <p class="m">Nên tải file sao lưu JSON định kỳ để lưu trữ an toàn trên máy tính hoặc Google Drive.</p>
       <div class="row">
         <button class="p" onclick="bk()">Tải bản sao lưu (.json)</button>
@@ -1442,6 +1585,7 @@ function rs(f) {
         m: 'Khôi phục sẽ ghi đè toàn bộ dữ liệu hiện tại. Bạn chắc chắn muốn tiếp tục?',
         f: () => {
           S = normalizeState(d);
+          mig();
           $('#sn').value = S.student.name || '';
           ask = 0;
           persist();
@@ -1554,6 +1698,7 @@ function mk(l, k) {
         ['Ngày dạy', `${wd(l.date)}, ${fd(l.date)} lúc ${l.time}`],
         ['Thời lượng', l.dur + ' phút']
       ], [2400, 7238]),
+      ...(n(l.src).length ? [H('0. Nguồn tài liệu tham khảo'), ...n(l.src).map(x => P(x))] : []),
       H('1. Mục tiêu buổi học'), ...n(l.obj).map(x => P('• ' + x)),
       H('2. Tiến trình dạy chi tiết'),
       TB([['Thời gian', 'Hoạt động', 'Gia sư làm gì', 'Học sinh làm gì'], ...l.plan.map(r => [r.t, r.a, r.te, r.st])], [1300, 2300, 3300, 2738], 1)
@@ -1561,7 +1706,7 @@ function mk(l, k) {
     if (n(l.ws).length) c.push(H('3. Bài tập luyện tập trên lớp'), ...n(l.ws).map((x, i) => P(`Câu ${i + 1}. ${x}`)));
     if (n(l.key).length) c.push(H('4. Đáp án & Hướng dẫn chấm'), ...n(l.key).map(x => P(x)));
     if (n(l.hw).length) c.push(H('5. Bài tập về nhà'), ...n(l.hw).map(x => P('• ' + x)));
-    if (n(l.tn).length) c.push(H('6. Ghi chú riêng cho gia sư'), ...n(l.tn).map(x => P(x)));
+    if (n(l.tn).length) c.push(H('6. Ghi chú giảng dạy'), ...n(l.tn).map(x => P(x)));
   } else if (k == 'ws') {
     if (!n(l.ws).length) return;
     t = 'Phiếu bài tập trên lớp';
@@ -1634,63 +1779,9 @@ async function zipAll(id) {
   }
 }
 
-// Mở khóa chế độ Gia sư bằng mã PIN
-function openPinModal() {
-  $('#pinModal').innerHTML = `
-    <div class="pin-overlay" onclick="if(event.target===this)closePinModal()">
-      <div class="pin-card">
-        <h3 style="font-size:18px;margin-bottom:6px">Đăng nhập Chế độ Gia sư</h3>
-        <p class="m" style="margin-bottom:14px">Nhập mã PIN 4 số để soạn giáo án, điểm danh và cập nhật nhận xét.</p>
-        <input id="pinTry" type="password" maxlength="4" inputmode="numeric" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:8px;margin-bottom:14px" onkeydown="if(event.key==='Enter')verifyPin()">
-        <div class="row" style="justify-content:center">
-          <button class="p" onclick="verifyPin()">Mở khóa Gia sư</button>
-          <button onclick="closePinModal()">Đóng</button>
-        </div>
-      </div>
-    </div>`;
-  setTimeout(() => $('#pinTry')?.focus(), 50);
-}
-
-function closePinModal() {
-  $('#pinModal').innerHTML = '';
-}
-
-async function verifyPin() {
-  const v = ($('#pinTry')?.value || '').trim();
-  const currentPin = S?.settings?.pin || DEFAULT_PIN;
-  if (v === currentPin) {
-    isTutor = true;
-    sessionStorage.setItem('tutortrack_emnam_unlocked', '1');
-    closePinModal();
-    if (view === 'les') tab = 'plan';
-    R();
-    toast('Đã mở khóa chế độ Gia sư!');
-    // Nếu Cloud chưa có dữ liệu lần nào thì đẩy bản mẫu lên ngay
-    if (!cloudLoaded) {
-      await pushCloud();
-    }
-  } else {
-    toast('Mã PIN chưa chính xác, vui lòng thử lại.');
-  }
-}
-
-function lockToParent() {
-  isTutor = false;
-  sessionStorage.removeItem('tutortrack_emnam_unlocked');
-  if (['repo', 'time', 'data'].includes(view)) view = 'dash';
-  if (view === 'les') tab = 'eval';
-  R();
-  toast('Đã chuyển về giao diện Phụ huynh (Chỉ xem).');
-}
-
 // Khởi động ứng dụng
 (async function initApp() {
   try {
-    if (sessionStorage.getItem('tutortrack_emnam_unlocked') === '1') {
-      isTutor = true;
-    }
-
-    // 1. Nạp dữ liệu cục bộ để hiển thị ngay lập tức
     let lsData = null;
     try {
       const rawLs = localStorage.getItem('tutortrack_emnam_ls');
@@ -1702,14 +1793,13 @@ function lockToParent() {
     $('#sn').value = S.student.name || '';
     R();
 
-    // 2. Đồng bộ IndexedDB cục bộ
     const r = await rd();
     canSave = !!r.ok;
     if (r.v && Array.isArray(r.v.lessons)) {
       const idbState = normalizeState(r.v);
+      mig(idbState);
       if ((idbState.settings?.updatedAt || 0) >= (S.settings?.updatedAt || 0)) {
         S = idbState;
-        mig();
         $('#sn').value = S.student.name || '';
         R();
       }
@@ -1717,12 +1807,14 @@ function lockToParent() {
       wrLocal();
     }
 
-    // 3. Tự động kết nối và lấy dữ liệu mới nhất từ Firebase của Em Nam
     await pullCloud(true);
     clearInterval(cloudTimer);
     cloudTimer = setInterval(() => {
-      if (!document.hidden && !isTutor) pullCloud(true);
-    }, 6000);
+      const tag = document.activeElement?.tagName;
+      if (!document.hidden && !isDirty && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+        pullCloud(true);
+      }
+    }, 8000);
   } catch (fatal) {
     S = normalizeState(seed());
     mig();
