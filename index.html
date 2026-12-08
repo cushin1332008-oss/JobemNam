@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Tutor Track</title>
+<meta name="claude:search" content="Công cụ quản lý gia sư 1-1: lịch học, giáo án từng buổi, điểm danh, nhận xét sau buổi dạy, xuất giáo án và phiếu bài tập ra file Word. Giao diện sáng, xanh navy, dạng dashboard. Tương tự sổ tay giáo viên hoặc phần mềm quản lý lớp học cá nhân.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#14284b;--a:#2f6fed;--bg:#f3f5f9;--l:#e1e6ef;--t:#1b2437;--m:#667085;--g:#12805c;--r:#b42318;--o:#b54708;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:14px/1.5 'Be Vietnam Pro',system-ui,Arial,sans-serif}
+#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--n);color:#fff;padding:20px 14px}aside h1{font-size:18px;margin:0 0 14px}
+aside input{background:#ffffff1a;color:#fff;border-color:#ffffff33;margin-bottom:12px}aside input::placeholder{color:#b9c6e4}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#cdd8ee;margin-bottom:2px}nav button.on{background:#ffffff24;color:#fff}
+main{padding:24px;max-width:1040px;width:100%}h2{margin:10px 0 14px;color:var(--n);font-size:21px}
+.card{background:#fff;border:1px solid var(--l);border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px #14284b0f}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.k b{display:block;font-size:24px;color:var(--n)}.m{color:var(--m)}
+input,select,textarea{font:inherit;border:1px solid var(--l);border-radius:6px;padding:7px 9px;width:100%;background:#fff;color:var(--t)}textarea{min-height:84px}
+button{font:inherit;border:1px solid var(--l);background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;color:var(--n)}button.p{background:var(--a);border-color:var(--a);color:#fff}
+:focus-visible{outline:2px solid var(--a);outline-offset:1px}label{display:block;font-weight:500;margin:10px 0 4px}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;background:#e8eefc;color:var(--a);margin-right:4px}.ok{background:#e3f5ee;color:var(--g)}.no{background:#fdeceb;color:var(--r)}.wa{background:#fdf1e3;color:var(--o)}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:6px;text-align:left;border-bottom:1px solid var(--l);vertical-align:top}
+.ls{display:grid;grid-template-columns:40px 1fr auto;gap:10px;padding:10px 4px;border-bottom:1px solid var(--l);cursor:pointer;align-items:center}.ls:hover{background:#f7f9fd}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}div.wa{border-color:#f1c99a}#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--n);color:#fff;padding:10px 16px;border-radius:8px;max-width:90vw;z-index:9}
+@media(max-width:760px){#app{display:block}main{padding:14px}nav{display:flex;flex-wrap:wrap}nav button{width:auto}}
+</style></head><body>
+<div id="app"><aside><h1>Tutor Track</h1><input id="sn" placeholder="Tên học sinh" oninput="S.student.name=this.value;persist()">
+<nav><button data-v="dash" onclick="go('dash')">Tổng quan</button><button data-v="sched" onclick="go('sched')">Lịch học và buổi học</button><button data-v="time" onclick="go('time')">Chấm công</button><button data-v="data" onclick="go('data')">Sao lưu dữ liệu</button></nav></aside>
+<main id="m">Đang tải…</main></div><div id="toast" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/docx@7.8.2/build/index.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUB={'Chẩn đoán':'Chan-doan','Toán':'Toan','Tiếng Việt':'Tieng-Viet','Tiếng Anh':'Tieng-Anh'};
+const ST=['Scheduled','Preparing','Ready to Teach','In Progress','Completed','Rescheduled','Cancelled'];
+const AT=['Scheduled','Present','Late','Absent – Excused','Absent – Unexcused','Rescheduled','Cancelled'];
+const UN=['Not Understood','Partially Understood','Understood with Guidance','Independent Practice','Applied Successfully'],FO=['Excellent','Good','Average','Easily Distracted'],PA=['Passive','Needs Encouragement','Active','Highly Engaged'];
+const DN={plan:'Giáo án gia sư',ws:'Phiếu bài tập học sinh',hw:'Bài tập về nhà',key:'Đáp án (tùy chọn)'},NEED={plan:'Cần nhập mục tiêu và ít nhất một hoạt động trong tiến trình dạy.',ws:'Chưa có nội dung phiếu bài tập.',hw:'Chưa có nội dung bài tập về nhà.',key:'Chưa có đáp án.'};
+const SUF={plan:'Teacher-Lesson-Plan',ws:'Student-Worksheet',hw:'Homework',key:'Answer-Key',zip:'All-Documents'};
+const MAP={ws:['ws'],hw:['hw'],key:['key'],obj:['plan'],tn:['plan'],plan:['plan'],topic:['plan','ws','hw','key'],date:['plan','ws','hw','key'],subject:['plan','ws','hw','key']};
+let S,view='dash',cur=null,tab='plan',fsub='',ask=0,canSave=true,pt,tt;
+const pad=n=>String(n).padStart(2,'0'),fd=d=>d.split('-').reverse().join('/'),wd=d=>['CN','T2','T3','T4','T5','T6','T7'][new Date(d+'T12:00').getDay()];
+const today=()=>new Date().toLocaleDateString('sv',{timeZone:'Asia/Ho_Chi_Minh'}),dd=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const fdt=t=>new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}),toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4000)};
+const mkL=(id,date,time,subject,topic,dur,obj)=>({id,date,time,subject,topic,dur,obj:obj||'',status:'Scheduled',att:'Scheduled',start:'',end:'',reason:'',plan:[],ws:'',hw:'',key:'',tn:'',un:'',fo:'',pa:'',mis:'',good:'',prob:'',rev:'',nxt:'',gen:{},up:{},act:'',files:[]});
+const seed=()=>({student:{name:'',grade:5,year:'2026–2027'},lessons:[
+['2026-12-09','19:00','Chẩn đoán','Initial Assessment (đầu vào cả ba môn)',120,'Đánh giá nền tảng Toán, Tiếng Việt, Tiếng Anh'],
+['2026-12-13','15:00','Toán','Hình học và công thức',110,'Nhận biết hình tam giác, hình thang, hình tròn\nNhớ công thức tính diện tích\nGiải được bài tập trực tiếp'],
+['2026-12-15','19:00','Tiếng Việt','Đọc hiểu và giới thiệu nhân vật',110,'Đọc hiểu đoạn văn ngắn\nViết được đoạn giới thiệu nhân vật'],
+['2026-12-16','19:00','Toán','Ôn tập kiểm tra',110,'Ôn các dạng bài trước kỳ kiểm tra 18/12'],
+['2026-12-20','15:00','Tiếng Anh','Nền tảng tiếng Anh cơ bản',110,'Alphabet, numbers, colors, mẫu câu cơ bản'],
+['2026-12-22','19:00','Toán','Phép tính cơ bản',110,'Thành thạo bốn phép tính và bảng nhân chia'],
+['2026-12-23','19:00','Tiếng Việt','Đọc, ngữ pháp và đặt câu',110,'Đọc trôi chảy\nNhận biết từ loại\nViết câu hoàn chỉnh'],
+['2026-12-27','15:00','Tiếng Anh','Từ vựng và mẫu câu',110,'Mở rộng từ vựng\nDùng mẫu câu cơ bản'],
+['2026-12-29','19:00','Toán','Phân số và số thập phân',110,'Hiểu phân số và số thập phân\nTính toán cơ bản'],
+['2026-12-30','19:00','Tiếng Việt','Viết đoạn văn',110,'Viết đoạn văn ngắn đủ ý, đúng dấu câu']].map((a,i)=>mkL('L'+(i+1),...a))});
+const rd=()=>new Promise(r=>{try{const q=indexedDB.open('tutortrack',2);q.onupgradeneeded=()=>{const d=q.result;['k','f'].forEach(n=>d.objectStoreNames.contains(n)||d.createObjectStore(n))};q.onerror=()=>r({ok:0});q.onsuccess=()=>{const g=q.result.transaction('k').objectStore('k').get('s');g.onsuccess=()=>r({ok:1,v:g.result});g.onerror=()=>r({ok:0})}}catch(x){r({ok:0})}});
+const wr=()=>{if(!canSave)return;try{const q=indexedDB.open('tutortrack',2);q.onsuccess=()=>{try{q.result.transaction('k','readwrite').objectStore('k').put(S,'s')}catch(x){toast('Không lưu được dữ liệu')}}}catch(x){}};
+const persist=()=>{clearTimeout(pt);pt=setTimeout(wr,300)};
+const sorted=()=>[...S.lessons].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),no=l=>sorted().indexOf(l)+1,cl=()=>S.lessons.find(l=>l.id==cur);
+const go=v=>{view=v;cur=null;ask=0;R()},open_=id=>{cur=id;view='les';tab='plan';ask=0;R();scrollTo(0,0)};
+function set(f,v){const l=cl();l[f]=v;(MAP[f]||[]).forEach(k=>l.up[k]=Date.now());persist()}
+const setR=(f,v)=>{set(f,v);R()};
+function chg(f,v){const l=cl(),d=f=='date'?v:l.date,t=f=='time'?v:l.time;if(!v||S.lessons.some(x=>x!=l&&x.status!='Cancelled'&&x.date==d&&x.time==t)){toast('Ngày giờ đang trống hoặc trùng với buổi khác');return R()}setR(f,v)}
+const setP=(i,f,v)=>{const l=cl();l.plan[i][f]=v;l.up.plan=Date.now();persist()},addP=()=>{const l=cl();l.plan.push({t:'',a:'',te:'',st:''});l.up.plan=Date.now();persist();R()},delP=i=>{const l=cl();l.plan.splice(i,1);l.up.plan=Date.now();persist();R()};
+const tpl=()=>{const l=cl();l.plan=[['0–10','Khởi động'],['10–25','Ôn kiến thức nền'],['25–45','Bài mới'],['45–60','Luyện tập có hướng dẫn'],['60–70','Nghỉ ngắn'],['70–95','Luyện tập độc lập'],['95–110','Kiểm tra cuối buổi']].map(([t,a])=>({t,a,te:'',st:''}));l.up.plan=Date.now();persist();R()};
+const sl=(f,o,v,b,fn='set')=>`<select onchange="${fn}('${f}',this.value)">${b?'<option value="">Chưa chọn</option>':''}${o.map(x=>`<option${x==v?' selected':''}>${e(x)}</option>`).join('')}</select>`;
+const fl=(lb,h)=>`<div><label>${lb}</label>${h}</div>`,ta=(f,lb,v,r)=>`<label>${lb}</label><textarea style="min-height:${r||84}px" oninput="set('${f}',this.value)">${e(v)}</textarea>`;
+const has=(l,k)=>k=='plan'?l.plan.length>0:l[k].trim().length>0;
+function ds(l,k){return !has(l,k)?['Chưa tạo','']:!l.gen[k]?['Bản nháp','wa']:l.gen[k]<(l.up[k]||0)?['Đã cũ, cần xuất lại','no']:['Đã xuất','ok']}
+function R(){const bn=ask?`<div class="card wa">${e(ask.m)} <button class="p" onclick="ask.f()">Xác nhận</button> <button onclick="ask=0;R()">Hủy</button></div>`:'';
+$('#m').innerHTML=bn+(view=='dash'?dash():view=='sched'?sched():view=='les'?les():view=='time'?timeV():data());document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==(view=='les'?'sched':view)))}
+function dash(){const L=S.lessons,td=today(),ct=k=>L.filter(l=>l.att==k).length,P=ct('Present'),La=ct('Late'),Ex=ct('Absent – Excused'),Un=ct('Absent – Unexcused'),el=P+La+Ex+Un;
+const act=L.filter(l=>!['Cancelled','Rescheduled'].includes(l.status)&&!['Cancelled','Rescheduled'].includes(l.att)),nx=sorted().filter(l=>l.date>=td&&!['Completed','Cancelled'].includes(l.status));
+const days=dd(td,'2026-12-18'),al=[];
+nx.filter(l=>dd(td,l.date)<=3).forEach(l=>{const n=pad(no(l))+' ('+fd(l.date)+')';if(!l.plan.length)al.push(`Buổi ${n} chưa có giáo án`);if(!l.ws.trim())al.push(`Buổi ${n} chưa có phiếu bài tập`)});
+sorted().filter(l=>l.date<td&&l.att=='Scheduled'&&l.status!='Cancelled').forEach(l=>al.push(`Buổi ${pad(no(l))} (${fd(l.date)}) đã qua, chưa xác nhận điểm danh`));
+const last=sorted().filter(l=>l.status=='Completed'&&l.rev.trim()).pop();if(last)al.push(`Cần ôn lại (buổi ${pad(no(last))}): ${last.rev}`);
+const K=(n,v)=>`<div class="card k"><b>${v}</b>${n}</div>`;
+return `<h2>Tổng quan${S.student.name?': '+e(S.student.name):''}</h2><div class="card"><b>${days>=0?`Còn ${days} ngày đến kỳ kiểm tra cuối học kỳ 1 (18/12/2026)`:'Kỳ kiểm tra cuối học kỳ 1 (18/12/2026) đã qua'}</b><div class="m">Lớp ${S.student.grade}, năm học ${S.student.year}. Mục tiêu: trên 7.0 cả ba môn.</div></div>
+<div class="g">${K('Buổi đã lên lịch',act.length)}${K('Đã hoàn thành',L.filter(l=>l.status=='Completed').length)}${K('Có mặt',P)}${K('Đi muộn',La)}${K('Nghỉ có phép',Ex)}${K('Nghỉ không phép',Un)}${K('Tỷ lệ chuyên cần',el?Math.round((P+La)/el*100)+'%':'Chưa có')}</div>
+<div class="card" style="margin-top:14px"><b>Cần chú ý</b>${al.length?'<ul>'+al.map(x=>`<li>${e(x)}</li>`).join('')+'</ul>':'<div class="m">Chưa có cảnh báo nào.</div>'}</div>
+<div class="card"><b>Buổi sắp tới</b>${nx.slice(0,3).map(row).join('')||'<div class="m">Không còn buổi nào sắp tới.</div>'}</div>`}
+function row(l){const b=k=>{const[s,c]=ds(l,k);return `<span class="tag ${c}">${{plan:'Giáo án',ws:'Phiếu',hw:'Về nhà'}[k]}: ${s}</span>`};
+return `<div class="ls" onclick="open_('${l.id}')"><b>${pad(no(l))}</b><div><b>${e(l.topic)}</b><div class="m">${wd(l.date)}, ${fd(l.date)}, ${l.time}, ${e(l.subject)}, ${l.dur} phút</div><div>${b('plan')}${b('ws')}${b('hw')}</div></div><div><span class="tag">${l.status}</span></div></div>`}
+function sched(){const L=sorted().filter(l=>!fsub||l.subject==fsub);
+return `<h2>Lịch học và buổi học</h2><div class="row" style="margin-bottom:10px"><div style="width:200px">${`<select onchange="fsub=this.value;R()"><option value="">Tất cả môn</option>${Object.keys(SUB).map(s=>`<option${s==fsub?' selected':''}>${s}</option>`).join('')}</select>`}</div><button class="p" onclick="addL()">Thêm buổi học</button></div><div class="card">${L.map(row).join('')||'<div class="m">Chưa có buổi học nào. Chọn “Thêm buổi học” để tạo.</div>'}</div>`}
+function addL(){let d=today(),t='19:00';while(S.lessons.some(x=>x.date==d&&x.time==t&&x.status!='Cancelled'))d=new Date(new Date(d+'T12:00').getTime()+864e5).toISOString().slice(0,10);const l=mkL('L'+Date.now(),d,t,'Toán','Buổi mới',110);S.lessons.push(l);persist();open_(l.id)}
+function les(){const l=cl();if(!l)return sched();
+const T=[['plan','Giáo án'],['ws','Bài tập trên lớp'],['hw','Bài tập về nhà'],['eval','Điểm danh và nhận xét'],['docs','Tài liệu']];let b='';
+if(tab=='plan')b=`<div class="card">${ta('obj','Mục tiêu (mỗi dòng một mục tiêu cụ thể, kiểm tra được)',l.obj)}</div><div class="card"><div class="row"><b>Tiến trình dạy</b><button onclick="addP()">Thêm hoạt động</button>${l.plan.length?'':'<button onclick="tpl()">Dùng khung thời gian mẫu</button>'}</div><div class="tbl"><table><tr><th>Thời gian<th>Hoạt động<th>Gia sư làm gì<th>Học sinh làm gì<th></tr>${l.plan.map((r,i)=>'<tr>'+['t','a','te','st'].map(f=>`<td><textarea style="min-height:50px" oninput="setP(${i},'${f}',this.value)">${e(r[f])}</textarea></td>`).join('')+`<td><button onclick="delP(${i})">Xóa</button></td></tr>`).join('')}</table></div></div><div class="card">${ta('tn','Ghi chú riêng cho gia sư (kiến thức nền cần ôn, ví dụ, câu hỏi gợi mở, cách xử lý khi bé mất tập trung)',l.tn,110)}</div>`+fup('plan');
+if(tab=='ws')b=`<div class="card">${ta('ws','Bài tập trên lớp (mỗi dòng một câu, không ghi đáp án)',l.ws,200)}${ta('key','Đáp án dành riêng cho gia sư (cho cả bài trên lớp và bài về nhà)',l.key,150)}</div>`+fup('ws');
+if(tab=='hw')b=`<div class="card">${ta('hw','Bài tập về nhà (mỗi dòng một câu, vừa sức 15–20 phút)',l.hw,170)}</div>`+fup('hw');
+if(tab=='eval')b=`<div class="card"><div class="g">${fl('Điểm danh',sl('att',AT,l.att,0,'setR'))}${fl('Giờ bắt đầu thực tế',`<input type="time" value="${l.start}" oninput="set('start',this.value)">`)}${fl('Giờ kết thúc thực tế',`<input type="time" value="${l.end}" oninput="set('end',this.value)">`)}${fl('Lý do vắng hoặc muộn',`<input value="${e(l.reason)}" oninput="set('reason',this.value)">`)}</div></div><div class="card"><div class="g">${fl('Mức độ hiểu bài',sl('un',UN,l.un,1))}${fl('Tập trung',sl('fo',FO,l.fo,1))}${fl('Tham gia',sl('pa',PA,l.pa,1))}</div>${ta('mis','Lỗi sai gặp phải (sai công thức, sai phép tính, nhầm khái niệm, không hiểu đề, chính tả…)',l.mis)}${ta('good','Điểm tốt của buổi học',l.good)}${ta('prob','Vấn đề bé còn gặp',l.prob)}${ta('rev','Kiến thức cần ôn lại',l.rev)}${ta('nxt','Điều chỉnh và nội dung cho buổi tiếp theo',l.nxt)}</div><button class="p" onclick="fin()">Hoàn tất buổi học</button>`+fup('eval');
+if(tab=='docs')b=`<div class="card"><div class="tbl"><table><tr><th>Tài liệu<th>Trạng thái<th>Xuất gần nhất<th></tr>${Object.keys(DN).map(k=>{const[s,c]=ds(l,k);return `<tr><td>${DN[k]}<td><span class="tag ${c}">${s}</span><td>${l.gen[k]?fdt(l.gen[k]):'—'}<td><button onclick="dl('${l.id}','${k}')">${l.gen[k]?'Xuất lại':'Tải'} .docx</button></td></tr>`}).join('')}</table></div><p><button class="p" onclick="zipAll('${l.id}')">Tải tất cả (.zip)</button></p><div class="m">Tài liệu chỉ được tạo từ nội dung bạn đã nhập; phần nào thiếu sẽ có cảnh báo.</div></div>`+fup('docs');
+return `<button onclick="go('sched')">Quay lại lịch học</button><h2>Buổi ${pad(no(l))}: ${e(l.topic)}</h2><div class="card"><div class="g">${fl('Ngày',`<input type="date" value="${l.date}" onchange="chg('date',this.value)">`)}${fl('Giờ',`<input type="time" value="${l.time}" onchange="chg('time',this.value)">`)}${fl('Môn',sl('subject',Object.keys(SUB),l.subject,0,'setR'))}${fl('Thời lượng (phút)',`<input type="number" min="15" value="${l.dur}" oninput="set('dur',+this.value)">`)}${fl('Trạng thái',sl('status',ST,l.status,0,'setR'))}${fl('Thực tế (phút, để chấm công)',`<input type="number" min="0" placeholder="${l.dur}" value="${l.act}" oninput="set('act',this.value===''?'':+this.value)">`)}</div>${fl('Chủ đề',`<input value="${e(l.topic)}" oninput="set('topic',this.value)">`)}<p><button onclick="del()">Xóa buổi học</button></p></div><div class="tabs">${T.map(([k,n])=>`<button class="${tab==k?'p':''}" onclick="tab='${k}';R()">${n}</button>`).join('')}</div>`+b}
+function fin(){const l=cl(),m=[],ok=()=>{l.status='Completed';ask=0;persist();R()};if(l.att=='Scheduled')m.push('điểm danh');if(!l.un)m.push('mức độ hiểu bài');if(!l.hw.trim())m.push('bài tập về nhà');if(!l.nxt.trim())m.push('nội dung buổi sau');if(m.length){ask={m:'Còn thiếu: '+m.join(', ')+'. Vẫn hoàn tất buổi học?',f:ok};R()}else ok()}
+function del(){const l=cl();ask={m:'Xóa buổi học này cùng toàn bộ nội dung đã nhập?',f:()=>{S.lessons=S.lessons.filter(x=>x!=l);persist();go('sched')}};R();scrollTo(0,0)}
+function data(){return `<h2>Sao lưu dữ liệu</h2><div class="card"><p class="m">Dữ liệu lưu trong trình duyệt này. Hãy sao lưu định kỳ. File tải lên chỉ nằm trong trình duyệt này và chưa có trong bản sao lưu JSON.</p><div class="row"><button class="p" onclick="bk()">Sao lưu JSON</button><button onclick="csv()">Xuất CSV các buổi học</button></div><label>Khôi phục từ file JSON</label><input type="file" accept=".json" onchange="rs(this.files[0])"></div>`}
+async function sv(n,b){let d=null;try{d=await window.claude?.use?.('downloads')}catch(x){}
+if(d){try{await d.save({filename:n,data:b});return 1}catch(x){if(x.code!='declined')toast('Không tải được file: '+(x.message||x.code));return}}
+try{const u=URL.createObjectURL(b instanceof Blob?b:new Blob([b]));const k=document.createElement('a');k.href=u;k.download=n;document.body.appendChild(k);k.click();k.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 1}catch(x){toast('Không tải được file')}}
+const bk=()=>sv('tutor-track-backup-'+today()+'.json',JSON.stringify(S,null,1));
+function csv(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',h=['Buổi','Ngày','Môn','Chủ đề','Trạng thái','Điểm danh','Hiểu bài','Tập trung','Tham gia'];sv('tutor-track-buoi-hoc.csv','\ufeff'+[h,...sorted().map(l=>[pad(no(l)),l.date,l.subject,l.topic,l.status,l.att,l.un,l.fo,l.pa])].map(r=>r.map(q).join(',')).join('\n'))}
+function rs(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.lessons))throw 0;ask={m:'Khôi phục sẽ thay toàn bộ dữ liệu hiện tại. Tiếp tục?',f:()=>{S={student:{...seed().student,...d.student},lessons:d.lessons.map(l=>({...mkL(),...l}))};$('#sn').value=S.student.name||'';ask=0;persist();go('dash');toast('Đã khôi phục dữ liệu')}};R()}catch(x){toast('File sao lưu không hợp lệ')}};r.readAsText(f)}
+// Tệp tải lên
+const fdb=()=>new Promise((r,j)=>{const q=indexedDB.open('tutortrack',2);q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+const fop=async(m,f)=>{const d=await fdb();return new Promise((r,j)=>{const q=f(d.transaction('f',m).objectStore('f'));q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})};
+async function up(part,files){const l=cl();for(const f of files){const id='F'+Date.now()+Math.random().toString(36).slice(2,6);try{await fop('readwrite',s=>s.put(f,id));l.files.push({id,part,name:f.name,size:f.size})}catch(x){toast('Không lưu được file '+f.name)}}persist();R()}
+async function dlF(id){const m=cl().files.find(x=>x.id==id);try{const b=await fop('readonly',s=>s.get(id));if(b)await sv(m.name,b)}catch(x){toast('Không đọc được file')}}
+function delF(id){const l=cl(),m=l.files.find(x=>x.id==id);ask={m:'Xóa file '+m.name+'?',f:()=>{l.files=l.files.filter(x=>x.id!=id);fop('readwrite',s=>s.delete(id)).catch(()=>0);ask=0;persist();R()}};R()}
+const fup=part=>{const l=cl();return `<div class="card"><b>Tài liệu tải lên cho phần này</b>${l.files.filter(f=>f.part==part).map(f=>`<div class="row"><span>${e(f.name)} <span class="m">${Math.round(f.size/1024)} KB</span></span><button onclick="dlF('${f.id}')">Tải về</button><button onclick="delF('${f.id}')">Xóa</button></div>`).join('')||'<div class="m">Chưa có file.</div>'}<label>Thêm file (chọn nhiều file được)</label><input type="file" multiple onchange="up('${part}',[...this.files])"></div>`};
+// Chấm công
+let tm=today().slice(0,7);
+const mins=l=>{if(l.act!==''&&l.act!=null)return +l.act;if(l.start&&l.end){const[a,b]=l.start.split(':'),[c,d]=l.end.split(':'),m=(+c*60+ +d)-(+a*60+ +b);if(m>0)return m}return +l.dur||0};
+const taught=l=>l.status=='Completed'||l.att=='Present'||l.att=='Late',hm=m=>Math.floor(m/60)+' giờ '+pad(m%60)+' phút';
+function timeV(){const L=sorted().filter(l=>l.date.slice(0,7)==tm&&l.status!='Cancelled'),T=L.filter(taught),tot=T.reduce((s,l)=>s+mins(l),0),bs={};T.forEach(l=>bs[l.subject]=(bs[l.subject]||0)+mins(l));
+return `<h2>Chấm công</h2><div class="card row"><label style="margin:0">Tháng</label><input type="month" style="width:170px" value="${tm}" onchange="tm=this.value||tm;R()"><button onclick="csvT()">Xuất CSV tháng này</button></div><div class="g"><div class="card k"><b>${T.length}</b>Buổi đã dạy</div><div class="card k"><b>${hm(tot)}</b>Tổng giờ dạy</div><div class="card k"><b>${L.length-T.length}</b>Buổi chưa dạy hoặc chưa xác nhận</div></div><div class="card"><b>Theo môn</b>${Object.entries(bs).map(([s,m])=>`<div>${e(s)}: ${hm(m)}</div>`).join('')||'<div class="m">Chưa có buổi nào được tính công.</div>'}</div><div class="card tbl"><table><tr><th>Buổi<th>Ngày<th>Môn<th>Dự kiến<th>Thực tế<th>Tính công</tr>${L.map(l=>`<tr onclick="open_('${l.id}')" style="cursor:pointer"><td>${pad(no(l))}<td>${wd(l.date)}, ${fd(l.date)}<td>${e(l.subject)}<td>${l.dur} phút<td>${taught(l)?mins(l)+' phút':'—'}<td>${taught(l)?'Có':'Chưa'}</tr>`).join('')}</table></div><div class="m">Một buổi được tính công khi trạng thái là Completed hoặc điểm danh là Present hoặc Late. Số phút lấy từ ô “Thực tế” trong buổi học; nếu trống thì lấy từ giờ bắt đầu và kết thúc thực tế; nếu vẫn trống thì lấy thời lượng dự kiến.</div>`}
+function csvT(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',L=sorted().filter(l=>l.date.slice(0,7)==tm&&taught(l));sv(`cham-cong-${tm}.csv`,'\ufeff'+[['Buổi','Ngày','Môn','Chủ đề','Số phút'],...L.map(l=>[pad(no(l)),l.date,l.subject,l.topic,mins(l)]),['','','','Tổng',L.reduce((s,l)=>s+mins(l),0)]].map(r=>r.map(q).join(',')).join('\n'))}
+// Nội dung soạn sẵn (gia sư kiểm tra và chỉnh sửa)
+const DEF={
+L1:{p:`0–10|Làm quen|Giải thích đây là bài tìm hiểu, không chấm điểm kém|Trò chuyện thoải mái
+10–45|Toán (khoảng 30 phút)|Phát câu 1–7, quan sát, không gợi ý đáp án, ghi lỗi sai|Tự làm bài
+45–55|Nghỉ ngắn|Cho bé uống nước, vận động nhẹ|Thư giãn
+55–85|Tiếng Việt (khoảng 25 phút)|Nghe bé đọc thành tiếng, ghi lỗi đọc; phát câu 8–12|Đọc to, trả lời, viết
+85–110|Tiếng Anh (khoảng 20 phút)|Hỏi nhanh bảng chữ cái, số, màu; phát câu 13–17|Trả lời và viết
+110–120|Tổng kết|Khen điểm tốt, ghi nhận lỗ hổng để lập kế hoạch|Nghe và nói cảm nhận`,
+ws:`Tính: 4 536 + 2 879 = ?
+Tính: 3 012 − 1 478 = ?
+Tính: 245 × 6 = ? và 936 : 4 = ?
+Viết phân số “ba phần tư”. So sánh 1/2 và 3/4 (điền dấu >, <, =).
+Viết số thập phân gồm 4 đơn vị và 7 phần mười. So sánh 3,5 và 3,25.
+Hình chữ nhật dài 8 cm, rộng 5 cm. Tính chu vi và diện tích.
+Mẹ mua 3 kg gạo, mỗi kg 15 000 đồng, và 2 chai nước mắm, mỗi chai 12 000 đồng. Mẹ đưa 100 000 đồng. Hỏi mẹ được trả lại bao nhiêu tiền?
+Đọc to đoạn văn cho gia sư nghe: “Sáng nay, em dậy sớm giúp mẹ quét sân. Gió mát, lá cây xào xạc. Em thấy lòng nhẹ nhàng và vui vẻ.”
+Em đã làm gì vào buổi sáng? Vì sao em thấy vui?
+Tìm danh từ, động từ, tính từ trong câu: “Chú mèo nhỏ nhảy lên bàn.”
+Đặt một câu có từ “vui vẻ”.
+Viết 3–4 câu giới thiệu một người bạn hoặc người thân của em.
+Viết các chữ cái còn thiếu: A, B, _, D, E, _, G, H, _, J.
+Viết bằng tiếng Anh các số: 5, 12, 20.
+Viết bằng tiếng Anh: màu đỏ, màu xanh lá, màu vàng.
+Điền am, is hoặc are: I ___ a student. She ___ my friend.
+Giới thiệu bản thân bằng tiếng Anh (tên, tuổi, lớp) trong 2–3 câu.`,
+hw:`Tính: 2 345 + 1 678 = ?
+Đọc to một đoạn bất kỳ trong sách Tiếng Việt 5 trong 5 phút, đánh dấu chỗ đọc bị vấp.
+Viết tên tiếng Anh của 5 đồ vật trong cặp sách.`,
+key:`Câu 1: 7 415. Câu 2: 1 534. Câu 3: 1 470 và 234.
+Câu 4: 3/4; 1/2 < 3/4. Câu 5: 4,7; 3,5 > 3,25.
+Câu 6: chu vi (8 + 5) × 2 = 26 cm; diện tích 8 × 5 = 40 cm².
+Câu 7: 3 × 15 000 = 45 000; 2 × 12 000 = 24 000; tổng 69 000; trả lại 100 000 − 69 000 = 31 000 đồng.
+Câu 8–9: ghi lỗi đọc (vấp, sai dấu thanh, bỏ từ). Gợi ý: giúp mẹ quét sân; vui vì giúp được mẹ và không khí mát mẻ.
+Câu 10: danh từ: mèo, bàn; động từ: nhảy; tính từ: nhỏ.
+Câu 11–12: chấm theo câu đủ ý, đúng dấu câu, chính tả.
+Câu 13: C, F, I. Câu 14: five, twelve, twenty. Câu 15: red, green, yellow. Câu 16: am; is.
+Câu 17: My name is ... I am ... years old. I am in grade 5.
+Bài về nhà: câu 1: 4 023; câu 2 gia sư nghe bé đọc; câu 3 ví dụ: book, pen, ruler, eraser, pencil.`,
+tn:`Mục đích là tìm lỗ hổng, không phải chấm điểm kém. Không gợi ý đáp án; ghi lại lỗi sai và cách bé suy nghĩ. Sau buổi học, ghi mức hiểu từng phần ở tab Điểm danh và nhận xét và lập danh sách kiến thức cần bù.`},
+L2:{p:`0–10|Khởi động|Hỏi lại công thức chu vi, diện tích hình chữ nhật; 2 phép nhân nhanh|Trả lời, tính nhanh
+10–25|Ôn kiến thức nền|Ôn nhân, chia 2 và đơn vị cm, cm²; cho 4 phép tính ngắn|Làm vào vở nháp
+25–45|Hình tam giác|Vẽ hình chữ nhật, cắt theo đường chéo thành 2 tam giác; chỉ đáy và chiều cao; chốt S = đáy × chiều cao : 2|Quan sát, chỉ đáy và chiều cao, làm ví dụ mẫu
+45–60|Hình thang|Chỉ hai đáy song song và chiều cao; chốt S = (đáy lớn + đáy bé) × chiều cao : 2|Xác định đáy và chiều cao, làm ví dụ
+60–70|Nghỉ ngắn|Cho bé vận động nhẹ|Thư giãn
+70–90|Luyện tập độc lập|Giao câu 1–5, chỉ gợi ý khi bé bí. Giới thiệu bán kính, đường kính (d = r × 2) nếu còn thời gian|Tự giải, nói ra cách làm
+90–110|Kiểm tra cuối buổi|Giao câu 6–7, không gợi ý; chấm: đúng công thức, đúng phép tính, đúng đơn vị|Tự làm mini test`,
+ws:`Tam giác có đáy 8 cm, chiều cao 5 cm. Tính diện tích.
+Tam giác có đáy 12 dm, chiều cao 7 dm. Tính diện tích.
+Hình thang có đáy lớn 9 cm, đáy bé 5 cm, chiều cao 4 cm. Tính diện tích.
+Hình thang có hai đáy 8 cm và 6 cm, chiều cao 5 cm. Tính diện tích.
+Hình tròn có đường kính 10 cm. Bán kính của hình tròn là bao nhiêu?
+Mảnh vườn hình tam giác có đáy 20 m, chiều cao 15 m. Tính diện tích mảnh vườn.
+Đúng hay sai? “Diện tích hình tam giác bằng đáy nhân chiều cao.” Vì sao?`,
+hw:`Tam giác có đáy 10 cm, chiều cao 6 cm. Tính diện tích.
+Tam giác có đáy 14 cm, chiều cao 5 cm. Tính diện tích.
+Hình thang có đáy lớn 12 cm, đáy bé 8 cm, chiều cao 5 cm. Tính diện tích.
+Viết lại từ trí nhớ công thức diện tích hình tam giác và hình thang vào vở.
+Hình tròn có bán kính 6 cm. Đường kính là bao nhiêu?`,
+key:`Bài trên lớp: câu 1: 8 × 5 : 2 = 20 cm². Câu 2: 12 × 7 : 2 = 42 dm². Câu 3: (9 + 5) × 4 : 2 = 28 cm². Câu 4: (8 + 6) × 5 : 2 = 35 cm². Câu 5: 10 : 2 = 5 cm. Câu 6: 20 × 15 : 2 = 150 m². Câu 7: sai, còn phải chia cho 2.
+Bài về nhà: câu 1: 10 × 6 : 2 = 30 cm². Câu 2: 14 × 5 : 2 = 35 cm². Câu 3: (12 + 8) × 5 : 2 = 50 cm². Câu 4: gia sư kiểm tra công thức bé viết. Câu 5: 6 × 2 = 12 cm.
+Tiêu chí đạt: tự làm đúng câu 6 và giải thích được vì sao phải chia 2.`,
+tn:`Lỗi dễ gặp: quên chia 2, nhầm chiều cao với cạnh bên. Nếu bé mất tập trung: cho cắt giấy thực hành tam giác từ hình chữ nhật. Nếu bé chậm: bỏ phần hình tròn, dồn sang buổi 16/12.`},
+L3:{p:`0–10|Khởi động|Cho bé kể miệng 2–3 câu về một nhân vật phim hoặc truyện em thích|Kể bằng lời
+10–25|Đọc thành tiếng|Chọn một đoạn trong sách Tiếng Việt 5 tập 1; đọc nối tiếp từng câu, sửa lỗi phát âm và ngắt nghỉ|Đọc theo, rồi tự đọc lại
+25–45|Đọc hiểu|Hướng dẫn 3 bước: đọc, gạch ý chính, trả lời bằng câu đủ ý; làm câu 1–4|Đọc, gạch ý, trả lời
+45–60|Từ và câu|Ôn đại từ, từ đồng nghĩa, kết từ qua câu 5–7|Làm bài, giải thích lựa chọn
+60–70|Nghỉ ngắn|Cho bé vận động nhẹ|Thư giãn
+70–95|Viết đoạn giới thiệu nhân vật|Đưa khung 5 ý: tên, xuất hiện ở đâu, đặc điểm nổi bật, việc làm tiêu biểu, cảm nghĩ; làm câu 8|Viết 4–5 câu
+95–110|Đọc lại và sửa|Cùng bé đọc lại, gạch lỗi chính tả, dấu câu; hỏi lại khung 5 ý|Tự sửa lỗi`,
+ws:`Đọc đoạn văn: “Mèo Mướp là chú mèo của nhà Lan. Bộ lông của Mướp vằn vện, đôi mắt xanh sáng như hai viên bi. Mỗi tối, Mướp nằm cuộn tròn dưới chân Lan khi bạn ấy học bài. Có lần, Mướp bắt được con chuột đang cắn thủng bao gạo, cả nhà ai cũng khen.” Mướp là con vật gì, của ai?
+Nêu một đặc điểm ngoại hình của Mướp.
+Mướp đã làm việc gì đáng khen?
+Theo em, vì sao cả nhà yêu quý Mướp?
+Tìm đại từ xưng hô trong câu: “Mình rất thích đọc truyện, còn cậu thì sao?”
+Tìm hai từ đồng nghĩa với “chăm chỉ”.
+Chọn kết từ thích hợp (vì, nhưng, và): “Mướp rất nghịch ... cả nhà vẫn yêu quý nó.”
+Viết đoạn văn 4–5 câu giới thiệu một nhân vật em thích trong truyện hoặc phim hoạt hình (tên, xuất hiện ở đâu, đặc điểm nổi bật, việc làm tiêu biểu, cảm nghĩ).`,
+hw:`Đọc to 5 phút một bài tập đọc trong sách Tiếng Việt 5 do gia sư chọn, đánh dấu chỗ đọc bị vấp.
+Chép lại đoạn giới thiệu nhân vật cho sạch, sửa các lỗi đã gạch (4–5 câu).
+Tìm 3 từ đồng nghĩa với “vui”.
+Điền kết từ: “Trời mưa to ... em vẫn đến lớp đúng giờ.”`,
+key:`Câu 1: Mướp là chú mèo của nhà Lan. Câu 2: lông vằn vện hoặc mắt xanh sáng như hai viên bi. Câu 3: bắt được con chuột đang cắn thủng bao gạo.
+Câu 4: gợi ý: vì Mướp gần gũi với Lan và giúp được cả nhà; chấp nhận câu trả lời hợp lý, đủ ý.
+Câu 5: mình, cậu. Câu 6: siêng năng, cần cù (hoặc chịu khó). Câu 7: nhưng.
+Câu 8: chấm theo 5 ý (tên, xuất hiện ở đâu, đặc điểm, việc làm, cảm nghĩ), đủ 4–5 câu, đúng dấu câu và chính tả.
+Bài về nhà: câu 1–2 gia sư kiểm tra trực tiếp; câu 3: vui vẻ, phấn khởi, hân hoan; câu 4: nhưng.`,
+tn:`Đề thi cuối kỳ thường có đọc thành tiếng, đọc hiểu và viết đoạn (giới thiệu nhân vật hoặc cảm xúc về bài thơ). Nên thay đoạn đọc hiểu ở câu 1 bằng một bài trong sách nếu có. Nếu bé mất tập trung: đổi sang đọc nối tiếp hoặc cho kể miệng trước khi viết.`},
+L4:{p:`0–10|Khởi động|Hỏi nhanh 5 phép tính và các công thức đã học|Trả lời miệng
+10–30|Số thập phân|Ôn cộng, trừ, nhân; nhắc nhân chia trước, cộng trừ sau (câu 1–2)|Làm từng bước vào vở
+30–45|Đơn vị đo diện tích|Nhắc 1 ha = 10 000 m²; làm câu 3|Làm bài, đọc to quy đổi
+45–60|Tam giác và hình thang|Nhắc chia 2 và cùng đơn vị; làm câu 4–5|Giải, nói công thức trước khi tính
+60–70|Nghỉ ngắn|Cho bé vận động nhẹ|Thư giãn
+70–90|Hình tròn|Nhắc C = d × 3,14 và S = r × r × 3,14; đề cho d thì chia 2 ra r; làm câu 6–7|Giải, kiểm tra r và d
+90–110|Mini đề cuối buổi|Giao câu 8–9 trong 15–20 phút, chấm theo từng bước|Tự làm, tự soát lỗi`,
+ws:`Tính: 12,6 + 3,4 × 2,5 = ?
+Tính: 45,6 − 18,75 = ?
+Điền số: 8 ha = ... m²
+Tam giác có đáy 8 cm, chiều cao 5 cm. Tính diện tích.
+Hình thang có hai đáy 8 cm và 6 cm, chiều cao 5 cm. Tính diện tích.
+Hình tròn có bán kính 8 cm. Tính chu vi.
+Hình tròn có đường kính 10 cm. Tính diện tích.
+Mảnh đất hình thang có đáy lớn 30 m, đáy bé 20 m, chiều cao 12 m. Tính diện tích mảnh đất.
+Bánh xe có đường kính 0,6 m lăn 10 vòng. Hỏi xe đi được bao nhiêu mét? (câu khó)`,
+hw:`Tính: 2,5 × 4 + 3,6 = ?
+Điền số: 5 ha = ... m²
+Tam giác có đáy 9 cm, chiều cao 6 cm. Tính diện tích.
+Hình tròn có bán kính 3 cm. Tính chu vi.
+Viết bốn công thức (tam giác, hình thang, chu vi và diện tích hình tròn) lên tờ giấy và dán chỗ bé hay học.`,
+key:`Câu 1: 3,4 × 2,5 = 8,5; 12,6 + 8,5 = 21,1. Câu 2: 26,85. Câu 3: 80 000 m².
+Câu 4: 20 cm². Câu 5: 35 cm². Câu 6: 8 × 2 × 3,14 = 50,24 cm.
+Câu 7: r = 5 cm; 5 × 5 × 3,14 = 78,5 cm². Câu 8: (30 + 20) × 12 : 2 = 300 m².
+Câu 9: 0,6 × 3,14 = 1,884 m; 1,884 × 10 = 18,84 m.
+Bài về nhà: câu 1: 13,6. Câu 2: 50 000 m². Câu 3: 9 × 6 : 2 = 27 cm². Câu 4: 6 × 2 × 3,14 = 18,84 cm. Câu 5: gia sư kiểm tra công thức bé viết.`,
+tn:`Lỗi hay gặp ở đề lớp 5: quên chia 2; nhầm bán kính với đường kính; sai thứ tự phép tính (12,6 + 3,4 × 2,5); đơn vị không cùng loại. Ưu tiên củng cố lỗi bé hay mắc, không dạy dạng mới sát ngày thi.`}};
+function mig(){S.lessons.forEach(l=>{l.files=l.files||[];if(l.act==null)l.act='';const d=DEF[l.id];if(d&&!l.seeded){l.seeded=1;if(!l.plan.length)l.plan=d.p.split('\n').map(r=>{const[t,a,te,st]=r.split('|');return{t,a,te,st}});['ws','hw','key','tn'].forEach(k=>{if(!String(l[k]||'').trim())l[k]=d[k]});l.up={}}})}
+// Word documents
+const Ln=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean),BK=s=>s=='Tiếng Anh'?'Global Success 5':s=='Chẩn đoán'?'—':'Kết nối tri thức với cuộc sống, lớp 5';
+const P=(t,o={})=>new docx.Paragraph({heading:o.h,keepNext:!!(o.h||o.keep),spacing:{before:o.b||0,after:o.a??100,line:300},children:[new docx.TextRun({text:t,font:'Arial',bold:!!o.bold,size:o.s||25})]});
+const H=t=>P(t,{h:docx.HeadingLevel.HEADING_2,bold:1,s:28,b:200}),TT=(t,o)=>P(t,{bold:1,s:34,a:160,...o});
+const TB=(rows,w,hd)=>new docx.Table({width:{size:9638,type:docx.WidthType.DXA},columnWidths:w,rows:rows.map((r,i)=>new docx.TableRow({cantSplit:true,tableHeader:!!hd&&i==0,children:r.map((c,j)=>new docx.TableCell({width:{size:w[j],type:docx.WidthType.DXA},margins:{top:60,bottom:60,left:100,right:100},shading:hd&&i==0?{type:docx.ShadingType.CLEAR,color:'auto',fill:'E8EEFC'}:undefined,children:[P(String(c||''),{bold:hd&&i==0,a:0})]}))}))});
+const QS=a=>a.flatMap((x,i)=>[P(`Câu ${i+1}. ${x}`,{s:28,bold:1,b:160,keep:1}),...Array.from({length:3},()=>P('_'.repeat(58),{s:26,a:120}))]);
+function mk(l,k){const n=Ln,nm=S.student.name||'.'.repeat(30),sub=`Môn: ${l.subject}     Chủ đề: ${l.topic}`;let t,c;
+if(k=='plan'){if(!n(l.obj).length||!l.plan.length)return;t='Giáo án gia sư';c=[TT('GIÁO ÁN: '+l.topic),TB([['Môn học',l.subject],['Bộ sách',BK(l.subject)],['Ngày dạy',`${wd(l.date)}, ${fd(l.date)}, ${l.time}`],['Thời lượng',l.dur+' phút']],[2400,7238]),H('1. Mục tiêu buổi học'),...n(l.obj).map(x=>P('• '+x)),H('2. Tiến trình dạy'),TB([['Thời gian','Hoạt động','Gia sư','Học sinh'],...l.plan.map(r=>[r.t,r.a,r.te,r.st])],[1300,2300,3300,2738],1)];
+if(n(l.ws).length)c.push(H('3. Bài tập dùng trong buổi'),...n(l.ws).map((x,i)=>P(`Câu ${i+1}. ${x}`)));if(n(l.key).length)c.push(H('4. Đáp án và hướng dẫn chữa bài'),...n(l.key).map(x=>P(x)));if(n(l.hw).length)c.push(H('5. Bài tập về nhà'),...n(l.hw).map(x=>P('• '+x)));if(n(l.tn).length)c.push(H('6. Ghi chú riêng cho gia sư'),...n(l.tn).map(x=>P(x)))}
+else if(k=='ws'){if(!n(l.ws).length)return;t='Phiếu bài tập';c=[TT('PHIẾU BÀI TẬP',{s:36}),P(sub,{s:28}),P(`Họ và tên: ${nm}     Ngày: ${fd(l.date)}`,{s:28,a:160}),P('Đọc kỹ đề và làm từng câu. Chưa hiểu thì hỏi gia sư.',{s:26,a:200}),...QS(n(l.ws))]}
+else if(k=='hw'){if(!n(l.hw).length)return;t='Bài tập về nhà';c=[TT('BÀI TẬP VỀ NHÀ',{s:36}),P(sub,{s:28}),P(`Họ và tên: ${nm}     Hạn hoàn thành: ....../....../2026`,{s:28,a:160}),P('Thời gian dự kiến: 15–20 phút. Làm xong đưa gia sư kiểm tra ở buổi sau.',{s:26,a:200}),...QS(n(l.hw))]}
+else{if(!n(l.key).length)return;t='Đáp án';c=[TT('ĐÁP ÁN: '+l.topic),...n(l.key).map(x=>P(x))]}
+return new docx.Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1134,right:1134}}},headers:{default:new docx.Header({children:[P(`${t}, buổi ${pad(no(l))}, ${fd(l.date)}`,{s:18})]})},footers:{default:new docx.Footer({children:[new docx.Paragraph({alignment:docx.AlignmentType.CENTER,children:[new docx.TextRun({children:['Trang ',docx.PageNumber.CURRENT],size:18,font:'Arial'})]})]})},children:c}]})}
+const fname=(l,k)=>`${l.date}_Buoi-${pad(no(l))}_${SUB[l.subject]}_${SUF[k]}.${k=='zip'?'zip':'docx'}`;
+async function out(l,k,q){if(!window.docx){toast('Chưa tải được thư viện tạo file Word. Hãy kiểm tra kết nối mạng.');return}const d=mk(l,k);if(!d){if(!q)toast(NEED[k]);return}return{n:fname(l,k),b:await docx.Packer.toBlob(d)}}
+async function dl(id,k){const l=S.lessons.find(x=>x.id==id),f=await out(l,k);if(f&&await sv(f.n,f.b)){l.gen[k]=Date.now();persist();R()}}
+async function zipAll(id){const l=S.lessons.find(x=>x.id==id),z=new JSZip(),ok=[];for(const k of Object.keys(DN)){const f=await out(l,k,k=='key');if(f){z.file(f.n,f.b);ok.push(k)}}if(!ok.length)return;if(await sv(fname(l,'zip'),await z.generateAsync({type:'blob'}))){ok.forEach(k=>l.gen[k]=Date.now());persist();R()}}
+(async()=>{const r=await rd();S=r.v&&Array.isArray(r.v.lessons)?r.v:seed();canSave=!!r.ok;if(!r.ok)toast('Không đọc được dữ liệu đã lưu, nên phiên này sẽ không ghi đè dữ liệu cũ.');mig();$('#sn').value=S.student.name||'';R();if(canSave)wr()})();
+</script></body></html>
