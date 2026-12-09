@@ -1758,7 +1758,7 @@ function les() {
   if (tab == 'ws') {
     b = `
       <div class="card">
-        <div class="m" style="margin-bottom:4px">Mẹo: Nhập phân số dạng <code>3/4</code> hoặc hỗn số <code>1 và 2/5</code> — hệ thống tự hiển thị dạng tử số / mẫu số chuẩn SGK trong phần Xem trước, Kho Đề và khi xuất Word.</div>
+        <div class="m" style="margin-bottom:4px">Mẹo: Nhập phân số dạng <code>3/4</code> hoặc hỗn số <code>1 và 2/5</code> — hệ thống tự hiển thị dạng phân số xếp dọc chuẩn SGK trong phần Xem trước, Kho Đề và khi xuất Word (tương thích cả WPS Writer & MS Word).</div>
         ${ta('ws', 'Phiếu bài tập trên lớp (mỗi dòng một câu hỏi, không ghi đáp án)', l.ws, 210)}
         ${ta('key', 'Đáp án & Hướng dẫn giải chi tiết (cho cả bài trên lớp và về nhà)', l.key, 240)}
         <details class="ans-toggle" open>
@@ -2071,7 +2071,7 @@ const fup = part => {
     </div>`;
 };
 
-// Word Document Export (.docx) với phân số chuẩn
+// Word Document Export (.docx) với phân số xếp dọc chuẩn OMML (tương thích WPS Writer & MS Word)
 const Ln = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean);
 const BK = s => s == 'Tiếng Anh' ? 'Global Success 5' : s == 'Chẩn đoán' ? 'Đánh giá đầu vào Lớp 5' : 'Kết nối tri thức với cuộc sống — Lớp 5';
 
@@ -2079,21 +2079,24 @@ const buildRuns = (t, o = {}) => {
   const parts = String(t || '').split(/(https?:\/\/[^\s]+|(?:ngày|thi|đến|hạn|mùng)\s+\d{1,2}\/\d{1,2}|\b\d+\/\d+\/\d+\b|\b\d+\/\d+\b)/g);
   return parts.filter(Boolean).map(part => {
     const isFrac = /^\d+\/\d+$/.test(part);
-    if (isFrac && window.docx && docx.VerticalAlign) {
+    if (isFrac && window.docx && docx.Math && docx.MathFraction && docx.MathRun) {
       const [num, den] = part.split('/');
-      return [
-        new docx.TextRun({ text: num, font: 'Arial', bold: !!o.bold, size: o.s || 25, superScript: true }),
-        new docx.TextRun({ text: '⁄', font: 'Arial', bold: !!o.bold, size: o.s || 25 }),
-        new docx.TextRun({ text: den, font: 'Arial', bold: !!o.bold, size: o.s || 25, subScript: true })
-      ];
+      return new docx.Math({
+        children: [
+          new docx.MathFraction({
+            numerator: [new docx.MathRun(num)],
+            denominator: [new docx.MathRun(den)]
+          })
+        ]
+      });
     }
     return new docx.TextRun({ text: part, font: 'Arial', bold: !!o.bold, size: o.s || 25 });
-  }).flat();
+  });
 };
 
 const P = (t, o = {}) => new docx.Paragraph({
   heading: o.h, keepNext: !!(o.h || o.keep),
-  spacing: { before: o.b || 0, after: o.a ?? 100, line: 300 },
+  spacing: { before: o.b || 0, after: o.a ?? 100, line: 360 },
   children: buildRuns(t, o)
 });
 const H = t => P(t, { h: docx.HeadingLevel.HEADING_2, bold: 1, s: 28, b: 200 });
