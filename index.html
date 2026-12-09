@@ -154,10 +154,43 @@ th{background:#f8fafc;color:#475569;font-size:12.5px;font-weight:600}
 }
 .tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
 div.wa-box{border-color:#fcd34d;background:#fffbeb}
-.info-box{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:12px;white-space:pre-line;font-size:13.5px}
+.info-box{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:12px;white-space:pre-line;font-size:13.5px;line-height:1.8}
 .src-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:9px;padding:12px;font-size:13.5px;margin-bottom:10px}
 details.ans-toggle{margin-top:10px;border:1px solid #bbf7d0;border-radius:9px;background:#f0fdf4;padding:8px 12px}
 details.ans-toggle summary{cursor:pointer;font-weight:600;color:#0f766e;user-select:none}
+
+/* Phân số & Hỗn số chuẩn sách giáo khoa */
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  vertical-align:middle;
+  margin:0 3px;
+  font-size:0.94em;
+  line-height:1.12;
+}
+.frac > span:first-child{
+  border-bottom:1.5px solid currentColor;
+  padding:0 4px 1px;
+  text-align:center;
+  min-width:16px;
+}
+.frac > span:last-child{
+  padding:1px 4px 0;
+  text-align:center;
+  min-width:16px;
+}
+.mixed{
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+  margin:0 3px;
+}
+.mixed > b{
+  font-weight:700;
+  margin-right:1px;
+}
+
 #toast{
   position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%);background:#0f172a;color:#fff;
@@ -207,10 +240,21 @@ const DEFAULT_FIREBASE_CONFIG = {
   appId: "1:511184028863:web:5acb757370fae3df12320a"
 };
 const DEFAULT_ROOM = "lop5_em_nam";
-const DEF_VERSION = 4;
+const DEF_VERSION = 5;
 
 const $ = s => document.querySelector(s);
 const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Hiển thị phân số và hỗn số chuẩn sách giáo khoa trên giao diện web (không biến đổi trong URL hoặc ngày dd/mm/yyyy)
+const fmtMath = str => {
+  const escaped = e(str);
+  return escaped.replace(/(https?:\/\/[^\s<]+)|(\b\d+\/\d+\/\d+\b)|(\b(\d+)\s+và\s+(\d+)\/(\d+)\b)|(\b(\d+)\/(\d+)\b)/g, (m, url, dmy, mix, w, mn, md, fn, fd) => {
+    if (url || dmy) return m;
+    if (mix) return `<span class="mixed"><b>${w}</b><span class="frac"><span>${mn}</span><span>${md}</span></span></span>`;
+    if (fn && fd) return `<span class="frac"><span>${fn}</span><span>${fd}</span></span>`;
+    return m;
+  });
+};
 
 const SUB_SLUG = {'Chẩn đoán':'Chan-doan','Toán':'Toan','Tiếng Việt':'Tieng-Viet','Tiếng Anh':'Tieng-Anh'};
 const SUB_CLS = {'Chẩn đoán':'sub-cd','Toán':'sub-toan','Tiếng Việt':'sub-tv','Tiếng Anh':'sub-ta'};
@@ -305,62 +349,61 @@ const seed = () => ({
 const DEF = {
   L1: {
     src: [
-      '• Bộ đề khảo sát chất lượng đầu năm & giữa học kì 1 Lớp 5 (Toán, Tiếng Việt, Tiếng Anh).',
-      '• SGK Toán 5 Tập 1 (Kết nối tri thức) Chủ đề 1–2; SGK Tiếng Việt 5 Tập 1 (Kết nối tri thức); SGK Tiếng Anh 5 Global Success (Unit 1–5).'
+      '• Đề kiểm tra khảo sát chất lượng đầu vào Lớp 5 (45 phút: Toán 20p, Tiếng Việt 15p, Tiếng Anh 10p) — Kiểm tra kiến thức nền tảng Lớp 4 & đầu Lớp 5.',
+      '• SGK Toán 5 Tập 1 (Kết nối tri thức) Chủ đề 1–2; SGK Tiếng Việt 5 Tập 1 (Kết nối tri thức); SGK Tiếng Anh 5 Global Success.'
     ].join('\n'),
     links: [],
     p: [
       ['0–10','Làm quen & tạo tâm lý','Giải thích đây là buổi tìm hiểu cách học để giúp con tiến bộ, không chấm điểm kém','Trò chuyện thoải mái, chia sẻ môn thích/sợ'],
-      ['10–45','Khảo sát Toán (30 phút)','Phát câu 1–6 (Trắc nghiệm + Tự luận), quan sát cách nháp, không gợi ý đáp án','Tự làm bài ra giấy'],
+      ['10–45','Khảo sát Toán (30 phút)','Phát phần Toán (câu 1–6), quan sát cách đặt tính và tính phân số, số thập phân, không gợi ý đáp án','Tự làm bài ra giấy'],
       ['45–55','Nghỉ giải lao','Cho bé uống nước, vận động nhẹ 10 phút','Thư giãn'],
-      ['55–85','Khảo sát Tiếng Việt (25 phút)','Nghe bé đọc thành tiếng đoạn văn, ghi lỗi phát âm; phát câu 7–10','Đọc to, trả lời miệng và viết'],
-      ['85–110','Khảo sát Tiếng Anh (20 phút)','Hỏi nhanh bảng chữ cái, số, màu sắc; phát câu 11–14','Trả lời và viết câu ngắn'],
+      ['55–85','Khảo sát Tiếng Việt (25 phút)','Nghe bé đọc thành tiếng đoạn văn, ghi lỗi phát âm; phát phần Tiếng Việt (câu 7–11)','Đọc to, trả lời miệng và viết'],
+      ['85–110','Khảo sát Tiếng Anh (20 phút)','Hỏi nhanh bảng chữ cái, số, màu sắc; phát phần Tiếng Anh (câu 12–15)','Trả lời và viết câu ngắn'],
       ['110–120','Tổng kết & khích lệ','Khen ngợi sự cố gắng của bé, ghi nhận lỗ hổng để chốt lộ trình','Nghe nhận xét']
     ],
     ws: [
-      '[Toán - Trắc nghiệm] Chữ số 7 trong số thập phân 25,478 có giá trị là:  A. 7   |   B. 7/10   |   C. 7/100   |   D. 7/1000',
-      '[Toán - Trắc nghiệm] Hỗn số 3 và 2/5 viết dưới dạng số thập phân là:  A. 3,2   |   B. 3,4   |   C. 3,25   |   D. 3,5',
-      '[Toán - Tự luận] Đặt tính rồi tính:  a) 4 536 + 2 879     b) 3 012 − 1 478',
-      '[Toán - Tự luận] Đặt tính rồi tính:  a) 24,5 × 6          b) 93,6 : 4',
-      '[Toán - Tự luận] So sánh:  a) 1/2 và 3/4     b) 3,5 và 3,25',
-      '[Toán - Giải toán] Một mảnh vườn hình chữ nhật có chiều dài 18 m, chiều rộng bằng 2/3 chiều dài. Tính chu vi và diện tích mảnh vườn đó.',
-      '[Tiếng Việt - Đọc thành tiếng] Đọc to đoạn văn sau cho gia sư nghe: “Mùa thu, bầu trời trong xanh và cao vút. Những đám mây trắng bồng bềnh trôi như những chiếc thuyền bông. Dưới sân trường, hàng phượng vĩ khẽ rung rinh trong làn gió heo may mát rượi.”',
-      '[Tiếng Việt - Đọc hiểu] Tìm 2 tính từ trong đoạn văn trên.',
-      '[Tiếng Việt - Luyện từ và câu] Xác định danh từ, động từ trong câu: “Những đám mây trắng bồng bềnh trôi.”',
-      '[Tiếng Việt - Viết đoạn] Viết 3–4 câu giới thiệu một người bạn thân của em ở lớp.',
-      '[Tiếng Anh - Trắc nghiệm] Odd one out (Chọn từ khác loại):  A. red   |   B. yellow   |   C. ruler   |   D. green',
-      '[Tiếng Anh - Trắc nghiệm] Choose the correct answer: I ___ in Class 5C and my best friend ___ Minh.  A. am / is   |   B. is / am   |   C. am / are   |   D. are / is',
-      '[Tiếng Anh - Sắp xếp câu] Reorder the words: ten / am / I / old / years / .',
-      '[Tiếng Anh - Viết] Viết 2–3 câu tiếng Anh giới thiệu tên, tuổi và lớp của em.'
+      '[Toán - Bài 1] Rút gọn các phân số sau về phân số tối giản:  a) 12/18     b) 35/45     c) 24/36',
+      '[Toán - Bài 2] Điền dấu (>, <, =) thích hợp vào chỗ chấm:  a) 3/4 ... 5/6     b) 7/9 ... 14/18     c) 1 và 2/5 ... 6/5',
+      '[Toán - Bài 3] Đặt tính rồi tính:  a) 45 827 + 19 465     b) 82 405 − 36 728     c) 24,5 + 18,75     d) 42,6 − 15,8     e) 34,2 × 4     g) 75,6 : 6',
+      '[Toán - Bài 4] Tính giá trị các biểu thức sau:  a) 2/5 + 3/10     b) 7/8 − 1/4     c) 4/9 × 3/8     d) 5/6 : 2/3     e) 1/2 + 3/4 × 2/9',
+      '[Toán - Bài 5] Một mảnh vườn hình chữ nhật có chiều dài 24 m, chiều rộng bằng 2/3 chiều dài. a) Tính chu vi và diện tích mảnh vườn đó. b) Người ta dùng 3/8 diện tích mảnh vườn để trồng rau, phần diện tích còn lại để trồng hoa. Tính diện tích phần đất trồng hoa.',
+      '[Toán - Trắc nghiệm bổ sung] Chữ số 7 trong số thập phân 25,478 có giá trị là:  A. 7   |   B. 7/10   |   C. 7/100   |   D. 7/1000',
+      '[Tiếng Việt - Đọc hiểu] Đọc đoạn văn sau và trả lời câu hỏi: “Buổi sáng sớm, khu vườn nhỏ sau nhà bừng tỉnh sau một đêm dài yên tĩnh. Những giọt sương đêm còn đọng long lanh trên phiến lá xanh mướt như những hạt ngọc nhỏ. Ông mặt trời từ từ nhô lên sau rặng tre, rải những tia nắng ấm áp xuống khắp khu vườn. Tiếng chim chích chòe hót líu lo trên cành bưởi gọi bầy, làm không khí buổi sớm thêm rộn ràng, tươi vui.”\na) Đoạn văn trên miêu tả cảnh vật vào thời điểm nào trong ngày?  b) Tìm một hình ảnh so sánh có trong đoạn văn.',
+      '[Tiếng Việt - Từ loại] Tìm trong đoạn văn trên: 2 danh từ, 2 động từ, 2 tính từ.',
+      '[Tiếng Việt - Câu] Xác định bộ phận Chủ ngữ, Vị ngữ trong mỗi câu sau:  a) Những chú chim sơn ca đang hót vang trên bầu trời xanh.   b) Mặt hồ phẳng lặng như một chiếc gương khổng lồ.',
+      '[Tiếng Việt - Tập làm văn] Viết một đoạn văn ngắn (khoảng 5 – 7 câu) giới thiệu về một người thân trong gia đình mà em yêu quý nhất (hoặc tả một loài cây, con vật gần gũi với em).',
+      '[Tiếng Anh - Task 1] Circle the odd one out (Khoanh tròn từ khác loại):\n1. A. mother   B. father   C. teacher   D. sister\n2. A. ruler   B. pencil   C. kitchen   D. notebook\n3. A. twelve   B. twenty   C. fifteen   D. yellow\n4. A. play   B. read   C. happy   D. swim',
+      '[Tiếng Anh - Task 2] Choose the correct answer (Chọn đáp án đúng):\n1. Hello! My name ______ Minh. I ______ ten years old. (A. is – am  |  B. am – is  |  C. are – am)\n2. How many ______ are there in your class? (A. student  |  B. students  |  C. a student)\n3. She ______ to school from Monday to Friday. (A. go  |  B. going  |  C. goes)\n4. What color is your school bag? – ______ blue. (A. It’s  |  B. They’re  |  C. I’m)\n5. Look! The boys ______ football in the yard now. (A. play  |  B. are playing  |  C. plays)',
+      '[Tiếng Anh - Task 3] Reorder the words to make correct sentences:\n1. from – I – Vietnam – am – .\n2. favorite – My – subject – English – is – .',
+      '[Tiếng Anh - Task 4] Answer the questions about yourself (Trả lời câu hỏi về bản thân bằng câu đầy đủ):\n1. What is your name?   2. How old are you?   3. What do you like doing in your free time?'
     ].join('\n'),
     hw: [
-      '[Toán] Đặt tính rồi tính: 2 345 + 1 678 và 45,6 − 18,4.',
+      '[Toán] Rút gọn phân số 18/24 và tính: 3/5 + 1/10 ; 24,5 + 18,75.',
       '[Tiếng Việt] Đọc to một bài tập đọc bất kỳ trong SGK Tiếng Việt 5 Tập 1 trong 5 phút, dùng bút chì đánh dấu từ đọc bị vấp.',
-      '[Tiếng Anh] Viết tên tiếng Anh của 5 đồ dùng học tập có trong cặp sách của em.'
+      '[Tiếng Anh] Viết 3 câu tiếng Anh giới thiệu tên, tuổi và sở thích lúc rảnh rỗi của em.'
     ].join('\n'),
     key: [
-      '=== I. ĐÁP ÁN & HƯỚNG DẪN GIẢI BÀI TẬP TRÊN LỚP ===',
-      '• Câu 1: Chọn C (7/100). Giải thích: Trong số 25,478, chữ số 7 đứng ở hàng phần trăm nên có giá trị là 7/100.',
-      '• Câu 2: Chọn B (3,4). Giải thích: 3 và 2/5 = 3 + 2/5 = 3 + 0,4 = 3,4.',
-      '• Câu 3: a) 4 536 + 2 879 = 7 415;   b) 3 012 − 1 478 = 1 534.',
-      '• Câu 4: a) 24,5 × 6 = 147;   b) 93,6 : 4 = 23,4.',
-      '• Câu 5: a) 1/2 < 3/4 (vì 1/2 = 2/4 < 3/4);   b) 3,5 > 3,25 (so sánh hàng phần mười: 5 > 2).',
-      '• Câu 6: Bài giải:\n  Chiều rộng mảnh vườn là: 18 × 2 : 3 = 12 (m)\n  Chu vi mảnh vườn là: (18 + 12) × 2 = 60 (m)\n  Diện tích mảnh vườn là: 18 × 12 = 216 (m²)\n  Đáp số: Chu vi: 60 m; Diện tích: 216 m².',
-      '• Câu 7: Đánh giá tốc độ đọc (mục tiêu 90–100 tiếng/phút), phát âm rõ dấu thanh, ngắt nghỉ đúng dấu phẩy, dấu chấm.',
-      '• Câu 8: Các tính từ trong đoạn văn: trong xanh, cao vút, trắng, bồng bềnh, mát rượi (học sinh nêu đúng 2 từ là đạt).',
-      '• Câu 9: Danh từ: đám mây; Động từ: trôi.',
-      '• Câu 10: Đoạn mẫu: Người bạn thân nhất của em ở lớp là Minh. Minh có dáng người cao gầy và nụ cười rất tươi. Bạn ấy học giỏi Toán và luôn giảng bài cho em mỗi khi gặp bài khó. Em rất quý mến Minh.',
-      '• Câu 11: Chọn C (ruler = thước kẻ là đồ dùng học tập; red, yellow, green là màu sắc).',
-      '• Câu 12: Chọn A (am / is). Chủ ngữ I đi với am; my best friend (số ít) đi với is.',
-      '• Câu 13: I am ten years old.',
-      '• Câu 14: Mẫu: Hello! My name is Nam. I am ten years old. I am in Class 5C.',
+      '=== I. ĐÁP ÁN & GỢI Ý BẮT LỖ HỔNG (BÀI KIỂM TRA ĐẦU VÀO) ===',
+      '• Câu 1 (Rút gọn phân số): a) 12/18 = 2/3 ;   b) 35/45 = 7/9 ;   c) 24/36 = 2/3. (Nếu bé rút gọn chưa tối giản như 6/9 -> cần nhắc chia cho ước chung lớn nhất).',
+      '• Câu 2 (So sánh phân số & hỗn số): a) 3/4 < 5/6 (quy đồng mẫu 12: 9/12 < 10/12) ;   b) 7/9 = 14/18 ;   c) 1 và 2/5 > 6/5 (vì 1 và 2/5 = 7/5 > 6/5).',
+      '• Câu 3 (Đặt tính rồi tính): a) 65 292 ;   b) 45 677 ;   c) 43,25 ;   d) 26,8 ;   e) 136,8 ;   g) 12,6. (Lưu ý: Nếu bé sai câu c–g là hổng cách đặt thẳng dấu phẩy ở số thập phân).',
+      '• Câu 4 (Biểu thức phân số): a) 2/5 + 3/10 = 4/10 + 3/10 = 7/10 ;   b) 7/8 − 1/4 = 7/8 − 2/8 = 5/8 ;   c) 4/9 × 3/8 = 1/6 ;   d) 5/6 : 2/3 = 5/6 × 3/2 = 5/4 (hoặc 1 và 1/4) ;   e) 1/2 + 3/4 × 2/9 = 1/2 + 1/6 = 2/3. (Nếu ở câu e bé cộng trước rồi mới nhân là hổng thứ tự thực hiện phép tính).',
+      '• Câu 5 (Giải toán có lời văn): Bài giải:\n  a) Chiều rộng mảnh vườn là: 24 × 2/3 = 16 (m)\n     Chu vi mảnh vườn là: (24 + 16) × 2 = 80 (m)\n     Diện tích mảnh vườn là: 24 × 16 = 384 (m²)\n  b) Diện tích phần đất trồng rau là: 384 × 3/8 = 144 (m²)\n     Diện tích phần đất trồng hoa là: 384 − 144 = 240 (m²)\n     Đáp số: a) Chu vi: 80 m; Diện tích: 384 m²;   b) 240 m².',
+      '• Câu 6 (Trắc nghiệm): Chọn C (7/100).',
+      '• Câu 7 (Đọc hiểu Tiếng Việt): a) Đoạn văn miêu tả cảnh vật vào buổi sáng sớm.\n  b) Hình ảnh so sánh: “Những giọt sương đêm còn đọng long lanh trên phiến lá xanh mướt như những hạt ngọc nhỏ.”',
+      '• Câu 8 (Từ loại): Danh từ: khu vườn, giọt sương, phiến lá, hạt ngọc, ông mặt trời, rặng tre, tia nắng, chim chích chòe, cành bưởi... | Động từ: bừng tỉnh, đọng, nhô lên, rải, hót, gọi bầy... | Tính từ: nhỏ, yên tĩnh, long lanh, xanh mướt, ấm áp, líu lo, rộn ràng, tươi vui.',
+      '• Câu 9 (Chủ ngữ - Vị ngữ): a) CN: Những chú chim sơn ca | VN: đang hót vang trên bầu trời xanh.\n  b) CN: Mặt hồ | VN: phẳng lặng như một chiếc gương khổng lồ.',
+      '• Câu 10 (Tập làm văn): Chấm theo tiêu chí: đủ 5–7 câu, đúng nội dung miêu tả/giới thiệu, viết hoa đầu câu và dấu chấm cuối câu, diễn đạt tự nhiên.',
+      '• Câu 11 (Odd one out): 1. C (teacher) ;   2. C (kitchen) ;   3. D (yellow) ;   4. C (happy).',
+      '• Câu 12 (Choose the correct answer): 1. A (is – am) ;   2. B (students) ;   3. C (goes) ;   4. A (It’s) ;   5. B (are playing).',
+      '• Câu 13 (Reorder): 1. I am from Vietnam.   |   2. My favorite subject is English.',
+      '• Câu 14 (Answer about yourself): 1. My name is Nam.   |   2. I am ten years old.   |   3. I like playing football / reading books in my free time.',
       '',
       '=== II. ĐÁP ÁN BÀI TẬP VỀ NHÀ ===',
-      '• Câu 1: 2 345 + 1 678 = 4 023;   45,6 − 18,4 = 27,2.',
-      '• Câu 2: Gia sư kiểm tra các từ được đánh dấu bút chì trong sách Tiếng Việt 5 để luyện phát âm.',
-      '• Câu 3: Gợi ý 5 đồ dùng: pen (bút mực), pencil (bút chì), ruler (thước kẻ), notebook (vở), rubber/eraser (cục tẩy).'
+      '• Câu 1: 18/24 = 3/4 ;   3/5 + 1/10 = 7/10 ;   24,5 + 18,75 = 43,25.',
+      '• Câu 2–3: Gia sư kiểm tra phần luyện đọc và 3 câu giới thiệu bản thân vào đầu buổi 2.'
     ].join('\n'),
-    tn: 'Buổi 1 sử dụng cấu trúc khảo sát 3 môn bám sát chương trình Lớp 5 để đo chính xác nền tảng của con trước kỳ thi 18/12.'
+    tn: 'Buổi 1 sử dụng bộ đề khảo sát đầu vào 3 môn (45 phút) để bắt chính xác lỗ hổng phân số, số thập phân, từ loại Tiếng Việt và thì cơ bản Tiếng Anh.'
   },
   L2: {
     src: [
@@ -507,7 +550,7 @@ const DEF = {
       '• Câu 4: Chu vi = 3 × 2 × 3,14 = 18,84 (cm); Diện tích = 3 × 3 × 3,14 = 28,26 (cm²).',
       '• Câu 5: Ôn thuộc 4 công thức diện tích/chu vi tam giác, hình thang, hình tròn.'
     ].join('\n'),
-    tn: 'Đây là buổi chốt kiến thức trước ngày thi 18/12. Nếu muốn cho bé làm thêm 1 đề thi thử trọn vẹn 40 phút, mở mục “Kho Giáo án, Nguồn & Đáp án” để in Đề thi thử Toán 5 KNTT.'
+    tn: 'Đây là buổi chốt kiến thức trước ngày thi 18/12. Nếu muốn cho bé làm thêm 1 đề thi thử trọn vẹn 40 phút, mở mục “Kho Đề & Lời giải” để in Đề thi thử Toán 5 KNTT.'
   },
   L5: {
     src: [
@@ -1224,7 +1267,7 @@ function dash() {
         </div>
         ${lastCompleted.good ? `<p style="margin:6px 0"><b>Điểm tốt của con:</b> ${e(lastCompleted.good)}</p>` : ''}
         ${lastCompleted.mis ? `<p style="margin:6px 0"><b>Lỗi cần lưu ý:</b> ${e(lastCompleted.mis)}</p>` : ''}
-        ${lastCompleted.hw ? `<p style="margin:6px 0"><b>Bài tập về nhà:</b><br><span class="m" style="white-space:pre-line">${e(lastCompleted.hw)}</span></p>` : ''}
+        ${lastCompleted.hw ? `<p style="margin:6px 0"><b>Bài tập về nhà:</b><br><span class="m" style="white-space:pre-line">${fmtMath(lastCompleted.hw)}</span></p>` : ''}
         <div style="margin-top:8px"><button class="sm" onclick="open_('${lastCompleted.id}')">Xem chi tiết buổi này</button></div>
       </div>`;
   }
@@ -1424,601 +1467,4 @@ function repoV() {
       </div>
 
       ${M.map(m => `
-        <div class="card exam-card" style="margin-bottom:12px">
-          <div class="between" style="margin-bottom:8px">
-            <div>
-              <span class="tag ${SUB_CLS[m.subject] || ''}">${e(m.subject)}</span>
-              <b style="font-size:15px;color:var(--nav)">${e(m.title)}</b>
-              <div class="m" style="margin-top:2px">${e(m.source)}</div>
-            </div>
-            <div class="row">
-              <button class="sm" onclick="dlMockDocx('${m.id}','exam')">Tải Đề (.docx)</button>
-              <button class="sm" onclick="dlMockDocx('${m.id}','key')">Tải Đáp án (.docx)</button>
-              <button class="p sm" onclick="addMockToSchedule('${m.id}')">+ Đưa vào Lịch học</button>
-            </div>
-          </div>
-          <div class="info-box">${e(m.questions)}</div>
-          <details class="ans-toggle">
-            <summary>Xem Hướng dẫn giải & Biểu điểm chi tiết (${e(m.subject)})</summary>
-            <div style="margin-top:8px">
-              <div class="row" style="justify-content:flex-end;margin-bottom:6px">
-                <button class="sm" onclick="copyMockKey('${m.id}')">Sao chép đáp án đề thi</button>
-              </div>
-              <div style="white-space:pre-line;line-height:1.6;color:#14532d">${e(m.answerKey)}</div>
-            </div>
-          </details>
-        </div>
-      `).join('')}
-    </div>
-
-    <h3 style="margin:18px 0 10px">Bộ bài tập & Lời giải chi tiết theo từng buổi học (${L.length} buổi)</h3>
-    ${L.map(l => `
-      <div class="card">
-        <div class="between" style="margin-bottom:10px">
-          <div>
-            <span class="tag ${SUB_CLS[l.subject] || ''}">${e(l.subject)}</span>
-            <b style="font-size:15.5px;color:var(--nav)">Buổi ${pad(no(l))} (${fd(l.date)}): ${e(l.topic)}</b>
-          </div>
-          <div class="row">
-            <button class="sm" onclick="copyZalo('${l.id}')">Copy gửi Zalo PH</button>
-            <button class="sm" onclick="dl('${l.id}','ws')">Tải Phiếu BT (.docx)</button>
-            <button class="sm" onclick="dl('${l.id}','key')">Tải Đáp án (.docx)</button>
-            <button class="p sm" onclick="open_('${l.id}')">Sửa chi tiết</button>
-          </div>
-        </div>
-
-        <div class="src-box">
-          <div style="font-weight:600;color:#0369a1;margin-bottom:4px">Nguồn tài liệu & Chương trình:</div>
-          <div style="white-space:pre-line;margin-bottom:${(l.links && l.links.length) ? '8px' : '0'}">${e(l.src || 'Chưa cập nhật nguồn tài liệu')}</div>
-          ${(l.links && l.links.length) ? `<div class="row">${l.links.map(([name, url]) => `<a class="btn-link sm" href="${e(url)}" target="_blank" rel="noopener noreferrer">Mở ${e(name)} ↗</a>`).join('')}</div>` : ''}
-        </div>
-
-        <div class="g2">
-          <div>
-            <label style="margin-top:4px">Mục tiêu & Tiến trình (${l.plan.length} bước)</label>
-            <div class="info-box">${e(l.obj || 'Chưa nhập mục tiêu')}${l.plan.length ? '\n\n' + l.plan.map(r => `• [${r.t}] ${r.a}`).join('\n') : ''}</div>
-          </div>
-          <div>
-            <label style="margin-top:4px">Phiếu bài tập trên lớp & Bài tập về nhà</label>
-            <div class="info-box"><b>1. Bài tập trên lớp:</b>\n${e(l.ws || 'Chưa có')}\n\n<b>2. Bài tập về nhà:</b>\n${e(l.hw || 'Chưa có')}</div>
-          </div>
-        </div>
-
-        <details class="ans-toggle">
-          <summary>Xem Đáp án & Hướng dẫn giải chi tiết (Buổi ${pad(no(l))})</summary>
-          <div style="margin-top:8px">
-            <div class="row" style="justify-content:flex-end;margin-bottom:6px">
-              <button class="sm" onclick="copyKey('${l.id}')">Sao chép đáp án</button>
-            </div>
-            <div style="white-space:pre-line;line-height:1.6;color:#14532d">${e(l.key || 'Chưa có đáp án.')}</div>
-          </div>
-        </details>
-      </div>
-    `).join('')}`;
-}
-
-function copyZalo(id) {
-  const l = S.lessons.find(x => x.id == id);
-  if (!l) return;
-  const stName = S.student.name || 'Em Nam';
-  const lines = [
-    `📚 BÁO CÁO BUỔI HỌC ${pad(no(l))} (${fd(l.date)}) — ${stName}`,
-    `• Môn: ${l.subject} | Chủ đề: ${l.topic}`,
-    l.att && l.att !== 'Chưa điểm danh' ? `• Điểm danh: ${l.att}` : '',
-    l.un ? `• Mức độ hiểu bài: ${l.un}` : '',
-    l.good ? `✅ Điểm tốt: ${l.good}` : '',
-    l.mis ? `⚠️ Lỗi cần lưu ý: ${l.mis}` : '',
-    l.rev ? `🔁 Kiến thức cần ôn lại: ${l.rev}` : '',
-    l.hw ? `📝 Bài tập về nhà:\n${l.hw}` : ''
-  ].filter(Boolean).join('\n');
-  navigator.clipboard?.writeText(lines).then(() => toast('Đã sao chép báo cáo buổi học! Bạn có thể dán thẳng vào Zalo cho phụ huynh.')).catch(() => toast('Không tự sao chép được, hãy mở chi tiết buổi học để copy.'));
-}
-
-// 4. CHI TIẾT BUỔI HỌC
-function les() {
-  const l = cl();
-  if (!l) return sched();
-
-  const T = [
-    ['plan', '1. Giáo án & Nguồn'],
-    ['ws', '2. Bài tập trên lớp & Đáp án'],
-    ['hw', '3. Bài tập về nhà'],
-    ['eval', '4. Điểm danh & Nhận xét'],
-    ['docs', '5. Xuất Word & Tài liệu']
-  ];
-  let b = '';
-  if (tab == 'plan') {
-    b = `
-      <div class="card">
-        ${ta('src', 'Nguồn tài liệu & Chương trình (SGK Kết nối tri thức / Global Success 5)', l.src, 90)}
-        ${(l.links && l.links.length) ? `<div class="row" style="margin-top:8px">${l.links.map(([name, url]) => `<a class="btn-link sm" href="${e(url)}" target="_blank" rel="noopener noreferrer">Mở ${e(name)} ↗</a>`).join('')}</div>` : ''}
-        ${ta('obj', 'Mục tiêu buổi học (mỗi dòng một mục tiêu cụ thể, đo lường được)', l.obj)}
-      </div>
-      <div class="card">
-        <div class="between" style="margin-bottom:10px">
-          <b>Tiến trình dạy chi tiết</b>
-          <div class="row">
-            <button class="sm" onclick="addP()">+ Thêm hoạt động</button>
-            ${l.plan.length ? '' : '<button class="sm" onclick="tpl()">Dùng khung 110 phút mẫu</button>'}
-          </div>
-        </div>
-        <div class="tbl">
-          <table>
-            <tr><th style="width:95px">Thời gian</th><th style="width:180px">Hoạt động</th><th>Gia sư làm gì</th><th>Học sinh làm gì</th><th style="width:65px"></th></tr>
-            ${l.plan.map((r, i) => '<tr>' + ['t', 'a', 'te', 'st'].map(f =>
-              `<td><textarea style="min-height:54px" oninput="setP(${i},'${f}',this.value)">${e(r[f])}</textarea></td>`
-            ).join('') + `<td><button class="danger sm" onclick="delP(${i})">Xóa</button></td></tr>`).join('')}
-          </table>
-        </div>
-      </div>
-      <div class="card">${ta('tn', 'Ghi chú giảng dạy (kiến thức nền cần nhắc, mẹo giữ tập trung)', l.tn, 100)}</div>` + fup('plan');
-  }
-  if (tab == 'ws') {
-    b = `
-      <div class="card">
-        ${ta('ws', 'Phiếu bài tập trên lớp (mỗi dòng một câu hỏi, không ghi đáp án)', l.ws, 210)}
-        ${ta('key', 'Đáp án & Hướng dẫn giải chi tiết (cho cả bài trên lớp và về nhà)', l.key, 240)}
-      </div>` + fup('ws');
-  }
-  if (tab == 'hw') {
-    b = `
-      <div class="card">
-        <div class="between">
-          <span class="m">Giao vừa sức khoảng 15–20 phút để bé tự làm được, tránh gây sợ học.</span>
-          <button class="sm" onclick="copyZalo('${l.id}')">Copy gửi Zalo Phụ huynh</button>
-        </div>
-        ${ta('hw', 'Nội dung bài tập về nhà (mỗi dòng một câu)', l.hw, 180)}
-      </div>` + fup('hw');
-  }
-  if (tab == 'eval') {
-    b = `
-      <div class="card">
-        <h3>Điểm danh & Thời gian thực tế</h3>
-        <div class="g">
-          ${fl('Trạng thái điểm danh', sl('att', AT, l.att, 0, 'setR'))}
-          ${fl('Giờ bắt đầu thực tế', `<input type="time" value="${l.start}" oninput="set('start',this.value)">`)}
-          ${fl('Giờ kết thúc thực tế', `<input type="time" value="${l.end}" oninput="set('end',this.value)">`)}
-          ${fl('Lý do vắng hoặc muộn', `<input placeholder="Nếu có..." value="${e(l.reason)}" oninput="set('reason',this.value)">`)}
-        </div>
-      </div>
-      <div class="card">
-        <div class="between">
-          <h3 style="margin:0">Đánh giá & Nhận xét buổi học</h3>
-          <button class="sm" onclick="copyZalo('${l.id}')">Copy báo cáo gửi Zalo</button>
-        </div>
-        <div class="g">
-          ${fl('Mức độ hiểu bài', sl('un', UN, l.un, 1))}
-          ${fl('Mức độ tập trung', sl('fo', FO, l.fo, 1))}
-          ${fl('Mức độ tham gia', sl('pa', PA, l.pa, 1))}
-        </div>
-        ${ta('good', 'Điểm tốt của con trong buổi học (khen ngợi cụ thể để khích lệ)', l.good)}
-        ${ta('mis', 'Lỗi sai gặp phải (sai công thức, quên chia 2, nhầm dấu phẩy, lỗi chính tả...)', l.mis)}
-        ${ta('prob', 'Vấn đề con còn lúng túng', l.prob)}
-        ${ta('rev', 'Kiến thức cần ôn lại ở nhà', l.rev)}
-        ${ta('nxt', 'Kế hoạch & Nội dung cho buổi tiếp theo', l.nxt)}
-        <div class="row" style="margin-top:12px">
-          <button class="ok-btn" onclick="fin()">Hoàn tất buổi học</button>
-          <button onclick="copyZalo('${l.id}')">Sao chép báo cáo gửi Zalo</button>
-        </div>
-      </div>` + fup('eval');
-  }
-  if (tab == 'docs') {
-    b = `
-      <div class="card">
-        <h3>Xuất tài liệu Word (.docx) chuẩn in ấn</h3>
-        <div class="tbl">
-          <table>
-            <tr><th>Loại tài liệu</th><th>Trạng thái</th><th>Lần xuất gần nhất</th><th>Thao tác</th></tr>
-            ${Object.keys(DN).map(k => {
-              const [s, c] = ds(l, k);
-              return `<tr><td><b>${DN[k]}</b></td><td><span class="tag ${c}">${s}</span></td><td>${l.gen[k] ? fdt(l.gen[k]) : '—'}</td><td><button class="sm" onclick="dl('${l.id}','${k}')">${l.gen[k] ? 'Xuất lại' : 'Tải'} .docx</button></td></tr>`;
-            }).join('')}
-          </table>
-        </div>
-        <p><button class="p" onclick="zipAll('${l.id}')">Tải trọn bộ tài liệu buổi này (.zip)</button></p>
-      </div>` + fup('docs');
-  }
-
-  return `
-    <div class="between" style="margin-bottom:10px">
-      <button onclick="go('sched')">← Quay lại lịch học</button>
-      <button class="danger sm" onclick="del()">Xóa buổi học này</button>
-    </div>
-    <h2>Buổi ${pad(no(l))}: ${e(l.topic)}</h2>
-    <div class="card">
-      <div class="g">
-        ${fl('Ngày học', `<input type="date" value="${l.date}" onchange="chg('date',this.value)">`)}
-        ${fl('Giờ học', `<input type="time" value="${l.time}" onchange="chg('time',this.value)">`)}
-        ${fl('Môn học', sl('subject', Object.keys(SUB_SLUG), l.subject, 0, 'setR'))}
-        ${fl('Thời lượng dự kiến (phút)', `<input type="number" min="15" value="${l.dur}" oninput="set('dur',+this.value)">`)}
-        ${fl('Trạng thái buổi học', sl('status', ST, l.status, 0, 'setR'))}
-        ${fl('Thực dạy (phút, chấm công)', `<input type="number" min="0" placeholder="${l.dur}" value="${l.act}" oninput="set('act',this.value===''?'':+this.value)">`)}
-      </div>
-      ${fl('Chủ đề buổi học', `<input value="${e(l.topic)}" oninput="set('topic',this.value)">`)}
-    </div>
-    <div class="tabs">${T.map(([k, n]) => `<button class="${tab == k ? 'p' : ''}" onclick="tab='${k}';R()">${n}</button>`).join('')}</div>` + b;
-}
-
-function fin() {
-  const l = cl(), m = [];
-  const ok = () => { l.status = 'Đã hoàn thành'; ask = 0; persist(); R(); toast('Đã đánh dấu hoàn thành buổi học!'); };
-  if (l.att == 'Chưa điểm danh') m.push('điểm danh');
-  if (!l.un) m.push('mức độ hiểu bài');
-  if (!l.hw.trim()) m.push('bài tập về nhà');
-  if (!l.nxt.trim()) m.push('nội dung buổi sau');
-  if (m.length) {
-    ask = { m: 'Còn thiếu: ' + m.join(', ') + '. Bạn vẫn muốn hoàn tất buổi học?', f: ok };
-    R();
-  } else ok();
-}
-
-function del() {
-  const l = cl();
-  ask = {
-    m: 'Xóa vĩnh viễn buổi học này cùng toàn bộ nội dung đã nhập?',
-    f: () => { S.lessons = S.lessons.filter(x => x != l); persist(); go('sched'); toast('Đã xóa buổi học.'); }
-  };
-  R();
-  window.scrollTo(0, 0);
-}
-
-// 5. CHẤM CÔNG
-let tm = today().slice(0, 7);
-const mins = l => {
-  if (l.act !== '' && l.act != null) return +l.act;
-  if (l.start && l.end) {
-    const [a, b] = l.start.split(':'), [c, d] = l.end.split(':');
-    const m = (+c * 60 + +d) - (+a * 60 + +b);
-    if (m > 0) return m;
-  }
-  return +l.dur || 0;
-};
-const taught = l => l.status == 'Đã hoàn thành' || l.att == 'Có mặt' || l.att == 'Đi muộn';
-const hm = m => Math.floor(m / 60) + ' giờ ' + pad(m % 60) + ' phút';
-
-function timeV() {
-  const L = sorted().filter(l => l.date.slice(0, 7) == tm && l.status != 'Đã hủy');
-  const T = L.filter(taught);
-  const tot = T.reduce((s, l) => s + mins(l), 0);
-  const bs = {};
-  T.forEach(l => bs[l.subject] = (bs[l.subject] || 0) + mins(l));
-
-  return `
-    <h2>Chấm công & Thống kê giờ dạy</h2>
-    <div class="card row">
-      <label style="margin:0">Chọn tháng:</label>
-      <input type="month" style="width:170px" value="${tm}" onchange="tm=this.value||tm;R()">
-      <button onclick="csvT()">Xuất bảng công CSV</button>
-    </div>
-    <div class="g">
-      <div class="card k"><b>${T.length}</b>Số buổi đã dạy</div>
-      <div class="card k"><b>${hm(tot)}</b>Tổng thời gian dạy</div>
-      <div class="card k"><b>${L.length - T.length}</b>Buổi chưa dạy / chưa xác nhận</div>
-    </div>
-    <div class="card">
-      <h3>Phân bổ thời gian theo môn</h3>
-      ${Object.entries(bs).map(([s, m]) => `<div style="margin:4px 0"><span class="tag ${SUB_CLS[s] || ''}">${e(s)}</span> <b>${hm(m)}</b></div>`).join('') || '<div class="m">Chưa có buổi nào được tính công trong tháng này.</div>'}
-    </div>
-    <div class="card tbl">
-      <table>
-        <tr><th>Buổi</th><th>Ngày</th><th>Môn</th><th>Dự kiến</th><th>Thực tế</th><th>Tính công</th></tr>
-        ${L.map(l => `<tr onclick="open_('${l.id}')" style="cursor:pointer"><td>${pad(no(l))}</td><td>${wd(l.date)}, ${fd(l.date)}</td><td>${e(l.subject)}</td><td>${l.dur} phút</td><td>${taught(l) ? mins(l) + ' phút' : '—'}</td><td>${taught(l) ? '<span class="tag ok">Có</span>' : '<span class="tag">Chưa</span>'}</td></tr>`).join('')}
-      </table>
-    </div>`;
-}
-
-function csvT() {
-  const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
-  const L = sorted().filter(l => l.date.slice(0, 7) == tm && taught(l));
-  sv(`bang-cham-cong-${tm}.csv`, '\ufeff' + [
-    ['Buổi', 'Ngày', 'Môn', 'Chủ đề', 'Số phút'],
-    ...L.map(l => [pad(no(l)), l.date, l.subject, l.topic, mins(l)]),
-    ['', '', '', 'Tổng cộng', L.reduce((s, l) => s + mins(l), 0)]
-  ].map(r => r.map(q).join(',')).join('\n'));
-}
-
-// 6. ĐỒNG BỘ & SAO LƯU
-function dataV() {
-  const mainUrl = location.href.split('?')[0].split('#')[0];
-  return `
-    <h2>Đồng bộ & Sao lưu dữ liệu</h2>
-    <div class="card hero">
-      <h3>1. Trạng thái đồng bộ Cloud</h3>
-      <p class="m">Mọi chỉnh sửa đều tự động lưu lên <b>${e(fbUrl)}</b>. Mở trực tiếp đường dẫn <b>${e(mainUrl)}</b> trên bất kỳ thiết bị nào để xem và cập nhật chung.</p>
-      <div class="row">
-        <button class="p" onclick="pushCloud();toast('Đã đẩy dữ liệu mới nhất lên Cloud!')">Đồng bộ ngay lên Cloud</button>
-        <button onclick="navigator.clipboard?.writeText('${e(mainUrl)}');toast('Đã sao chép địa chỉ trang web!')">Sao chép link trang web</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>2. Sao lưu & Khôi phục dữ liệu dự phòng</h3>
-      <p class="m">Nên tải file sao lưu JSON định kỳ để lưu trữ an toàn trên máy tính hoặc Google Drive.</p>
-      <div class="row">
-        <button class="p" onclick="bk()">Tải bản sao lưu (.json)</button>
-        <button onclick="csv()">Xuất danh sách buổi học (.csv)</button>
-      </div>
-      <label>Khôi phục dữ liệu từ file sao lưu (.json)</label>
-      <input type="file" accept=".json" onchange="rs(this.files[0])">
-    </div>`;
-}
-
-// Download & Backup Helpers
-async function sv(n, b) {
-  try {
-    const u = URL.createObjectURL(b instanceof Blob ? b : new Blob([b]));
-    const k = document.createElement('a');
-    k.href = u;
-    k.download = n;
-    document.body.appendChild(k);
-    k.click();
-    k.remove();
-    setTimeout(() => URL.revokeObjectURL(u), 4000);
-    return 1;
-  } catch (x) {
-    toast('Không tải được file trên trình duyệt này.');
-  }
-}
-
-const bk = () => sv('so-tay-gia-su-em-nam-' + today() + '.json', JSON.stringify(S, null, 2));
-
-function csv() {
-  const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
-  const h = ['Buổi', 'Ngày', 'Môn', 'Chủ đề', 'Trạng thái', 'Điểm danh', 'Hiểu bài', 'Tập trung', 'Tham gia'];
-  sv('danh-sach-buoi-hoc-em-nam.csv', '\ufeff' + [
-    h,
-    ...sorted().map(l => [pad(no(l)), l.date, l.subject, l.topic, l.status, l.att, l.un, l.fo, l.pa])
-  ].map(r => r.map(q).join(',')).join('\n'));
-}
-
-function rs(f) {
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const d = JSON.parse(r.result);
-      if (!Array.isArray(d.lessons)) throw 0;
-      ask = {
-        m: 'Khôi phục sẽ ghi đè toàn bộ dữ liệu hiện tại. Bạn chắc chắn muốn tiếp tục?',
-        f: () => {
-          S = normalizeState(d);
-          mig();
-          $('#sn').value = S.student.name || '';
-          ask = 0;
-          persist();
-          go('dash');
-          toast('Đã khôi phục dữ liệu thành công!');
-        }
-      };
-      R();
-    } catch (x) { toast('File sao lưu không đúng định dạng.'); }
-  };
-  r.readAsText(f);
-}
-
-// File Attachments (IndexedDB)
-const fdb = () => new Promise((r, j) => {
-  const q = indexedDB.open('tutortrack_emnam_v1', 2);
-  q.onsuccess = () => r(q.result);
-  q.onerror = () => j(q.error);
-});
-const fop = async (m, f) => {
-  const d = await fdb();
-  return new Promise((r, j) => {
-    const q = f(d.transaction('f', m).objectStore('f'));
-    q.onsuccess = () => r(q.result);
-    q.onerror = () => j(q.error);
-  });
-};
-async function up(part, files) {
-  const l = cl();
-  for (const f of files) {
-    const id = 'F' + Date.now() + Math.random().toString(36).slice(2, 6);
-    try {
-      await fop('readwrite', s => s.put(f, id));
-      l.files.push({ id, part, name: f.name, size: f.size });
-    } catch (x) { toast('Không lưu được tệp ' + f.name); }
-  }
-  persist();
-  R();
-}
-async function dlF(id) {
-  const m = cl().files.find(x => x.id == id);
-  try {
-    const b = await fop('readonly', s => s.get(id));
-    if (b) await sv(m.name, b);
-  } catch (x) { toast('Không đọc được tệp đính kèm.'); }
-}
-function delF(id) {
-  const l = cl(), m = l.files.find(x => x.id == id);
-  ask = {
-    m: 'Xóa tệp đính kèm ' + m.name + '?',
-    f: () => {
-      l.files = l.files.filter(x => x.id != id);
-      fop('readwrite', s => s.delete(id)).catch(() => 0);
-      ask = 0;
-      persist();
-      R();
-    }
-  };
-  R();
-}
-const fup = part => {
-  const l = cl();
-  return `
-    <div class="card">
-      <b>Tệp đính kèm riêng cho mục này (lưu trên máy)</b>
-      ${l.files.filter(f => f.part == part).map(f => `<div class="row" style="margin-top:6px"><span>${e(f.name)} <span class="m">(${Math.round(f.size / 1024)} KB)</span></span><button class="sm" onclick="dlF('${f.id}')">Tải về</button><button class="danger sm" onclick="delF('${f.id}')">Xóa</button></div>`).join('') || '<div class="m" style="margin-top:4px">Chưa có tệp đính kèm nào.</div>'}
-      <label>Thêm tệp mới (ảnh chụp bài làm, file đề PDF/Word...)</label>
-      <input type="file" multiple onchange="up('${part}',[...this.files])">
-    </div>`;
-};
-
-// Word Document Export (.docx)
-const Ln = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean);
-const BK = s => s == 'Tiếng Anh' ? 'Global Success 5' : s == 'Chẩn đoán' ? 'Đánh giá đầu vào Lớp 5' : 'Kết nối tri thức với cuộc sống — Lớp 5';
-const P = (t, o = {}) => new docx.Paragraph({
-  heading: o.h, keepNext: !!(o.h || o.keep),
-  spacing: { before: o.b || 0, after: o.a ?? 100, line: 300 },
-  children: [new docx.TextRun({ text: t, font: 'Arial', bold: !!o.bold, size: o.s || 25 })]
-});
-const H = t => P(t, { h: docx.HeadingLevel.HEADING_2, bold: 1, s: 28, b: 200 });
-const TT = (t, o) => P(t, { bold: 1, s: 34, a: 160, ...o });
-const TB = (rows, w, hd) => new docx.Table({
-  width: { size: 9638, type: docx.WidthType.DXA }, columnWidths: w,
-  rows: rows.map((r, i) => new docx.TableRow({
-    cantSplit: true, tableHeader: !!hd && i == 0,
-    children: r.map((c, j) => new docx.TableCell({
-      width: { size: w[j], type: docx.WidthType.DXA },
-      margins: { top: 60, bottom: 60, left: 100, right: 100 },
-      shading: hd && i == 0 ? { type: docx.ShadingType.CLEAR, color: 'auto', fill: 'E8EEFC' } : undefined,
-      children: [P(String(c || ''), { bold: hd && i == 0, a: 0 })]
-    }))
-  }))
-});
-const QS = a => a.flatMap((x, i) => [
-  P(`Câu ${i + 1}. ${x}`, { s: 28, bold: 1, b: 160, keep: 1 }),
-  ...Array.from({ length: 3 }, () => P('_'.repeat(58), { s: 26, a: 120 }))
-]);
-
-function mk(l, k) {
-  const n = Ln, nm = S.student.name || '.'.repeat(30), sub = `Môn: ${l.subject}     Chủ đề: ${l.topic}`;
-  let t, c;
-  if (k == 'plan') {
-    if (!n(l.obj).length || !l.plan.length) return;
-    t = 'Giáo án gia sư';
-    c = [
-      TT('GIÁO ÁN DẠY KÈM 1-1: ' + l.topic),
-      TB([
-        ['Môn học', l.subject],
-        ['Chương trình', BK(l.subject)],
-        ['Ngày dạy', `${wd(l.date)}, ${fd(l.date)} lúc ${l.time}`],
-        ['Thời lượng', l.dur + ' phút']
-      ], [2400, 7238]),
-      ...(n(l.src).length ? [H('0. Nguồn tài liệu & Chương trình'), ...n(l.src).map(x => P(x))] : []),
-      H('1. Mục tiêu buổi học'), ...n(l.obj).map(x => P('• ' + x)),
-      H('2. Tiến trình dạy chi tiết'),
-      TB([['Thời gian', 'Hoạt động', 'Gia sư làm gì', 'Học sinh làm gì'], ...l.plan.map(r => [r.t, r.a, r.te, r.st])], [1300, 2300, 3300, 2738], 1)
-    ];
-    if (n(l.ws).length) c.push(H('3. Bài tập luyện tập trên lớp'), ...n(l.ws).map((x, i) => P(`Câu ${i + 1}. ${x}`)));
-    if (n(l.key).length) c.push(H('4. Đáp án & Hướng dẫn giải chi tiết'), ...n(l.key).map(x => P(x)));
-    if (n(l.hw).length) c.push(H('5. Bài tập về nhà'), ...n(l.hw).map(x => P('• ' + x)));
-    if (n(l.tn).length) c.push(H('6. Ghi chú giảng dạy'), ...n(l.tn).map(x => P(x)));
-  } else if (k == 'ws') {
-    if (!n(l.ws).length) return;
-    t = 'Phiếu bài tập trên lớp';
-    c = [
-      TT('PHIẾU BÀI TẬP TRÊN LỚP', { s: 36 }), P(sub, { s: 28 }),
-      P(`Họ và tên học sinh: ${nm}     Ngày học: ${fd(l.date)}`, { s: 28, a: 160 }),
-      P('Hướng dẫn: Con đọc kỹ từng câu và trình bày cẩn thận nhé!', { s: 26, a: 200 }),
-      ...QS(n(l.ws))
-    ];
-  } else if (k == 'hw') {
-    if (!n(l.hw).length) return;
-    t = 'Bài tập về nhà';
-    c = [
-      TT('BÀI TẬP VỀ NHÀ', { s: 36 }), P(sub, { s: 28 }),
-      P(`Họ và tên học sinh: ${nm}     Hạn nộp: Buổi học kế tiếp`, { s: 28, a: 160 }),
-      P('Thời gian làm bài dự kiến: 15–20 phút. Con tự làm rồi đưa gia sư kiểm tra nhé!', { s: 26, a: 200 }),
-      ...QS(n(l.hw))
-    ];
-  } else {
-    if (!n(l.key).length) return;
-    t = 'Đáp án';
-    c = [TT('ĐÁP ÁN & HƯỚNG DẪN GIẢI CHI TIẾT: ' + l.topic), ...n(l.key).map(x => P(x))];
-  }
-  return new docx.Document({
-    sections: [{
-      properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } },
-      headers: { default: new docx.Header({ children: [P(`${t} • Buổi ${pad(no(l))} • ${fd(l.date)}`, { s: 18 })] }) },
-      footers: { default: new docx.Footer({ children: [new docx.Paragraph({ alignment: docx.AlignmentType.CENTER, children: [new docx.TextRun({ children: ['Trang ', docx.PageNumber.CURRENT], size: 18, font: 'Arial' })] })] }) },
-      children: c
-    }]
-  });
-}
-
-const fname = (l, k) => `${l.date}_Buoi-${pad(no(l))}_${SUB_SLUG[l.subject]}_${SUF[k]}.${k == 'zip' ? 'zip' : 'docx'}`;
-
-async function out(l, k, q) {
-  if (!window.docx) {
-    toast('Chưa tải được thư viện xuất file Word. Vui lòng kiểm tra kết nối mạng.');
-    return;
-  }
-  const d = mk(l, k);
-  if (!d) { if (!q) toast(NEED[k]); return; }
-  return { n: fname(l, k), b: await docx.Packer.toBlob(d) };
-}
-
-async function dl(id, k) {
-  const l = S.lessons.find(x => x.id == id), f = await out(l, k);
-  if (f && await sv(f.n, f.b)) {
-    l.gen[k] = Date.now();
-    persist();
-    R();
-  }
-}
-
-async function zipAll(id) {
-  if (!window.JSZip) {
-    toast('Chưa tải được thư viện nén ZIP. Vui lòng kiểm tra mạng.');
-    return;
-  }
-  const l = S.lessons.find(x => x.id == id), z = new JSZip(), ok = [];
-  for (const k of Object.keys(DN)) {
-    const f = await out(l, k, k == 'key');
-    if (f) { z.file(f.n, f.b); ok.push(k); }
-  }
-  if (!ok.length) return;
-  if (await sv(fname(l, 'zip'), await z.generateAsync({ type: 'blob' }))) {
-    ok.forEach(k => l.gen[k] = Date.now());
-    persist();
-    R();
-  }
-}
-
-// Khởi động ứng dụng
-(async function initApp() {
-  try {
-    let lsData = null;
-    try {
-      const rawLs = localStorage.getItem('tutortrack_emnam_ls');
-      if (rawLs) lsData = JSON.parse(rawLs);
-    } catch (err) {}
-
-    S = normalizeState(lsData || seed());
-    const upgradedLs = mig();
-    if (upgradedLs) wrLocal();
-    $('#sn').value = S.student.name || '';
-    R();
-
-    const r = await rd();
-    canSave = !!r.ok;
-    if (r.v && Array.isArray(r.v.lessons)) {
-      const idbState = normalizeState(r.v);
-      mig(idbState);
-      if ((idbState.settings?.updatedAt || 0) >= (S.settings?.updatedAt || 0)) {
-        S = idbState;
-        $('#sn').value = S.student.name || '';
-        R();
-      }
-    } else if (canSave) {
-      wrLocal();
-    }
-
-    await pullCloud(true);
-    clearInterval(cloudTimer);
-    cloudTimer = setInterval(() => {
-      const tag = document.activeElement?.tagName;
-      if (!document.hidden && !isDirty && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
-        pullCloud(true);
-      }
-    }, 8000);
-  } catch (fatal) {
-    S = normalizeState(seed());
-    mig();
-    R();
-  }
-})();
-</script>
-</body>
-</html>
+        <div class="card exam-card" style="margin-bottom
