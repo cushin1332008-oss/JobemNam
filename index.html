@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sổ Tay Gia Sư – Ôn Thi Cuối Kì 1 Lớp 5 (Em Nam)</title>
+  <title>Sổ Tay Gia Sư – Ôn Thi Cuối Kì 1 Lớp 5</title>
   <!-- Thư viện docx để xuất file .docx chuẩn mở trên Word / WPS Office -->
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js" onerror="this.onerror=null;var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';document.head.appendChild(x)"></script>
   <style>
@@ -665,6 +665,12 @@
       .print-sheet { break-after: page; page-break-after: always; }
       .print-sheet:last-child { break-after: auto; page-break-after: auto; }
     }
+    .student-blank { display: inline-block; min-width: 210px; border-bottom: 1px dotted #111; line-height: 1.15; padding: 0 4px; }
+    .roadmap { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .rm-step { flex: 1 1 170px; background: #fff; border: 1px solid #d1d5db; border-left: 4px solid #2563eb; border-radius: 10px; padding: 8px 10px; font: 12.5px/1.35 -apple-system, "Segoe UI", Arial, sans-serif; }
+    .rm-step b { display: block; color: #1d4ed8; font-size: 13px; }
+    .rm-exam { border-left-color: #dc2626; background: #fef2f2; }
+    .rm-exam b { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -674,7 +680,7 @@
       <div class="topbar-inner">
         <div>
           <div class="brand-title">📘 SỔ TAY GIA SƯ – ÔN THI CUỐI KÌ 1 LỚP 5 (v2)</div>
-          <div class="brand-sub">Học sinh: <strong id="topStudent">Em Nam</strong> • Bộ sách: <strong>Kết nối tri thức & Global Success</strong> • Lộ trình 4 buổi trọng tâm</div>
+          <div class="brand-sub">Học sinh: <strong id="topStudent">(học sinh tự ghi)</strong> • Bộ sách: <strong>Kết nối tri thức & Global Success</strong> • Lộ trình 4 buổi ÔN TẬP • Thi cuối kì 1: 18/12/2026</div>
         </div>
         <div class="countdown-pill">🎯 Thi Cuối Kì 1: Thứ Sáu, 18/12/2026</div>
       </div>
@@ -682,6 +688,13 @@
 
     <main class="container">
       <!-- CHỌN 4 BUỔI -->
+      <section class="roadmap no-print" aria-label="Lộ trình ôn tập">
+        <div class="rm-step"><b>09/12 (T4)</b><span>Ôn Toán 1: Phân số • Số thập phân • Đơn vị đo</span></div>
+        <div class="rm-step"><b>11/12 (T6)</b><span>Ôn Tiếng Việt: Đọc hiểu • LTVC • Tả phong cảnh</span></div>
+        <div class="rm-step"><b>14/12 (T2)</b><span>Ôn Tiếng Anh: Global Success Unit 1–10</span></div>
+        <div class="rm-step"><b>16/12 (T4)</b><span>Ôn Toán 2: Hình học + Tổng duyệt 3 môn</span></div>
+        <div class="rm-step rm-exam"><b>18/12 (T6)</b><span>THI CUỐI KÌ 1</span></div>
+      </section>
       <section class="session-grid no-print" id="sessionGrid"></section>
 
       <!-- THANH CÔNG CỤ -->
@@ -695,7 +708,7 @@
         <div class="action-group">
           <label class="control-inline" title="Đổi tên học sinh trên phiếu">
             HS:
-            <input type="text" id="studentNameInput" value="Em Nam" style="width: 82px;" oninput="handleStudentNameChange()" />
+            <input type="text" id="studentNameInput" value="" placeholder="Để trống" style="width: 110px;" oninput="handleStudentNameChange()" />
           </label>
           <label class="control-inline" title="Cỡ chữ khi in ra giấy A4">
             Cỡ chữ:
@@ -754,9 +767,9 @@
         code: "Buổi 01",
         date: "09/12/2026",
         dayName: "Thứ Tư, 09/12/2026",
-        subject: "Toán 5 (Phần 1)",
-        shortTitle: "Toán: Số thập phân & Đổi đơn vị",
-        topic: "4 phép tính số thập phân & Đổi đơn vị đo cơ bản (Học kì 1)",
+        subject: "Ôn tập Toán 5 (Phần 1)",
+        shortTitle: "Ôn Toán: Phân số – Số thập phân – Đơn vị đo",
+        topic: "Ôn HK1 (Chủ đề 1–4): Phân số, hỗn số, số thập phân, 4 phép tính, làm tròn & đổi đơn vị (ha, km²)",
         deadline: "Buổi học kế tiếp (11/12/2026)",
         duration: "120 phút",
         inClassNote: "Con đọc kỹ Phần I và Phần II trước khi làm bài. Làm xong từng bài đưa thầy/cô chấm ngay nhé!",
@@ -766,7 +779,8 @@
           "<strong>2. Nhân hai số thập phân:</strong> Đặt tính nhân như số tự nhiên. Đếm xem phần thập phân của <strong>cả hai thừa số</strong> có bao nhiêu chữ số thì dùng dấu phẩy tách ở tích ra bấy nhiêu chữ số từ phải sang trái.",
           "<strong>3. Chia cho số thập phân:</strong> Đếm xem phần thập phân của <strong>số chia</strong> có bao nhiêu chữ số thì dịch dấu phẩy của <strong>số bị chia</strong> sang phải bấy nhiêu chữ số, rồi bỏ dấu phẩy ở số chia và chia bình thường.",
           "<strong>4. Tính nhẩm nhanh:</strong> Nhân với 10; 100; 1000 &rarr; dịch dấu phẩy sang <strong>phải</strong> 1; 2; 3 chữ số. Chia cho 10; 100 (hoặc nhân 0,1; 0,01) &rarr; dịch dấu phẩy sang <strong>trái</strong> 1; 2 chữ số.",
-          "<strong>5. Mốc đổi đơn vị hay thi:</strong> 1 km = 1000 m &nbsp;|&nbsp; 1 tấn = 1000 kg &nbsp;|&nbsp; 1 ha = 10 000 m<sup>2</sup> &nbsp;|&nbsp; 1 km<sup>2</sup> = 100 ha."
+          "<strong>5. Mốc đổi đơn vị hay thi:</strong> 1 km = 1000 m &nbsp;|&nbsp; 1 tấn = 1000 kg &nbsp;|&nbsp; 1 ha = 10 000 m<sup>2</sup> &nbsp;|&nbsp; 1 km<sup>2</sup> = 100 ha.",
+          "<strong>Phân số thập phân & Làm tròn:</strong> Phân số thập phân là phân số có mẫu số 10; 100; 1000;… Khi làm tròn số thập phân, xét chữ số ngay sau hàng cần làm tròn: nhỏ hơn 5 thì giữ nguyên, từ 5 trở lên thì cộng thêm 1."
         ],
         part2Examples: [
           {
@@ -850,6 +864,15 @@
           {
             stem: "<strong>Bài 7.</strong> Một cửa hàng buổi sáng bán được 35,5 kg gạo, buổi chiều bán được nhiều hơn buổi sáng 6,8 kg gạo. Hỏi cả hai buổi cửa hàng đó bán được bao nhiêu ki-lô-gam gạo?",
             lines: 4
+          },
+          {
+            stem: "<strong>Bài 8. [Làm tròn]</strong> Làm tròn các số thập phân sau:",
+            subs: ["a) 12,34 đến hàng phần mười: ........", "b) 5,76 đến hàng phần mười: ........", "c) 8,49 đến số tự nhiên: ........", "d) 19,5 đến số tự nhiên: ........"],
+            lines: 0
+          },
+          {
+            stem: "<strong>Bài 9. [Phân số thập phân]</strong> Viết thành phân số thập phân (mẫu số là 10; 100 hoặc 1000): &nbsp; [[frac:3/5]] &nbsp; ; &nbsp; [[frac:7/25]] &nbsp; ; &nbsp; [[frac:9/20]]",
+            lines: 2
           }
         ],
         homeworkQuestions: [
@@ -880,6 +903,10 @@
           {
             stem: "<strong>Câu 4. [Toán]</strong> Mẹ đi chợ mua 2,5 kg cam, mỗi ki-lô-gam cam giá 24 000 đồng. Mẹ đưa cho cô bán hàng tờ tiền 100 000 đồng. Hỏi cô bán hàng phải trả lại mẹ bao nhiêu tiền?",
             lines: 4
+          },
+          {
+            stem: "<strong>Câu 5. [Toán – Làm tròn]</strong> Làm tròn 7,462 đến hàng phần trăm; làm tròn 15,5 đến số tự nhiên.",
+            lines: 2
           }
         ],
         tutorGuide: {
@@ -887,7 +914,7 @@
             "0–15p: Kiểm tra vở & khảo sát nhanh phép cộng số thập phân, rút gọn phân số để bắt bệnh lỗi đặt tính.",
             "15–35p: Cho học sinh tự đọc Phần I, giảng trực tiếp 3 Ví dụ ở Phần II (nhấn mạnh quy tắc thẳng dấu phẩy).",
             "35–100p: Học sinh làm từng bài ở Phần III. Cứ xong 1 bài (hoặc 2 câu đặt tính) gia sư chấm và sửa ngay tại chỗ.",
-            "100–120p: Chốt lại 4 quy tắc cốt lõi, giao 4 câu Bài tập về nhà và dặn lịch Buổi 02 (Tiếng Việt)."
+            "100–120p: Chốt lại 4 quy tắc cốt lõi, giao 5 câu Bài tập về nhà và dặn lịch Buổi 02 (Tiếng Việt)."
           ],
           answers: [
             "<strong>Bài 1 (Trên lớp):</strong> [[frac:16/20]] = [[frac:4/5]]; &nbsp; [[frac:15/25]] = [[frac:3/5]]; &nbsp; [[frac:24/36]] = [[frac:2/3]].",
@@ -900,7 +927,10 @@
             "<strong>Câu 1 (BTVN):</strong> [[frac:28/42]] = [[frac:2/3]]; &nbsp; [[frac:3/5]] + [[frac:1/10]] = [[frac:6/10]] + [[frac:1/10]] = [[frac:7/10]]; &nbsp; 25,6 + 18,75 = 44,35.",
             "<strong>Câu 2 (BTVN):</strong> a) 36,25 &nbsp;|&nbsp; b) 36,12 &nbsp;|&nbsp; c) 16,2 &nbsp;|&nbsp; d) 3,6.",
             "<strong>Câu 3 (BTVN):</strong> a) 8,15 km &nbsp;|&nbsp; b) 4,085 kg &nbsp;|&nbsp; c) 70 000 m<sup>2</sup> &nbsp;|&nbsp; d) 320 ha.",
-            "<strong>Câu 4 (BTVN):</strong> Tiền mua cam: 24 000 × 2,5 = 60 000 (đồng). Tiền trả lại: 100 000 − 60 000 = <strong>40 000 (đồng)</strong>."
+            "<strong>Câu 4 (BTVN):</strong> Tiền mua cam: 24 000 × 2,5 = 60 000 (đồng). Tiền trả lại: 100 000 − 60 000 = <strong>40 000 (đồng)</strong>.",
+            "<strong>Bài 8 (Trên lớp):</strong> a) 12,3 &nbsp;|&nbsp; b) 5,8 &nbsp;|&nbsp; c) 8 &nbsp;|&nbsp; d) 20.",
+            "<strong>Bài 9 (Trên lớp):</strong> [[frac:3/5]] = [[frac:6/10]]; &nbsp; [[frac:7/25]] = [[frac:28/100]]; &nbsp; [[frac:9/20]] = [[frac:45/100]].",
+            "<strong>Câu 5 (BTVN):</strong> 7,462 ≈ 7,46 (chữ số sau là 2 &lt; 5 nên giữ nguyên); 15,5 ≈ 16 (chữ số sau là 5 nên cộng thêm 1)."
           ]
         }
       },
@@ -909,9 +939,9 @@
         code: "Buổi 02",
         date: "11/12/2026",
         dayName: "Thứ Sáu, 11/12/2026",
-        subject: "Tiếng Việt 5 (Học kì 1)",
-        shortTitle: "Tiếng Việt: Đọc hiểu, LTVC & Tả cảnh",
-        topic: "Kỹ năng Đọc hiểu, Đại từ – Kết từ – Từ đồng nghĩa & Khung bài văn Tả phong cảnh",
+        subject: "Ôn tập Tiếng Việt 5 (Học kì 1)",
+        shortTitle: "Ôn Tiếng Việt: Đọc hiểu, LTVC & Tả phong cảnh",
+        topic: "Ôn HK1: Đọc hiểu • Đại từ • Từ đồng nghĩa • Từ đa nghĩa • Dấu gạch ngang • Điệp từ, điệp ngữ • Kết từ • Tả phong cảnh",
         deadline: "Buổi học kế tiếp (14/12/2026)",
         duration: "120 phút",
         inClassNote: "Con đọc kỹ mẹo tìm ý trong đoạn văn ở Phần I và khung dàn ý mẫu ở Phần II trước khi làm bài nhé!",
@@ -921,7 +951,8 @@
           "<strong>2. Đại từ:</strong> Là từ dùng để xưng hô (<em>tôi, tớ, chúng ta, nó, họ...</em>) hoặc dùng để thay thế cho danh từ, động từ, tính từ đã nhắc trước đó để khỏi lặp từ (<em>ấy, đó, thế, vậy, cô ấy...</em>).",
           "<strong>3. Kết từ:</strong> Là từ dùng để nối các từ ngữ hoặc các câu lại với nhau: <em>và, với, hay, hoặc, nhưng, mà, vì... nên..., tuy... nhưng..., nếu... thì...</em>",
           "<strong>4. Từ đồng nghĩa & Từ đa nghĩa:</strong> <strong>Từ đồng nghĩa</strong> là các từ khác chữ viết nhưng nghĩa giống hoặc gần giống nhau (VD: <em>siêng năng – chăm chỉ</em>). <strong>Từ đa nghĩa</strong> là một từ có 1 nghĩa gốc và nhiều nghĩa chuyển liên quan nhau (VD: <em>chân người</em> [nghĩa gốc] &ndash; <em>chân bàn, chân núi</em> [nghĩa chuyển]).",
-          "<strong>5. Biện pháp điệp từ, điệp ngữ:</strong> Lặp lại một từ hoặc cụm từ nhiều lần để nhấn mạnh cảm xúc, làm câu văn nhịp nhàng hơn."
+          "<strong>5. Biện pháp điệp từ, điệp ngữ:</strong> Lặp lại một từ hoặc cụm từ nhiều lần để nhấn mạnh cảm xúc, làm câu văn nhịp nhàng hơn.",
+          "<strong>6. Dấu gạch ngang:</strong> (1) đánh dấu lời nói trực tiếp của nhân vật; (2) đánh dấu phần chú thích, giải thích; (3) đánh dấu các ý liệt kê; (4) nối các từ ngữ trong một liên danh (<em>Hà Nội – Hải Phòng</em>)."
         ],
         part2Examples: [
           {
@@ -989,6 +1020,22 @@
           {
             stem: "<strong>Bài 5. [Tập làm văn]</strong> Lập dàn ý ngắn gọn cho đề bài: <em>Tả một cảnh đẹp ở địa phương em (công viên, con đường đến trường, hoặc dòng sông) vào buổi sáng</em>:<br>• Mở bài (2 câu): Giới thiệu cảnh gì, ở đâu, vào lúc nào.<br>• Thân bài (5–6 câu): Tả bao quát (không khí, màu sắc) &rarr; Tả chi tiết 2–3 cảnh vật nổi bật (cây cối, mặt đường/mặt nước, hoạt động của con người).<br>• Kết bài (2 câu): Tình cảm của em với cảnh đẹp đó.",
             lines: 7
+          },
+          {
+            stem: "<strong>Bài 6. [LTVC – Dấu gạch ngang]</strong> Dấu gạch ngang trong câu <em>Bà hỏi: – Cháu đã làm bài xong chưa?</em> có tác dụng gì? Khoanh tròn đáp án đúng:",
+            mcq: ["A. Đánh dấu lời nói trực tiếp của nhân vật", "B. Đánh dấu phần chú thích, giải thích", "C. Đánh dấu các ý liệt kê", "D. Nối các từ ngữ trong liên danh"],
+            mcqSingleCol: true,
+            lines: 0
+          },
+          {
+            stem: "<strong>Bài 7. [LTVC – Điệp từ, điệp ngữ]</strong> Tìm điệp từ trong câu và nêu tác dụng: <em>Em yêu con đường đến trường, yêu hàng phượng đỏ ven sân và yêu cả tiếng trống giòn giã mỗi sáng.</em>",
+            lines: 3
+          },
+          {
+            stem: "<strong>Bài 8. [LTVC – Từ đa nghĩa]</strong> Từ <strong>chạy</strong> trong câu nào được dùng theo nghĩa gốc? Khoanh tròn đáp án đúng:",
+            mcq: ["A. Chú ngựa chạy qua cánh đồng.", "B. Chiếc đồng hồ chạy chậm năm phút.", "C. Máy tính chạy rất mượt.", "D. Bác ấy chạy tiền để sửa nhà."],
+            mcqSingleCol: true,
+            lines: 0
           }
         ],
         homeworkQuestions: [
@@ -1010,6 +1057,10 @@
           {
             stem: "<strong>Câu 3. [Tiếng Việt]</strong> Dựa vào dàn ý đã lập ở Bài 5 trên lớp, em hãy viết hoàn chỉnh bài văn ngắn (khoảng 12–15 câu) tả cảnh đẹp nơi em ở vào buổi sáng.",
             lines: 8
+          },
+          {
+            stem: "<strong>Câu 4. [Tiếng Việt – Điệp từ & Dấu gạch ngang]</strong><br>a) Tìm điệp từ trong câu: <em>Nhớ sao lớp học ngày xưa, nhớ cô giáo cũ, nhớ cả hàng cây ngoài sân.</em><br>b) Dấu gạch ngang trong câu <em>Tây Nguyên – nơi có cồng chiêng – là quê hương của em</em> dùng để làm gì?",
+            lines: 3
           }
         ],
         tutorGuide: {
@@ -1027,7 +1078,11 @@
             "<strong>Bài 5 (Trên lớp):</strong> Gợi ý chấm: Mở bài nêu đúng cảnh – nơi chốn – thời gian; Thân bài tả bao quát rồi 2–3 chi tiết (màu sắc, âm thanh, hoạt động); Kết bài nêu tình cảm. Mỗi ý viết thành câu hoàn chỉnh.",
             "<strong>Câu 1 (BTVN):</strong> Không có đáp án cố định: nghe đọc trôi chảy, ngắt nghỉ đúng; xem các từ vấp học sinh ghi lại để luyện tiếp.",
             "<strong>Câu 2 (BTVN):</strong> a) và &nbsp;|&nbsp; b) nên &nbsp;|&nbsp; c) nhưng &nbsp;|&nbsp; d) Nếu.",
-            "<strong>Câu 3 (BTVN):</strong> Chấm theo dàn ý: đủ 3 phần, khoảng 12–15 câu, đúng chính tả, có ít nhất 1 hình ảnh so sánh hoặc nhân hóa."
+            "<strong>Câu 3 (BTVN):</strong> Chấm theo dàn ý: đủ 3 phần, khoảng 12–15 câu, đúng chính tả, có ít nhất 1 hình ảnh so sánh hoặc nhân hóa.",
+            "<strong>Bài 6 (Trên lớp):</strong> A (đánh dấu lời nói trực tiếp của nhân vật).",
+            "<strong>Bài 7 (Trên lớp):</strong> Điệp từ: <em>yêu</em>. Tác dụng: nhấn mạnh tình cảm gắn bó, yêu mến của bạn nhỏ với trường lớp.",
+            "<strong>Bài 8 (Trên lớp):</strong> A (chạy = di chuyển nhanh bằng chân – nghĩa gốc; các câu còn lại là nghĩa chuyển).",
+            "<strong>Câu 4 (BTVN):</strong> a) Điệp từ: <em>nhớ</em>. &nbsp;|&nbsp; b) Dấu gạch ngang đánh dấu phần chú thích, giải thích (<em>nơi có cồng chiêng</em>)."
           ]
         }
       },
@@ -1036,9 +1091,9 @@
         code: "Buổi 03",
         date: "14/12/2026",
         dayName: "Thứ Hai, 14/12/2026",
-        subject: "Tiếng Anh 5 (Unit 1–10)",
-        shortTitle: "Tiếng Anh: Từ vựng & Mẫu câu Unit 1–10",
-        topic: "Từ vựng cốt lõi & Mẫu câu trọng tâm Global Success 5 (Unit 1 – Unit 10)",
+        subject: "Ôn tập Tiếng Anh 5 (Unit 1–10)",
+        shortTitle: "Ôn Tiếng Anh: Global Success Unit 1–10",
+        topic: "Ôn HK1: từ vựng & mẫu câu từ Unit 1 (All about me) đến Unit 10 (Our school trip)",
         deadline: "Buổi học kế tiếp (16/12/2026)",
         duration: "120 phút",
         inClassNote: "Con đọc nhẩm bảng từ vựng và các mẫu câu trọng tâm ở Phần I trước khi làm bài tập nhé!",
@@ -1063,8 +1118,8 @@
             ],
             [
               "<strong>Trường học & Chỉ đường</strong><br>(Unit 6 – 8)",
-              "ground floor (tầng trệt), first/second floor (tầng 1/2), go upstairs (đi lên lầu), go past (đi qua), turn left/right (rẽ trái/phải)",
-              "• <strong>Where's the library?</strong> &rarr; It's on the second floor.<br>• <strong>Could you tell me the way to the art room?</strong> &rarr; Go upstairs and turn left."
+              "ground floor (tầng trệt), first/second floor (tầng 1/2), go upstairs (đi lên lầu), go past (đi qua), turn left/right (rẽ trái/phải); pencil case, bookcase, crayons, glue stick; under, beside, in front of",
+              "• <strong>Where's the library?</strong> &rarr; It's on the second floor.<br>• <strong>Could you tell me the way to the art room?</strong> &rarr; Go upstairs and turn left.<br>• <strong>Whose pencil case is this?</strong> &rarr; It's mine. / It's Nam's.<br>• <strong>Why do you like doing projects?</strong> &rarr; Because it's good for group work."
             ],
             [
               "<strong>Hoạt động quá khứ</strong><br>(Unit 9 – 10)",
@@ -1156,6 +1211,12 @@
             singleCol: true,
             inlineLines: 1,
             lines: 0
+          },
+          {
+            stem: "<strong>Bài 5. [Unit 7–8 – Khoanh tròn]</strong> Chọn đáp án đúng:",
+            subs: ["1. ______ pencil case is this? &nbsp;(Who / Whose / Where)", "2. Why do you like reading? – ______ it is informative. &nbsp;(But / Because / And)", "3. Where are the crayons? – They ______ on the bookcase. &nbsp;(is / am / are)"],
+            singleCol: true,
+            lines: 0
           }
         ],
         homeworkQuestions: [
@@ -1184,12 +1245,18 @@
             ],
             singleCol: true,
             lines: 0
+          },
+          {
+            stem: "<strong>Câu 4. [Unit 7–8 – Sắp xếp từ]</strong> Sắp xếp các từ thành câu hoàn chỉnh:",
+            subs: ["1. Whose / is / this / school bag / ?", "2. likes / Nam / because / playing games / it's / interesting / ."],
+            singleCol: true,
+            inlineLines: 1
           }
         ],
         tutorGuide: {
           plan: [
             "0–15p: Chấm BTVN Buổi 02 (Tiếng Việt) + Rà soát chính tả bài văn tả cảnh.",
-            "15–40p: Đọc nhẩm và kiểm tra nhanh 24 từ vựng cốt lõi ở Bảng Phần I (đọc tiếng Anh – học sinh nói nghĩa tiếng Việt).",
+            "15–40p: Đọc nhẩm và kiểm tra nhanh từ vựng cốt lõi ở Bảng Phần I (đọc tiếng Anh – học sinh nói nghĩa tiếng Việt).",
             "40–100p: Làm lần lượt Part 1 đến Part 4, giải thích mẹo nhìn từ khóa không cần dịch hết cả câu.",
             "100–120p: Luyện nói 4 câu hỏi giao tiếp cơ bản (tên, nơi ở, sở thích, nghề tương lai) đề phòng trường có thi Nói."
           ],
@@ -1200,7 +1267,9 @@
             "<strong>Part 4 (Trên lớp):</strong> 1. I live in the countryside. &nbsp;|&nbsp; 2. The library is on the first floor. &nbsp;|&nbsp; 3. Yesterday, we planted trees at school.",
             "<strong>Câu 1 (BTVN):</strong> Chấm 3 câu: đúng ngữ pháp (I live in..., I'm ... years old, I'd like to be...), viết hoa đầu câu, có dấu chấm cuối câu.",
             "<strong>Câu 2 (BTVN):</strong> 1. is &nbsp;|&nbsp; 2. on &nbsp;|&nbsp; 3. played &nbsp;|&nbsp; 4. because.",
-            "<strong>Câu 3 (BTVN):</strong> 1. False &nbsp;|&nbsp; 2. True &nbsp;|&nbsp; 3. False."
+            "<strong>Câu 3 (BTVN):</strong> 1. False &nbsp;|&nbsp; 2. True &nbsp;|&nbsp; 3. False.",
+            "<strong>Bài 5 (Trên lớp):</strong> 1. Whose &nbsp;|&nbsp; 2. Because &nbsp;|&nbsp; 3. are.",
+            "<strong>Câu 4 (BTVN):</strong> 1. Whose school bag is this? &nbsp;|&nbsp; 2. Nam likes playing games because it's interesting."
           ]
         }
       },
@@ -1209,9 +1278,9 @@
         code: "Buổi 04",
         date: "16/12/2026",
         dayName: "Thứ Tư, 16/12/2026",
-        subject: "Toán 5 (Phần 2) & Tổng rà soát",
-        shortTitle: "Toán Hình học & Đề thi thử trước giờ G",
-        topic: "Công thức diện tích Tam giác – Hình thang – Hình tròn & Tổng duyệt trước ngày thi 18/12",
+        subject: "Ôn tập Toán 5 (Phần 2) & Tổng duyệt",
+        shortTitle: "Ôn Hình học & Tổng duyệt trước giờ thi",
+        topic: "Ôn HK1 (Chủ đề 5): Tam giác – Hình thang – Hình tròn & luyện đề tổng hợp trước ngày thi 18/12",
         deadline: "Sẵn sàng thi Cuối Kì 1 (18/12/2026)",
         duration: "120 phút",
         inClassNote: "Buổi tổng duyệt cuối cùng trước ngày thi 18/12! Con học thuộc 3 công thức hình học ở Phần I rồi làm đề thử như thi thật nhé!",
@@ -1284,6 +1353,14 @@
           {
             stem: "<strong>Bài 6. [Giải toán hình tròn]</strong> Một mặt bàn hình tròn có bán kính 0,5 m. Tính chu vi và diện tích của mặt bàn hình tròn đó.",
             lines: 4
+          },
+          {
+            stem: "<strong>Bài 7. [Tổng duyệt – Hỗn số]</strong> Tính: &nbsp; [[mix:2|1/2]] + [[frac:3/4]]",
+            lines: 2
+          },
+          {
+            stem: "<strong>Bài 8. [Tổng duyệt – So sánh số thập phân]</strong> Sắp xếp các số 5,07 ; 5,7 ; 5,007 ; 5,17 theo thứ tự từ bé đến lớn.",
+            lines: 2
           }
         ],
         homeworkQuestions: [
@@ -1328,7 +1405,9 @@
             "<strong>Bài 6 (Trên lớp):</strong> Chu vi mặt bàn: 0,5 × 2 × 3,14 = <strong>3,14 (m)</strong>. &nbsp;|&nbsp; Diện tích mặt bàn: 0,5 × 0,5 × 3,14 = <strong>0,785 (m²)</strong>.",
             "<strong>Câu 1 (BTVN):</strong> S<sub>tam giác</sub> = 8 × 5 : 2 = 20 (cm²); &nbsp; S<sub>hình tròn</sub> = 2 × 2 × 3,14 = 12,56 (cm²).",
             "<strong>Câu 2 (BTVN):</strong> Cặp kết từ: <em>Vì ... nên</em>; &nbsp; Đại từ: <em>chúng em</em>.",
-            "<strong>Câu 3 (BTVN):</strong> 1. went &nbsp;|&nbsp; 2. on."
+            "<strong>Câu 3 (BTVN):</strong> 1. went &nbsp;|&nbsp; 2. on.",
+            "<strong>Bài 7 (Trên lớp):</strong> [[mix:2|1/2]] + [[frac:3/4]] = [[frac:10/4]] + [[frac:3/4]] = [[frac:13/4]] = [[mix:3|1/4]].",
+            "<strong>Bài 8 (Trên lớp):</strong> 5,007 &lt; 5,07 &lt; 5,17 &lt; 5,7."
           ]
         }
       }
@@ -1424,7 +1503,7 @@
     const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
     const customKey = (id, view) => `${STORAGE_PREFIX}sheet_${id}_${view}`;
     const $ = id => document.getElementById(id);
-    const getStudentName = () => $("studentNameInput").value.trim() || "Em Nam";
+    const getStudentName = () => $("studentNameInput").value.trim();
     const linesOn = () => $("toggleLinesChk").checked;
     const pageBreakOn = () => $("pageBreakHwChk").checked;
 
@@ -1457,7 +1536,7 @@
 
     // Dựng nội dung bên trong tờ phiếu (dùng chung cho xem, in 1 phiếu và in trọn bộ)
     function buildSheetInner(s, view, name) {
-      const who = `<span data-student>${esc(name)}</span>`;
+      const who = `<span data-student class="student-blank">${esc(name)}</span>`;
       const items = list => list.map(q => renderQuestionList([q]));
       const hd = t => `<div class="sec-header">${t}</div>`;
       // Tiêu đề phần luôn đi cùng mục đầu tiên -> không bao giờ mồ côi cuối trang
@@ -1488,8 +1567,8 @@
         </div>`);
 
       return `
-        <div class="sheet-kicker">Phiếu học tập trên lớp • ${s.code} • ${s.dayName} • Thời lượng: ${s.duration}</div>
-        <h1 class="sheet-main-title">PHIẾU HỌC TẬP TRÊN LỚP – ${s.subject.toUpperCase()}</h1>
+        <div class="sheet-kicker">Phiếu ôn tập trên lớp • ${s.code} • ${s.dayName} • Thời lượng: ${s.duration}</div>
+        <h1 class="sheet-main-title">PHIẾU ÔN TẬP TRÊN LỚP – ${s.subject.toUpperCase()}</h1>
         ${meta("Thời lượng buổi học", s.duration)}
         <div class="sheet-note">${s.inClassNote}</div>
         <section class="sec-block">${group(hd("PHẦN I. TÓM TẮT KIẾN THỨC CỐT LÕI (Học sinh đọc trước – 7 phút)"), [`<div class="theory-box">${p1}</div>`])}</section>
@@ -1501,7 +1580,7 @@
     // Đồng bộ tên học sinh vào cả bản gốc lẫn bản đã Sửa nhanh (qua thẻ [data-student])
     function applyStudent(root, name) {
       root.querySelectorAll("[data-student]").forEach(e => { e.textContent = name; });
-      const top = $("topStudent"); if (top) top.textContent = name;
+      const top = $("topStudent"); if (top) top.textContent = name || "(học sinh tự ghi)";
     }
     // Bản lưu cũ có thể còn class ngắt trang cố định -> bỏ đi, nay điều khiển bằng nút "Tách trang BTVN"
     function cleanSaved(root) { root.querySelectorAll(".page-break-before").forEach(e => e.classList.remove("page-break-before")); }
@@ -1798,15 +1877,15 @@
         add(`Bài tập về nhà • ${s.code} • ${s.date}`, { size: 21, after: 50 });
         add("BÀI TẬP VỀ NHÀ", { size: 34, bold: true, after: 90 });
         add(`Môn: ${s.subject}    |    Chủ đề: ${s.topic}`, { size: 26, bold: true, after: 50 });
-        add(`Họ và tên học sinh: ${esc(studentName)}    |    Hạn nộp: ${s.deadline}`, { size: 26, after: 70 });
+        add(`Họ và tên học sinh: ${studentName ? esc(studentName) : "………………………………………"}    |    Hạn nộp: ${s.deadline}`, { size: 26, after: 70 });
         add(s.hwNote, { size: 24, italics: true, after: 180, border: noteBorder });
         addQuestions(s.homeworkQuestions);
         checklist();
       } else {
-        add(`Phiếu học tập trên lớp • ${s.code} • ${s.dayName} • Thời lượng: ${s.duration}`, { size: 21, after: 50 });
-        add(`PHIẾU HỌC TẬP TRÊN LỚP – ${s.subject.toUpperCase()}`, { size: 32, bold: true, after: 90 });
+        add(`Phiếu ôn tập trên lớp • ${s.code} • ${s.dayName} • Thời lượng: ${s.duration}`, { size: 21, after: 50 });
+        add(`PHIẾU ÔN TẬP TRÊN LỚP – ${s.subject.toUpperCase()}`, { size: 32, bold: true, after: 90 });
         add(`Môn: ${s.subject}    |    Chủ đề: ${s.topic}`, { size: 26, bold: true, after: 50 });
-        add(`Họ và tên học sinh: ${esc(studentName)}    |    Thời lượng buổi học: ${s.duration}`, { size: 26, after: 70 });
+        add(`Họ và tên học sinh: ${studentName ? esc(studentName) : "………………………………………"}    |    Thời lượng buổi học: ${s.duration}`, { size: 26, after: 70 });
         add(s.inClassNote, { size: 24, italics: true, after: 180, border: noteBorder });
 
         heading("PHẦN I. TÓM TẮT KIẾN THỨC CỐT LÕI (Học sinh đọc trước – 7 phút)");
@@ -1871,7 +1950,7 @@
     // Khởi tạo giao diện
     (function init() {
       const savedName = lsGet(STORAGE_PREFIX + "student_name");
-      if (savedName) $("studentNameInput").value = savedName;
+      if (savedName && savedName !== "Em Nam") $("studentNameInput").value = savedName;
       loadPrefs();
       applyStudent(document, getStudentName());
       renderSessionCards();
