@@ -671,6 +671,21 @@
     .rm-step b { display: block; color: #1d4ed8; font-size: 13px; }
     .rm-exam { border-left-color: #dc2626; background: #fef2f2; }
     .rm-exam b { color: #b91c1c; }
+    .log-panel { font: 14px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; color: #111827; }
+    .log-top { background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .log-top h3 { margin: 0 0 8px; font-size: 16px; }
+    .log-sum { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 14px; }
+    .log-sum span { background: #eff6ff; border-radius: 8px; padding: 4px 10px; }
+    .log-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .log-card { background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .log-card.sel { border-color: #2563eb; box-shadow: 0 0 0 2px #bfdbfe; }
+    .log-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 15px; }
+    .log-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .lg-f { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #4b5563; }
+    .lg-f.lg-wide { grid-column: span 2; }
+    .lg-f input, .lg-f select, .lg-f textarea { font: 14px/1.4 inherit; font-family: inherit; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; color: #111827; background: #fff; width: 100%; box-sizing: border-box; resize: vertical; }
+    .lg-hours { padding: 6px 0; font-size: 14px; color: #111827; }
+    @media print { .log-card, .log-top { break-inside: avoid; page-break-inside: avoid; } .lg-f input, .lg-f select, .lg-f textarea { border-color: #9ca3af; } .lg-f textarea { resize: none; overflow: visible; } }
   </style>
 </head>
 <body>
@@ -702,6 +717,7 @@
           <button class="tab-btn active" data-view="full" onclick="switchView('full')">📄 Phiếu trên lớp (Đủ 4 phần)</button>
           <button class="tab-btn" data-view="homework" onclick="switchView('homework')">🏠 Chỉ phiếu Bài tập về nhà</button>
           <button class="tab-btn" data-view="tutor" onclick="switchView('tutor')">🔑 Giáo án & Đáp án Gia sư</button>
+          <button class="tab-btn" data-view="log" onclick="switchView('log')">📒 Chấm công & Nhận xét</button>
         </div>
 
         <div class="action-group">
@@ -772,7 +788,7 @@
         deadline: "Buổi học kế tiếp (Thứ Ba, 15/12/2026)",
         duration: "85 phút",
         inClassNote: "Con đọc kỹ Phần I và Phần II trước khi làm bài. Làm xong từng bài đưa thầy/cô chấm ngay nhé!",
-        hwNote: "Thời gian làm bài dự kiến: 25–30 phút. Con tự làm lại đúng các bước đã học trên lớp rồi nộp buổi sau nhé!",
+        hwNote: "Thời gian làm bài dự kiến: 45–50 phút. Con tự làm lại đúng các bước đã học trên lớp rồi nộp buổi sau nhé!",
         part1Theory: [
           "<strong>1. Cộng, trừ số thập phân:</strong> Viết số này dưới số kia sao cho <strong>các dấu phẩy thẳng cột với nhau</strong>. Thiếu chữ số ở phần thập phân thì thêm chữ số <strong>0</strong> vào bên phải rồi tính như số tự nhiên.",
           "<strong>2. Nhân hai số thập phân:</strong> Đặt tính nhân như số tự nhiên. Đếm xem phần thập phân của <strong>cả hai thừa số</strong> có bao nhiêu chữ số thì dùng dấu phẩy tách ở tích ra bấy nhiêu chữ số từ phải sang trái.",
@@ -933,6 +949,29 @@
             stem: "<strong>Câu 8. [Toán – Đơn vị đo diện tích]</strong> Điền số thích hợp vào chỗ chấm:",
             subs: ["a) 5,6 ha = ........ m²", "b) 2 km² 30 ha = ........ km²", "c) 7 800 m² = ........ ha", "d) 0,45 km² = ........ ha"],
             lines: 0
+          },
+          {
+            stem: "<strong>Câu 9. [Toán – So sánh]</strong> Sắp xếp các số 3,45 ; 3,5 ; 3,054 ; 3,405 theo thứ tự từ lớn đến bé.",
+            lines: 2
+          },
+          {
+            stem: "<strong>Câu 10. [Toán – Đặt tính rồi tính]</strong>",
+            subs: ["a) 56,8 + 27,45", "b) 100 − 38,76", "c) 7,5 × 0,36", "d) 28,8 : 0,4"],
+            lines: 3
+          },
+          {
+            stem: "<strong>Câu 11. [Toán – Giải toán]</strong> Chuyến đầu xe tải chở 2,4 tấn hàng; chuyến thứ hai chở nhiều hơn chuyến đầu 0,65 tấn. Hỏi cả hai chuyến xe chở được bao nhiêu tấn hàng?",
+            lines: 4
+          },
+          {
+            stem: "<strong>Câu 12. [Toán – Phân số, hỗn số]</strong>",
+            subs: ["a) Viết hỗn số [[mix:3|2/5]] thành phân số: ........", "b) Tính [[frac:7/8]] − [[frac:1/4]] = ........", "c) Rút gọn [[frac:36/60]] = ........"],
+            singleCol: true,
+            lines: 2
+          },
+          {
+            stem: "<strong>Câu 13. [Toán – Diện tích]</strong> Một thửa ruộng hình chữ nhật có chiều dài 150 m, chiều rộng 80 m. Tính diện tích thửa ruộng theo đơn vị héc-ta.",
+            lines: 3
           }
         ],
         tutorGuide: {
@@ -940,7 +979,7 @@
             "0–10p: Kiểm tra vở, khảo sát nhanh cộng/trừ số thập phân và rút gọn phân số để bắt lỗi đặt tính.",
             "10–25p: Cho học sinh tự đọc Phần I, giảng 3 Ví dụ ở Phần II (thẳng dấu phẩy, đổi đơn vị, làm tròn).",
             "25–75p: Làm Bài 1–9 ở Phần III (ưu tiên Bài 2, 3, 5, 6, 8); chấm và sửa ngay từng bài. Bài 10–12 làm nếu còn giờ, nếu không thì chuyển thành bài làm thêm.",
-            "75–85p: Chốt 4 quy tắc cốt lõi, giao 8 câu BTVN (nộp Thứ Ba 15/12). Nghỉ 10 phút rồi sang phần Hình học (Phiếu Buổi 4) – cả buổi Chủ nhật chiều khoảng 150 phút."
+            "75–85p: Chốt 4 quy tắc cốt lõi, giao 13 câu BTVN (nộp Thứ Ba 15/12). Nghỉ 10 phút rồi sang phần Hình học (Phiếu Buổi 4) – cả buổi Chủ nhật chiều khoảng 150 phút."
           ],
           answers: [
             "<strong>Bài 1 (Trên lớp):</strong> [[frac:16/20]] = [[frac:4/5]]; &nbsp; [[frac:15/25]] = [[frac:3/5]]; &nbsp; [[frac:24/36]] = [[frac:2/3]].",
@@ -962,7 +1001,12 @@
             "<strong>Bài 12 (Trên lớp):</strong> 3,5 × 18 500 = 64 750 (đồng); 2 × 22 000 = 44 000 (đồng); Tổng: 108 750 đồng.",
             "<strong>Câu 6 (BTVN):</strong> a) [[frac:15/45]] = [[frac:1/3]] &nbsp;|&nbsp; b) [[frac:3/2]] + [[frac:2/3]] = [[frac:13/6]] = [[mix:2|1/6]].",
             "<strong>Câu 7 (BTVN):</strong> 48,6 − 18,75 − 15,5 = 14,35 (kg).",
-            "<strong>Câu 8 (BTVN):</strong> a) 56 000 m² &nbsp;|&nbsp; b) 2,3 km² &nbsp;|&nbsp; c) 0,78 ha &nbsp;|&nbsp; d) 45 ha."
+            "<strong>Câu 8 (BTVN):</strong> a) 56 000 m² &nbsp;|&nbsp; b) 2,3 km² &nbsp;|&nbsp; c) 0,78 ha &nbsp;|&nbsp; d) 45 ha.",
+            "<strong>Câu 9 (BTVN):</strong> 3,5 &gt; 3,45 &gt; 3,405 &gt; 3,054.",
+            "<strong>Câu 10 (BTVN):</strong> a) 84,25 &nbsp;|&nbsp; b) 61,24 &nbsp;|&nbsp; c) 2,7 &nbsp;|&nbsp; d) 72.",
+            "<strong>Câu 11 (BTVN):</strong> Chuyến hai: 2,4 + 0,65 = 3,05 (tấn). Cả hai chuyến: 2,4 + 3,05 = 5,45 (tấn).",
+            "<strong>Câu 12 (BTVN):</strong> a) [[frac:17/5]] &nbsp;|&nbsp; b) [[frac:7/8]] − [[frac:2/8]] = [[frac:5/8]] &nbsp;|&nbsp; c) [[frac:3/5]].",
+            "<strong>Câu 13 (BTVN):</strong> 150 × 80 = 12 000 (m²) = 1,2 ha."
           ]
         }
       },
@@ -977,7 +1021,7 @@
         deadline: "Buổi học kế tiếp (Thứ Tư, 16/12/2026)",
         duration: "120 phút",
         inClassNote: "Con đọc kỹ mẹo tìm ý trong đoạn văn ở Phần I và khung dàn ý mẫu ở Phần II trước khi làm bài nhé!",
-        hwNote: "Thời gian làm bài dự kiến: 30 phút. Con viết chữ nắn nót, đúng chính tả và nhớ đọc to lại bài sau khi viết xong nhé!",
+        hwNote: "Thời gian làm bài dự kiến: 45 phút. Con viết chữ nắn nót, đúng chính tả và nhớ đọc to lại bài sau khi viết xong nhé!",
         part1Theory: [
           "<strong>1. Mẹo làm Đọc hiểu không mất điểm:</strong> Đọc câu hỏi trước &rarr; Gạch chân <strong>từ khóa</strong> trong câu hỏi &rarr; Tìm đúng câu chứa từ khóa đó trong đoạn văn để trả lời thành câu đầy đủ (có chủ ngữ, vị ngữ).",
           "<strong>2. Đại từ:</strong> Là từ dùng để xưng hô (<em>tôi, tớ, chúng ta, nó, họ...</em>) hoặc dùng để thay thế cho danh từ, động từ, tính từ đã nhắc trước đó để khỏi lặp từ (<em>ấy, đó, thế, vậy, cô ấy...</em>).",
@@ -1127,6 +1171,28 @@
           {
             stem: "<strong>Câu 7. [Tiếng Việt – Dấu gạch ngang]</strong> Viết một câu có dùng dấu gạch ngang để đánh dấu lời nói trực tiếp của nhân vật.",
             lines: 2
+          },
+          {
+            stem: "<strong>Câu 8. [Tiếng Việt – Từ đa nghĩa]</strong> Đặt 2 câu với từ <strong>ăn</strong>: một câu dùng nghĩa gốc, một câu dùng nghĩa chuyển.",
+            lines: 3
+          },
+          {
+            stem: "<strong>Câu 9. [Tiếng Việt – Đại từ]</strong> Thay từ <strong>Lan</strong> bị lặp bằng đại từ thích hợp rồi viết lại: <em>Lan rất chăm học. Lan luôn hoàn thành bài tập đúng giờ.</em>",
+            lines: 2
+          },
+          {
+            stem: "<strong>Câu 10. [Tiếng Việt – Điệp từ]</strong> Tìm điệp từ và nêu tác dụng: <em>Mùa thu về, lá thu vàng rơi, gió thu mát lạnh, nắng thu dịu nhẹ.</em>",
+            lines: 2
+          },
+          {
+            stem: "<strong>Câu 11. [Tiếng Việt – Kết từ]</strong> Điền cặp kết từ thích hợp (tuy … nhưng / nếu … thì / vì … nên):",
+            subs: ["a) ...... trời rét ...... em vẫn dậy sớm tập thể dục.", "b) ...... con chăm chỉ ...... con sẽ đạt kết quả tốt.", "c) ...... em bị cảm ...... em xin phép nghỉ học."],
+            singleCol: true,
+            lines: 0
+          },
+          {
+            stem: "<strong>Câu 12. [Tập làm văn – Lập dàn ý]</strong> Lập dàn ý (Mở bài – Thân bài – Kết bài) cho bài văn tả một cảnh đẹp ở quê hương hoặc nơi em sống.",
+            lines: 6
           }
         ],
         tutorGuide: {
@@ -1155,7 +1221,12 @@
             "<strong>Bài 12 (Trên lớp):</strong> Gợi ý: nêu rõ cảnh (sân trường), thời điểm (buổi sáng) và cảm xúc ban đầu; câu mở bài trực tiếp hoặc gián tiếp đều được.",
             "<strong>Câu 5 (BTVN):</strong> a) Sáng sớm. &nbsp;|&nbsp; b) Giọt sương lấp lánh như hạt ngọc. &nbsp;|&nbsp; c) Nhân hóa (cánh đồng như vừa thức dậy).",
             "<strong>Câu 6 (BTVN):</strong> Ví dụ: xinh xắn, tươi đẹp, duyên dáng. Câu mẫu: Cô bé có gương mặt xinh xắn.",
-            "<strong>Câu 7 (BTVN):</strong> Ví dụ: Cô giáo hỏi: – Cả lớp đã làm xong bài chưa?"
+            "<strong>Câu 7 (BTVN):</strong> Ví dụ: Cô giáo hỏi: – Cả lớp đã làm xong bài chưa?",
+            "<strong>Câu 8 (BTVN):</strong> Ví dụ: Em ăn cơm cùng gia đình (nghĩa gốc). Chiếc xe này ăn xăng rất nhiều (nghĩa chuyển).",
+            "<strong>Câu 9 (BTVN):</strong> Lan rất chăm học. Bạn ấy luôn hoàn thành bài tập đúng giờ.",
+            "<strong>Câu 10 (BTVN):</strong> Điệp từ: <em>thu</em>. Tác dụng: nhấn mạnh không khí đặc trưng của mùa thu và tạo nhịp điệu cho câu.",
+            "<strong>Câu 11 (BTVN):</strong> a) Tuy … nhưng &nbsp;|&nbsp; b) Nếu … thì &nbsp;|&nbsp; c) Vì … nên.",
+            "<strong>Câu 12 (BTVN):</strong> Chấm theo khung: Mở bài (giới thiệu cảnh, thời điểm) – Thân bài (tả bao quát, 2–3 chi tiết nổi bật theo trình tự) – Kết bài (cảm xúc, tình cảm)."
           ]
         }
       },
@@ -1170,7 +1241,7 @@
         deadline: "Làm xong trước giờ thi (18/12/2026)",
         duration: "70 phút",
         inClassNote: "Con đọc nhẩm bảng từ vựng và các mẫu câu trọng tâm ở Phần I trước khi làm bài tập nhé!",
-        hwNote: "Thời gian làm bài dự kiến: 25 phút. Con ôn lại các mẫu câu và hoàn thành 3 câu dưới đây nhé!",
+        hwNote: "Thời gian làm bài dự kiến: 40 phút. Con ôn lại các mẫu câu và hoàn thành các câu dưới đây nhé!",
         part1Table: {
           headers: ["Chủ điểm (Unit 1–10)", "Từ vựng bắt buộc nhớ", "Mẫu câu Hỏi – Đáp hay thi nhất"],
           rows: [
@@ -1353,6 +1424,34 @@
           {
             stem: "<strong>Câu 7. [Unit 10 – Writing]</strong> Viết 3 câu về chuyến đi (school trip) mà em nhớ nhất.",
             lines: 3
+          },
+          {
+            stem: "<strong>Câu 8. [Unit 1–2 – Khoanh tròn]</strong> Chọn đáp án đúng:",
+            subs: ["1. Where (do / does) you live? – I live in Ha Noi.", "2. My uncle lives (in / at) a big city.", "3. (Who / What) is your address? – It's 15 Nguyen Trai Street."],
+            singleCol: true,
+            lines: 0
+          },
+          {
+            stem: "<strong>Câu 9. [Unit 3–4 – Khoanh tròn]</strong> Chọn đáp án đúng:",
+            subs: ["1. What's your friend like? – He's very (friendly / friend).", "2. What do you do in your free time? – I (play / plays) football with my friends.", "3. She is (kind / kindly) and clever."],
+            singleCol: true,
+            lines: 0
+          },
+          {
+            stem: "<strong>Câu 10. [Unit 6–8 – Sắp xếp từ]</strong> Sắp xếp các từ thành câu hoàn chỉnh:",
+            subs: ["1. is / Where / library / the / ?", "2. the / pencils / on / are / bookcase / The / .", "3. like / Why / you / do / science / ?"],
+            singleCol: true,
+            inlineLines: 1
+          },
+          {
+            stem: "<strong>Câu 11. [Unit 9–10 – Was/Were/Did]</strong> Điền was / were / did vào chỗ trống:",
+            subs: ["1. ______ you at school yesterday? – Yes, I was.", "2. What ______ you do last weekend?", "3. We ______ not at the museum on Sunday."],
+            singleCol: true,
+            lines: 0
+          },
+          {
+            stem: "<strong>Câu 12. [Unit 5 – Writing]</strong> Viết 3 câu về nghề nghiệp em mong muốn trong tương lai (What would you like to be? Why?).",
+            lines: 3
           }
         ],
         tutorGuide: {
@@ -1377,7 +1476,12 @@
             "<strong>Part 8 (Trên lớp):</strong> Ví dụ: I live in Ha Noi. My address is 15 Tran Phu Street. I live in a big house in the city.",
             "<strong>Câu 5 (BTVN):</strong> 1. went &nbsp;|&nbsp; 2. had &nbsp;|&nbsp; 3. saw &nbsp;|&nbsp; 4. planted.",
             "<strong>Câu 6 (BTVN):</strong> 1. F (with his class) &nbsp;|&nbsp; 2. T &nbsp;|&nbsp; 3. F.",
-            "<strong>Câu 7 (BTVN):</strong> Chấm theo mẫu: Last month, we went to ... We saw/ate/played ... It was ..."
+            "<strong>Câu 7 (BTVN):</strong> Chấm theo mẫu: Last month, we went to ... We saw/ate/played ... It was ...",
+            "<strong>Câu 8 (BTVN):</strong> 1. do &nbsp;|&nbsp; 2. in &nbsp;|&nbsp; 3. What.",
+            "<strong>Câu 9 (BTVN):</strong> 1. friendly &nbsp;|&nbsp; 2. play &nbsp;|&nbsp; 3. kind.",
+            "<strong>Câu 10 (BTVN):</strong> 1. Where is the library? &nbsp;|&nbsp; 2. The pencils are on the bookcase. &nbsp;|&nbsp; 3. Why do you like science?",
+            "<strong>Câu 11 (BTVN):</strong> 1. Were &nbsp;|&nbsp; 2. did &nbsp;|&nbsp; 3. were.",
+            "<strong>Câu 12 (BTVN):</strong> Ví dụ: I'd like to be a teacher. I like children. I want to teach them new things."
           ]
         }
       },
@@ -1392,7 +1496,7 @@
         deadline: "Sẵn sàng thi Cuối Kì 1 (18/12/2026)",
         duration: "65 phút (CN 13/12) + 50 phút (T4 16/12)",
         inClassNote: "Buổi tổng duyệt cuối cùng trước ngày thi 18/12! Con học thuộc 3 công thức hình học ở Phần I rồi làm đề thử như thi thật nhé!",
-        hwNote: "Thời gian làm bài dự kiến: 15 phút ôn nhẹ trước giờ G. Làm xong 3 câu chốt hạ này là con tự tin đi ngủ sớm trước 21h30 nhé!",
+        hwNote: "Thời gian làm bài dự kiến: 35–40 phút ôn nhẹ trước giờ G. Làm xong các câu chốt hạ này là con tự tin đi ngủ sớm trước 21h30 nhé!",
         part1Theory: [
           "<strong>1. Diện tích Hình tam giác:</strong> Lấy độ dài đáy nhân với chiều cao (cùng đơn vị đo) rồi <strong>chia cho 2</strong>: &nbsp; <strong>S = [[frac:a × h/2]]</strong> &nbsp; <em>(Cấm quên bước chia cho 2!)</em>",
           "<strong>2. Diện tích Hình thang:</strong> Tổng độ dài hai đáy nhân với chiều cao (cùng đơn vị đo) rồi <strong>chia cho 2</strong>: &nbsp; <strong>S = [[frac:(a + b) × h/2]]</strong>",
@@ -1525,6 +1629,29 @@
             stem: "<strong>Câu 6. [Toán – Số thập phân]</strong> Đặt tính rồi tính:",
             subs: ["a) 36,4 + 8,75", "b) 50 − 17,38", "c) 6,25 × 3,2", "d) 41,5 : 2,5"],
             lines: 3
+          },
+          {
+            stem: "<strong>Câu 7. [Toán – Hình tam giác]</strong> Tam giác có đáy 24 cm, chiều cao 15 cm. Tính diện tích tam giác.",
+            lines: 2
+          },
+          {
+            stem: "<strong>Câu 8. [Toán – Hình tròn]</strong> Hình tròn có bán kính 5 cm. Tính diện tích hình tròn.",
+            lines: 2
+          },
+          {
+            stem: "<strong>Câu 9. [Toán – Đổi đơn vị]</strong> Điền số thích hợp vào chỗ chấm:",
+            subs: ["a) 3,2 tấn = ........ kg", "b) 4 m² 25 dm² = ........ m²", "c) 0,6 ha = ........ m²", "d) 12 500 m² = ........ ha"],
+            lines: 0
+          },
+          {
+            stem: "<strong>Câu 10. [Tiếng Việt – Đại từ & Kết từ]</strong> Tìm đại từ và cặp kết từ trong câu: <em>Vì em chăm chỉ nên cô giáo khen em rất nhiều.</em>",
+            lines: 2
+          },
+          {
+            stem: "<strong>Câu 11. [Tiếng Anh – Khoanh tròn]</strong> Chọn đáp án đúng:",
+            subs: ["1. She (go / went) to Ha Long Bay last summer.", "2. What would you like (to be / be) in the future?"],
+            singleCol: true,
+            lines: 0
           }
         ],
         examChecklist: [
@@ -1560,7 +1687,12 @@
             "<strong>Bài 13 (Trên lớp):</strong> 1. Where &nbsp;|&nbsp; 2. an.",
             "<strong>Câu 4 (BTVN):</strong> (25 + 15) × 12 : 2 = 240 (m²).",
             "<strong>Câu 5 (BTVN):</strong> 14 × 3,14 = 43,96 (cm).",
-            "<strong>Câu 6 (BTVN):</strong> a) 45,15 &nbsp;|&nbsp; b) 32,62 &nbsp;|&nbsp; c) 20 &nbsp;|&nbsp; d) 16,6."
+            "<strong>Câu 6 (BTVN):</strong> a) 45,15 &nbsp;|&nbsp; b) 32,62 &nbsp;|&nbsp; c) 20 &nbsp;|&nbsp; d) 16,6.",
+            "<strong>Câu 7 (BTVN):</strong> 24 × 15 : 2 = 180 (cm²).",
+            "<strong>Câu 8 (BTVN):</strong> 5 × 5 × 3,14 = 78,5 (cm²).",
+            "<strong>Câu 9 (BTVN):</strong> a) 3 200 kg &nbsp;|&nbsp; b) 4,25 m² &nbsp;|&nbsp; c) 6 000 m² &nbsp;|&nbsp; d) 1,25 ha.",
+            "<strong>Câu 10 (BTVN):</strong> Đại từ: <em>em</em>. Cặp kết từ: <em>Vì … nên</em>.",
+            "<strong>Câu 11 (BTVN):</strong> 1. went &nbsp;|&nbsp; 2. to be."
           ]
         }
       }
@@ -1781,6 +1913,7 @@
       const s = SESSIONS.find(item => item.id === currentSessionId);
       const area = $("renderArea"), resetBtn = $("resetEditBtn"), name = getStudentName();
 
+      if (currentView === "log") { resetBtn.style.display = "none"; renderLogPanel(); return; }
       if (currentView === "tutor") {
         resetBtn.style.display = "none";
         area.innerHTML = `
@@ -1915,7 +2048,7 @@
       savePrefs();
     }
     function toggleEditSheet() {
-      if (currentView === "tutor") { toast("Chuyển sang tab phiếu để dùng Sửa nhanh."); return; }
+      if (currentView === "tutor" || currentView === "log") { toast("Chuyển sang tab phiếu để dùng Sửa nhanh."); return; }
       flushSave();
       isEditing = !isEditing;
       const btn = $("editToggleBtn");
@@ -2085,7 +2218,7 @@
     }
 
     async function exportDocx() {
-      if (currentView === "tutor") { toast("Hãy chọn tab phiếu (trên lớp hoặc BTVN) để xuất Word."); return; }
+      if (currentView === "tutor" || currentView === "log") { toast("Hãy chọn tab phiếu (trên lớp hoặc BTVN) để xuất Word."); return; }
       if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Bạn có thể dùng 'In phiếu' → 'Lưu dưới dạng PDF'."); return; }
       const s = SESSIONS.find(i => i.id === currentSessionId);
       if (lsGet(customKey(s.id, currentView)) && !confirm("Phiếu này có nội dung 'Sửa nhanh'. File Word được dựng từ dữ liệu gốc nên SẼ KHÔNG chứa các chỉnh sửa tay đó. Vẫn xuất?")) return;
@@ -2098,6 +2231,206 @@
         console.error(err);
         alert("Xuất Word gặp lỗi: " + err.message + "\nThử đổi 'Word: phân số a/b' hoặc dùng In → PDF.");
       }
+    }
+
+    // =========================================================================
+    // CHẤM CÔNG & NHẬN XÉT TỪNG BUỔI (lưu trong localStorage, nằm trong file Sao lưu JSON)
+    // =========================================================================
+    const LOG_KEY = STORAGE_PREFIX + "log_v1";
+    const LOG_STATUS = ["Chưa dạy", "Đã dạy", "Dạy bù", "Nghỉ/Hủy"];
+    const LOG_RATING = ["Chưa đánh giá", "1 – Cần cố gắng nhiều", "2 – Trung bình", "3 – Khá", "4 – Tốt", "5 – Rất tốt"];
+    const LOG_DEFAULT_DATE = { 1: "2026-12-13", 2: "2026-12-15", 3: "2026-12-16", 4: "2026-12-16" };
+    const DOW = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+    const blankEntry = () => ({ start: "", end: "", fee: "", done: "", strong: "", weak: "", hwResult: "", hw: "", rating: 0, parent: "", note: "" });
+    let logData = [];
+
+    function defaultLog() {
+      return [
+        { id: "x0", sid: 0, label: "Buổi 09/12 (đã dạy trước khi dùng sổ tay)", date: "2026-12-09", status: "Đã dạy", ...blankEntry() },
+        ...SESSIONS.map(s => ({ id: "s" + s.id, sid: s.id, label: `${s.code} – ${s.shortTitle}`, date: LOG_DEFAULT_DATE[s.id] || "", status: "Chưa dạy", ...blankEntry() }))
+      ];
+    }
+    function loadLog() {
+      let d = null;
+      try { d = JSON.parse(lsGet(LOG_KEY) || "null"); } catch (e) {}
+      if (!Array.isArray(d)) d = defaultLog();
+      SESSIONS.forEach(s => { if (!d.some(e => e.id === "s" + s.id)) d.push(...defaultLog().filter(e => e.id === "s" + s.id)); });
+      return d;
+    }
+    function saveLog() { if (!lsSet(LOG_KEY, JSON.stringify(logData))) toast("⚠️ Không lưu được chấm công. Hãy dùng 💾 Sao lưu."); }
+
+    const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+    function logHours(e) { const a = toMin(e.start), b = toMin(e.end); return (a === null || b === null || b <= a) ? 0 : (b - a) / 60; }
+    const fmtH = h => h ? String(Math.round(h * 100) / 100).replace(".", ",") : "0";
+    const fmtMoney = n => (Number(n) || 0).toLocaleString("vi-VN");
+    const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : "chưa chọn ngày"; };
+    const fmtDow = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? DOW[new Date(+m[1], +m[2] - 1, +m[3]).getDay()] : ""; };
+    const isTaught = e => e.status === "Đã dạy" || e.status === "Dạy bù";
+    const logTitle = e => `${fmtDow(e.date)} ${fmtDate(e.date)} • ${e.status}`;
+    function logTotals() { let n = 0, h = 0, f = 0; logData.forEach(e => { if (isTaught(e)) { n++; h += logHours(e); f += Number(e.fee) || 0; } }); return { n, h, f }; }
+    function logSummaryInner() {
+      const t = logTotals();
+      return `<span><b>${t.n}</b> buổi đã dạy</span><span><b>${fmtH(t.h)}</b> giờ</span><span><b>${fmtMoney(t.f)}</b> đồng</span>`;
+    }
+
+    function logCardHtml(e) {
+      const inp = (f, label, type, ph) => `<label class="lg-f"><span>${label}</span><input data-id="${e.id}" data-f="${f}" type="${type || "text"}" value="${esc(e[f] ?? "")}" placeholder="${esc(ph || "")}"></label>`;
+      const area = (f, label, ph, rows) => `<label class="lg-f lg-wide"><span>${label}</span><textarea data-id="${e.id}" data-f="${f}" rows="${rows || 2}" placeholder="${esc(ph || "")}">${esc(e[f] || "")}</textarea></label>`;
+      const sel = (f, label, opts) => `<label class="lg-f"><span>${label}</span><select data-id="${e.id}" data-f="${f}">${opts.map((o, i) => { const v = f === "rating" ? i : o; return `<option value="${esc(v)}" ${String(e[f]) === String(v) ? "selected" : ""}>${esc(o)}</option>`; }).join("")}</select></label>`;
+      const custom = e.sid <= 0;
+      return `
+        <div class="log-card ${e.sid === currentSessionId ? "sel" : ""}" id="card_${e.id}">
+          <div class="log-head"><b id="t_${e.id}">${logTitle(e)}</b>${custom ? `<button class="btn btn-outline no-print" onclick="logDelete('${e.id}')">🗑️ Xóa</button>` : ""}</div>
+          <div class="log-grid">
+            ${inp("label", "Buổi / Nội dung", "text", "VD: Buổi 01 – Ôn Toán")}
+            ${inp("date", "Ngày dạy", "date")}
+            ${sel("status", "Trạng thái", LOG_STATUS)}
+            ${inp("start", "Giờ bắt đầu", "time")}
+            ${inp("end", "Giờ kết thúc", "time")}
+            <div class="lg-f"><span>Số giờ</span><div class="lg-hours"><b id="h_${e.id}">${fmtH(logHours(e))}</b> giờ</div></div>
+            ${inp("fee", "Học phí buổi (đồng)", "number", "VD: 200000")}
+          </div>
+          <div class="log-grid">
+            ${area("done", "Nội dung đã dạy thực tế", "VD: Phép nhân số thập phân, bài 1–9 Phần III")}
+            ${sel("rating", "Mức độ tiếp thu", LOG_RATING)}
+            ${inp("hwResult", "Kết quả BTVN buổi trước", "text", "VD: 11/13 câu đúng")}
+            ${area("strong", "Điểm mạnh", "VD: Nhớ quy tắc thẳng dấu phẩy")}
+            ${area("weak", "Cần cải thiện", "VD: Hay quên chia 2 ở diện tích tam giác")}
+            ${area("hw", "BTVN đã giao / dặn dò", "VD: Câu 1–13, nộp Thứ Ba 15/12")}
+          </div>
+          <div class="log-grid">
+            ${area("parent", "Nhận xét gửi phụ huynh", "Bấm “Soạn nhanh” để tạo bản nháp từ các ô trên, rồi sửa lại", 3)}
+            ${area("note", "Ghi chú riêng của gia sư", "", 2)}
+          </div>
+          <div class="log-actions no-print">
+            <button class="btn btn-outline" onclick="logDraftParent('${e.id}')">✨ Soạn nhanh nhận xét</button>
+            <button class="btn btn-outline" onclick="logCopyParent('${e.id}')">📋 Sao chép nhận xét</button>
+          </div>
+        </div>`;
+    }
+
+    function renderLogPanel() {
+      logData = loadLog();
+      $("renderArea").innerHTML = `
+        <div class="log-panel">
+          <div class="log-top">
+            <h3>📒 Chấm công & Nhận xét từng buổi – <span data-student class="student-blank">${esc(getStudentName())}</span></h3>
+            <div class="log-sum" id="logSummary">${logSummaryInner()}</div>
+            <div class="log-actions no-print">
+              <button class="btn btn-outline" onclick="logAdd()">➕ Thêm buổi</button>
+              <button class="btn btn-outline" onclick="logExportCsv()">📊 Xuất CSV (Excel)</button>
+              <button class="btn btn-success" onclick="logExportDocx()">📥 Xuất Word</button>
+              <button class="btn btn-primary" onclick="window.print()">🖨️ In</button>
+            </div>
+          </div>
+          ${logData.map(logCardHtml).join("")}
+        </div>`;
+      document.querySelectorAll(".log-panel textarea").forEach(t => { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; });
+      const sel = $("card_s" + currentSessionId); if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest" });
+    }
+
+    function logInput(ev) {
+      const t = ev.target;
+      if (!t || !t.dataset || !t.dataset.f || !t.dataset.id) return;
+      const e = logData.find(x => x.id === t.dataset.id);
+      if (!e) return;
+      e[t.dataset.f] = t.dataset.f === "rating" ? Number(t.value) : t.value;
+      if (t.tagName === "TEXTAREA") { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+      saveLog();
+      const h = $("h_" + e.id); if (h) h.textContent = fmtH(logHours(e));
+      const ti = $("t_" + e.id); if (ti) ti.textContent = logTitle(e);
+      const sm = $("logSummary"); if (sm) sm.innerHTML = logSummaryInner();
+    }
+    document.addEventListener("input", logInput);
+    document.addEventListener("change", logInput);
+
+    function logAdd() {
+      logData.push({ id: "c" + Date.now(), sid: -1, label: "Buổi bổ sung", date: new Date().toISOString().slice(0, 10), status: "Chưa dạy", ...blankEntry() });
+      saveLog(); renderLogPanel();
+      const last = logData[logData.length - 1]; const c = $("card_" + last.id); if (c && c.scrollIntoView) c.scrollIntoView({ block: "center" });
+    }
+    function logDelete(id) {
+      if (!confirm("Xóa buổi này khỏi bảng chấm công?")) return;
+      logData = logData.filter(e => e.id !== id); saveLog(); renderLogPanel();
+    }
+    function logDraftParent(id) {
+      const e = logData.find(x => x.id === id); if (!e) return;
+      const nm = getStudentName(), who = nm ? "em " + nm : "em";
+      const mức = e.rating ? LOG_RATING[e.rating].split("– ")[1].toLowerCase() : "";
+      e.parent = `Chào anh/chị, hôm nay (${fmtDate(e.date)}) ${who} đã học ${e.done || e.label}. ` +
+        (mức ? `Mức độ tiếp thu: ${mức}. ` : "") +
+        (e.hwResult ? `Kết quả bài tập về nhà buổi trước: ${e.hwResult}. ` : "") +
+        (e.strong ? `Điểm mạnh: ${e.strong}. ` : "") +
+        (e.weak ? `Cần cải thiện: ${e.weak}. ` : "") +
+        (e.hw ? `Bài tập về nhà: ${e.hw}. ` : "") +
+        "Anh/chị nhắc em ôn đều để thi cuối kì 1 ngày 18/12 thật tốt ạ.";
+      saveLog();
+      const ta = document.querySelector(`textarea[data-id="${id}"][data-f="parent"]`);
+      if (ta) { ta.value = e.parent; ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+    }
+    async function logCopyParent(id) {
+      const e = logData.find(x => x.id === id); if (!e || !e.parent) { toast("Chưa có nhận xét để sao chép. Bấm “Soạn nhanh” trước."); return; }
+      try { await navigator.clipboard.writeText(e.parent); toast("Đã sao chép nhận xét."); }
+      catch (err) {
+        const ta = document.querySelector(`textarea[data-id="${id}"][data-f="parent"]`);
+        if (ta) { ta.select(); document.execCommand("copy"); toast("Đã sao chép nhận xét."); }
+      }
+    }
+
+    function logCsv() {
+      const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const head = ["Buổi", "Ngày", "Giờ bắt đầu", "Giờ kết thúc", "Số giờ", "Trạng thái", "Học phí", "Nội dung đã dạy", "Mức tiếp thu", "Kết quả BTVN", "Điểm mạnh", "Cần cải thiện", "BTVN giao", "Nhận xét phụ huynh", "Ghi chú"];
+      const rows = logData.map(e => [e.label, fmtDate(e.date), e.start, e.end, fmtH(logHours(e)), e.status, e.fee, e.done, LOG_RATING[e.rating || 0], e.hwResult, e.strong, e.weak, e.hw, e.parent, e.note]);
+      return "\ufeff" + [head, ...rows].map(r => r.map(q).join(",")).join("\r\n");
+    }
+    function logExportCsv() { saveBlob(new Blob([logCsv()], { type: "text/csv;charset=utf-8" }), `ChamCong_${slug(getStudentName())}.csv`); }
+
+    function buildLogDocx() {
+      const D = window.docx;
+      const run = (text, o = {}) => new D.TextRun({ text, font: "Times New Roman", size: o.size || 24, bold: o.bold, italics: o.italics });
+      const para = (text, o = {}) => new D.Paragraph({ spacing: { after: o.after ?? 80 }, keepNext: !!o.keepNext, children: [run(text, o)] });
+      const line = { style: D.BorderStyle.SINGLE, size: 4, color: "333333" };
+      const W = [1500, 3100, 1100, 1100, 1600, 1806];
+      const cell = (txt, w, head) => new D.TableCell({
+        width: { size: w, type: D.WidthType.DXA }, margins: { top: 50, bottom: 50, left: 80, right: 80 },
+        shading: head ? { type: D.ShadingType.CLEAR, fill: "EFEFEF", color: "auto" } : undefined,
+        children: [new D.Paragraph({ children: [run(String(txt), { size: 22, bold: head })] })]
+      });
+      const t = logTotals(), nm = getStudentName() || "………………………………";
+      const kids = [
+        para("BẢNG CHẤM CÔNG & NHẬN XÉT TỪNG BUỔI", { size: 30, bold: true, after: 100 }),
+        para(`Học sinh: ${nm}`, { bold: true }),
+        para(`Tổng: ${t.n} buổi đã dạy • ${fmtH(t.h)} giờ • ${fmtMoney(t.f)} đồng`, { after: 140 }),
+        new D.Table({
+          width: { size: 10206, type: D.WidthType.DXA }, columnWidths: W, layout: D.TableLayoutType.FIXED,
+          borders: { top: line, bottom: line, left: line, right: line, insideHorizontal: line, insideVertical: line },
+          rows: [
+            new D.TableRow({ tableHeader: true, cantSplit: true, children: ["Ngày", "Buổi / Nội dung", "Giờ", "Số giờ", "Trạng thái", "Học phí (đồng)"].map((h, i) => cell(h, W[i], true)) }),
+            ...logData.map(e => new D.TableRow({ cantSplit: true, children: [
+              `${fmtDow(e.date)} ${fmtDate(e.date)}`, e.label, (e.start && e.end) ? `${e.start}–${e.end}` : "", fmtH(logHours(e)), e.status, e.fee ? fmtMoney(e.fee) : ""
+            ].map((v, i) => cell(v, W[i], false)) }))
+          ]
+        }),
+        para(" ", { after: 120 }),
+        para("NHẬN XÉT TỪNG BUỔI", { size: 26, bold: true, after: 100, keepNext: true })
+      ];
+      logData.forEach(e => {
+        const items = [["Nội dung đã dạy", e.done], ["Mức độ tiếp thu", e.rating ? LOG_RATING[e.rating] : ""], ["Kết quả BTVN buổi trước", e.hwResult], ["Điểm mạnh", e.strong], ["Cần cải thiện", e.weak], ["BTVN đã giao", e.hw], ["Nhận xét gửi phụ huynh", e.parent], ["Ghi chú", e.note]].filter(x => x[1]);
+        if (!items.length) return;
+        kids.push(para(`${e.label} – ${fmtDow(e.date)} ${fmtDate(e.date)}`, { bold: true, after: 50, keepNext: true }));
+        items.forEach(([k, v]) => kids.push(new D.Paragraph({ spacing: { after: 50 }, children: [run(k + ": ", { bold: true }), run(v)] })));
+        kids.push(para(" ", { after: 60 }));
+      });
+      return new D.Document({
+        creator: "Sổ Tay Gia Sư", title: "Bảng chấm công",
+        styles: { default: { document: { run: { font: "Times New Roman", size: 24 } } } },
+        sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 800, right: 850, bottom: 800, left: 850 } } }, children: kids }]
+      });
+    }
+    async function logExportDocx() {
+      if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Hãy dùng Xuất CSV hoặc In."); return; }
+      try { saveBlob(await window.docx.Packer.toBlob(buildLogDocx()), `ChamCong_NhanXet_${slug(getStudentName())}.docx`); }
+      catch (err) { console.error(err); alert("Xuất Word gặp lỗi: " + err.message); }
     }
 
     // Khởi tạo giao diện
