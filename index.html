@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sổ Tay Gia Sư – Ôn Thi Cuối Kì 1 Lớp 5</title>
+  <title>Sổ Tay Gia Sư Lớp 5 – Cả năm 2026–2027</title>
   <!-- Thư viện docx để xuất file .docx chuẩn mở trên Word / WPS Office -->
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js" onerror="this.onerror=null;var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';document.head.appendChild(x)"></script>
   <style>
@@ -686,6 +686,35 @@
     .lg-f input, .lg-f select, .lg-f textarea { font: 14px/1.4 inherit; font-family: inherit; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; color: #111827; background: #fff; width: 100%; box-sizing: border-box; resize: vertical; }
     .lg-hours { padding: 6px 0; font-size: 14px; color: #111827; }
     @media print { .log-card, .log-top { break-inside: avoid; page-break-inside: avoid; } .lg-f input, .lg-f select, .lg-f textarea { border-color: #9ca3af; } .lg-f textarea { resize: none; overflow: visible; } }
+    /* ===== v4: lộ trình, dời lịch, báo cáo tháng, kho đề ===== */
+    .road-panel { font: 14px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; color: #111827; }
+    .rd-note { margin: 6px 0; color: #4b5563; font-size: 13px; }
+    .rd-month { margin: 16px 0 6px; font-size: 15px; color: #1d4ed8; }
+    .rd-row { display: grid; grid-template-columns: 250px 1fr auto; gap: 10px; align-items: center; background: #fff; border: 1px solid #d1d5db; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; }
+    .rd-row.done { background: #f0fdf4; border-color: #86efac; }
+    .rd-row.cancel { opacity: .55; }
+    .rd-row.cancel .rd-title { text-decoration: line-through; }
+    .rd-exam { background: #fef2f2; border-color: #fca5a5; border-left: 4px solid #dc2626; }
+    .rd-when { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .rd-when input, .rd-side select { font: inherit; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .rd-title { font-weight: 600; }
+    .rd-goal { font-size: 12.5px; color: #374151; }
+    .rd-moved { font-size: 12px; color: #b45309; margin-top: 2px; }
+    .rd-side { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .rd-sug { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-top: 4px; font-size: 13px; }
+    .chip { border: 1px solid #93c5fd; background: #eff6ff; color: #1d4ed8; border-radius: 999px; padding: 4px 11px; cursor: pointer; font: 600 12.5px -apple-system, "Segoe UI", Arial, sans-serif; }
+    .mr-banner { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font: 14px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; }
+    .mr-warn { color: #b45309; font-size: 12.5px; }
+    .mr-wrap { overflow-x: auto; margin-bottom: 12px; }
+    .mr-table { border-collapse: collapse; width: 100%; background: #fff; font: 13.5px -apple-system, "Segoe UI", Arial, sans-serif; }
+    .mr-table th, .mr-table td { border: 1px solid #d1d5db; padding: 6px 8px; text-align: left; }
+    .mr-table th { background: #eff6ff; }
+    .bank-top { margin-bottom: 12px; }
+    .bank-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .exam-head { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+    .exam-head td { width: 50%; text-align: center; vertical-align: top; padding: 2px 6px; }
+    @media (max-width: 700px) { .rd-row { grid-template-columns: 1fr; } }
+    @media print { .rd-row, .mr-table tr, .exam-head { break-inside: avoid; page-break-inside: avoid; } .rd-month { break-after: avoid; } }
   </style>
 </head>
 <body>
@@ -694,10 +723,10 @@
     <header class="topbar no-print">
       <div class="topbar-inner">
         <div>
-          <div class="brand-title">📘 SỔ TAY GIA SƯ – ÔN THI CUỐI KÌ 1 LỚP 5 (v2)</div>
-          <div class="brand-sub">Học sinh: <strong id="topStudent">(học sinh tự ghi)</strong> • Bộ sách: <strong>Kết nối tri thức & Global Success</strong> • Lộ trình 4 buổi ÔN TẬP • Thi cuối kì 1: 18/12/2026</div>
+          <div class="brand-title">📘 SỔ TAY GIA SƯ LỚP 5 – CẢ NĂM HỌC 2026–2027</div>
+          <div class="brand-sub">Học sinh: <strong id="topStudent">(học sinh tự ghi)</strong> • Bộ sách: <strong>Kết nối tri thức & Global Success</strong> • Lộ trình cả năm đến hết 05/2027</div>
         </div>
-        <div class="countdown-pill">🎯 Thi Cuối Kì 1: Thứ Sáu, 18/12/2026</div>
+        <div class="countdown-pill" id="examPill">🎯 Kỳ thi sắp tới</div>
       </div>
     </header>
 
@@ -718,6 +747,8 @@
           <button class="tab-btn" data-view="homework" onclick="switchView('homework')">🏠 Chỉ phiếu Bài tập về nhà</button>
           <button class="tab-btn" data-view="tutor" onclick="switchView('tutor')">🔑 Giáo án & Đáp án Gia sư</button>
           <button class="tab-btn" data-view="log" onclick="switchView('log')">📒 Chấm công & Nhận xét</button>
+          <button class="tab-btn" data-view="road" onclick="switchView('road')">📅 Lộ trình & Lịch</button>
+          <button class="tab-btn" data-view="bank" onclick="switchView('bank')">📚 Kho đề</button>
         </div>
 
         <div class="action-group">
@@ -1913,6 +1944,8 @@
       const s = SESSIONS.find(item => item.id === currentSessionId);
       const area = $("renderArea"), resetBtn = $("resetEditBtn"), name = getStudentName();
 
+      if (currentView === "road") { resetBtn.style.display = "none"; renderRoadPanel(); return; }
+      if (currentView === "bank") { resetBtn.style.display = "none"; renderBankPanel(); return; }
       if (currentView === "log") { resetBtn.style.display = "none"; renderLogPanel(); return; }
       if (currentView === "tutor") {
         resetBtn.style.display = "none";
@@ -1963,7 +1996,7 @@
           if (k && k.startsWith(STORAGE_PREFIX)) data[k] = localStorage.getItem(k);
         }
       } catch (e) {}
-      const payload = { app: "so-tay-gia-su-ck1-lop5", version: 3, exportedAt: new Date().toISOString(), data };
+      const payload = { app: "so-tay-gia-su-ck1-lop5", version: 4, exportedAt: new Date().toISOString(), data };
       saveBlob(new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" }), `SaoLuu_SoTayGiaSu_${slug(getStudentName())}.json`);
       toast(`Đã xuất ${Object.keys(data).length} mục dữ liệu.`);
     }
@@ -2038,7 +2071,7 @@
       savePrefs();
     }
     function toggleWritingLines(checked) {
-      const sheet = $("printableSheet");
+      const sheet = $("printableSheet") || $("examSheet");
       if (sheet) sheet.classList.toggle("hide-lines", !checked);
       savePrefs();
     }
@@ -2048,7 +2081,7 @@
       savePrefs();
     }
     function toggleEditSheet() {
-      if (currentView === "tutor" || currentView === "log") { toast("Chuyển sang tab phiếu để dùng Sửa nhanh."); return; }
+      if (NOSHEET.includes(currentView)) { toast("Chuyển sang tab phiếu để dùng Sửa nhanh."); return; }
       flushSave();
       isEditing = !isEditing;
       const btn = $("editToggleBtn");
@@ -2122,10 +2155,11 @@
       const add = (html, o) => kids.push(P(html, o));
       const blank = n => {
         if (!showLines) return;
+        // Dòng kẻ bằng tab có đường gạch dưới (không dùng viền đoạn văn vì Word gộp các đoạn liền nhau thành 1 dòng)
         for (let i = 0; i < (n || 0); i++) kids.push(new Paragraph({
-          spacing: { before: 60, after: 100, line: 360 },
-          border: { bottom: { color: "444444", space: 1, style: BorderStyle.SINGLE, size: 6 } },
-          children: [new TextRun({ text: " ", font: "Times New Roman", size: 26 })]
+          spacing: { before: 60, after: 60, line: 360 },
+          tabStops: [{ type: TabStopType.RIGHT, position: 9600, leader: window.docx.LeaderType.UNDERSCORE }],
+          children: [new TextRun({ children: ["\t"], font: "Times New Roman", size: 26 })]
         }));
       };
       const heading = t => add(t, { bold: true, after: 100, shading: GREY, keepNext: true });
@@ -2218,7 +2252,8 @@
     }
 
     async function exportDocx() {
-      if (currentView === "tutor" || currentView === "log") { toast("Hãy chọn tab phiếu (trên lớp hoặc BTVN) để xuất Word."); return; }
+      if (currentView === "bank") return examExportDocx();
+      if (NOSHEET.includes(currentView)) { toast("Hãy chọn tab phiếu (trên lớp hoặc BTVN) để xuất Word."); return; }
       if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Bạn có thể dùng 'In phiếu' → 'Lưu dưới dạng PDF'."); return; }
       const s = SESSIONS.find(i => i.id === currentSessionId);
       if (lsGet(customKey(s.id, currentView)) && !confirm("Phiếu này có nội dung 'Sửa nhanh'. File Word được dựng từ dữ liệu gốc nên SẼ KHÔNG chứa các chỉnh sửa tay đó. Vẫn xuất?")) return;
@@ -2255,12 +2290,13 @@
       try { d = JSON.parse(lsGet(LOG_KEY) || "null"); } catch (e) {}
       if (!Array.isArray(d)) d = defaultLog();
       SESSIONS.forEach(s => { if (!d.some(e => e.id === "s" + s.id)) d.push(...defaultLog().filter(e => e.id === "s" + s.id)); });
+      ensureRoad(d);
       return d;
     }
     function saveLog() { if (!lsSet(LOG_KEY, JSON.stringify(logData))) toast("⚠️ Không lưu được chấm công. Hãy dùng 💾 Sao lưu."); }
 
     const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? (+m[1]) * 60 + (+m[2]) : null; };
-    function logHours(e) { const a = toMin(e.start), b = toMin(e.end); return (a === null || b === null || b <= a) ? 0 : (b - a) / 60; }
+    function logHours(e) { const a = toMin(e.start), b = toMin(e.end); return (a === null || b === null || b <= a) ? ((isTaught(e) && Number(e.dur) > 0) ? e.dur / 60 : 0) : (b - a) / 60; }
     const fmtH = h => h ? String(Math.round(h * 100) / 100).replace(".", ",") : "0";
     const fmtMoney = n => (Number(n) || 0).toLocaleString("vi-VN");
     const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : "chưa chọn ngày"; };
@@ -2280,10 +2316,12 @@
       const custom = e.sid <= 0;
       return `
         <div class="log-card ${e.sid === currentSessionId ? "sel" : ""}" id="card_${e.id}">
-          <div class="log-head"><b id="t_${e.id}">${logTitle(e)}</b>${custom ? `<button class="btn btn-outline no-print" onclick="logDelete('${e.id}')">🗑️ Xóa</button>` : ""}</div>
+          <div class="log-head"><b id="t_${e.id}">${logTitle(e)}</b>${movedBadge(e)}${custom ? `<button class="btn btn-outline no-print" onclick="logDelete('${e.id}')">🗑️ Xóa</button>` : ""}</div>
           <div class="log-grid">
             ${inp("label", "Buổi / Nội dung", "text", "VD: Buổi 01 – Ôn Toán")}
             ${inp("date", "Ngày dạy", "date")}
+            ${inp("time", "Giờ dự kiến", "time")}
+            ${inp("dur", "Dự kiến (phút)", "number", "VD: 120")}
             ${sel("status", "Trạng thái", LOG_STATUS)}
             ${inp("start", "Giờ bắt đầu", "time")}
             ${inp("end", "Giờ kết thúc", "time")}
@@ -2323,7 +2361,7 @@
               <button class="btn btn-primary" onclick="window.print()">🖨️ In</button>
             </div>
           </div>
-          ${logData.map(logCardHtml).join("")}
+          <div id="monthReport">${monthReportHtml()}</div>${logFilterHtml()}${logVisible().map(logCardHtml).join("")}
         </div>`;
       document.querySelectorAll(".log-panel textarea").forEach(t => { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; });
       const sel = $("card_s" + currentSessionId); if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest" });
@@ -2334,12 +2372,17 @@
       if (!t || !t.dataset || !t.dataset.f || !t.dataset.id) return;
       const e = logData.find(x => x.id === t.dataset.id);
       if (!e) return;
-      e[t.dataset.f] = t.dataset.f === "rating" ? Number(t.value) : t.value;
+      const f = t.dataset.f;
+      if (f === "date" && e.date0 === undefined) e.date0 = e.date;
+      e[f] = (f === "rating" || f === "dur") ? Number(t.value) : t.value;
+      if (f === "date" && ev.type === "change" && e.date0 && e.date0 !== e.date) { (e.moved = e.moved || []).push({ from: e.date0, to: e.date }); e.date0 = e.date; }
+      if (f === "status" && isTaught(e) && !Number(e.fee) && getDefaultFee()) { e.fee = String(getDefaultFee()); const fi = document.querySelector(`input[data-id="${e.id}"][data-f="fee"]`); if (fi) fi.value = e.fee; }
       if (t.tagName === "TEXTAREA") { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
       saveLog();
       const h = $("h_" + e.id); if (h) h.textContent = fmtH(logHours(e));
       const ti = $("t_" + e.id); if (ti) ti.textContent = logTitle(e);
       const sm = $("logSummary"); if (sm) sm.innerHTML = logSummaryInner();
+      const mr = $("monthReport"); if (mr) mr.innerHTML = monthReportHtml();
     }
     document.addEventListener("input", logInput);
     document.addEventListener("change", logInput);
@@ -2363,7 +2406,7 @@
         (e.strong ? `Điểm mạnh: ${e.strong}. ` : "") +
         (e.weak ? `Cần cải thiện: ${e.weak}. ` : "") +
         (e.hw ? `Bài tập về nhà: ${e.hw}. ` : "") +
-        "Anh/chị nhắc em ôn đều để thi cuối kì 1 ngày 18/12 thật tốt ạ.";
+        `Anh/chị nhắc em ôn đều để ${nextExamPhrase()} thật tốt ạ.`;
       saveLog();
       const ta = document.querySelector(`textarea[data-id="${id}"][data-f="parent"]`);
       if (ta) { ta.value = e.parent; ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
@@ -2433,6 +2476,375 @@
       catch (err) { console.error(err); alert("Xuất Word gặp lỗi: " + err.message); }
     }
 
+
+    // =========================================================================
+    // v4: CẢ NĂM HỌC – LỊCH/LỘ TRÌNH, DỜI LỊCH, BÁO CÁO THÁNG, KHO ĐỀ
+    // =========================================================================
+    const NOSHEET = ["tutor", "log", "road", "bank"];
+    const todayStr = () => new Date().toLocaleDateString("sv", { timeZone: "Asia/Ho_Chi_Minh" });
+    const monthKey = d => /^\d{4}-\d{2}/.test(d || "") ? d.slice(0, 7) : "";
+    const monthLabel = k => k.slice(5) + "/" + k.slice(0, 4);
+    const daysFromToday = d => Math.round((new Date(d + "T12:00") - new Date(todayStr() + "T12:00")) / 864e5);
+
+    // ---- Các kỳ thi (sửa được trong tab Lộ trình & Lịch) ----
+    const EXAMS_KEY = STORAGE_PREFIX + "exams";
+    const EXAM_DEFS = [["ck1", "Thi Cuối Kì 1"], ["gk2", "Thi Giữa Kì 2"], ["ck2", "Thi Cuối Kì 2"]];
+    const EXAM_DEFAULT = { ck1: "2026-12-18", gk2: "2027-03-19", ck2: "2027-05-28" };
+    function getExams() { let o = {}; try { o = JSON.parse(lsGet(EXAMS_KEY) || "{}"); } catch (e) {} return { ...EXAM_DEFAULT, ...o }; }
+    function nextExam() {
+      const td = todayStr(), ex = getExams();
+      return EXAM_DEFS.map(([k, n]) => ({ k, n, date: ex[k] })).filter(x => x.date >= td).sort((a, b) => a.date.localeCompare(b.date))[0] || null;
+    }
+    function updateExamPill() {
+      const el = $("examPill"); if (!el) return;
+      const x = nextExam();
+      if (!x) { el.textContent = "🎓 Đã qua các kỳ thi trong lộ trình"; return; }
+      const d = daysFromToday(x.date);
+      el.textContent = `🎯 ${x.n}: ${fmtDow(x.date)} ${fmtDate(x.date)}${d > 0 ? ` (còn ${d} ngày)` : " (hôm nay)"}`;
+    }
+    function nextExamPhrase() { const x = nextExam(); return x ? `${x.n.toLowerCase()} ngày ${fmtDate(x.date).slice(0, 5)}` : "các kỳ kiểm tra sắp tới"; }
+    function examSet(k, v) { if (!v) return; const o = getExams(); o[k] = v; lsSet(EXAMS_KEY, JSON.stringify(o)); updateExamPill(); renderRoadPanel(); }
+
+    // ---- Lộ trình theo từng buổi: Chủ nhật = Toán, Thứ Ba = Tiếng Việt, Thứ Tư = Tiếng Anh (mỗi mục: "Chủ đề — mục tiêu") ----
+    const ROAD_END = "2027-05-26", TET_BREAK = ["2027-02-02", "2027-02-14"];
+    const ROAD_TOPICS = {
+      toan: [
+        "Chữa đề thi CK1 — lập danh sách lỗ hổng, sửa lỗi sai hay gặp",
+        "Bù lỗ hổng: số thập phân và 4 phép tính — đặt tính thẳng cột, tính đúng",
+        "Tỉ số của hai đại lượng — viết và rút gọn tỉ số",
+        "Tìm hai số khi biết tổng và tỉ số — vẽ sơ đồ đoạn thẳng",
+        "Tìm hai số khi biết hiệu và tỉ số — vẽ sơ đồ, giải bài toán",
+        "Tỉ lệ bản đồ và bài toán liên quan — đọc kỹ đề, đổi đơn vị",
+        "Tỉ số phần trăm — đọc, viết, đổi sang phân số và số thập phân",
+        "Tìm tỉ số phần trăm của hai số — các bước làm, làm tròn",
+        "Tìm giá trị phần trăm của một số — bài toán giảm giá, lãi",
+        "Ôn giữa kì 2 (1): tỉ số, tổng/hiệu và tỉ, phần trăm",
+        "Thi thử giữa kì 2 (40 phút) — chữa lỗi sau bài",
+        "Hình hộp chữ nhật, hình lập phương — diện tích xung quanh, toàn phần",
+        "Thể tích — cm³, dm³, m³ và đổi đơn vị",
+        "Thể tích hình hộp chữ nhật, hình lập phương — công thức và bài toán",
+        "Số đo thời gian — đổi đơn vị, cộng trừ nhân chia số đo thời gian",
+        "Vận tốc — công thức v = s : t, đổi đơn vị vận tốc",
+        "Quãng đường, thời gian — bài toán chuyển động",
+        "Thống kê và xác suất — đọc biểu đồ, tính khả năng xảy ra",
+        "Ôn cuối kì 2 (1): số thập phân, phân số, đơn vị đo, hình học",
+        "Ôn cuối kì 2 (2): toán lời văn — tỉ số, phần trăm, chuyển động",
+        "Thi thử cuối kì 2 (40 phút) — chốt lỗi trước kỳ thi"],
+      tv: [
+        "Chữa đề thi CK1 — rút kinh nghiệm đọc hiểu, LTVC, tập làm văn",
+        "Bù lỗ hổng: từ loại, câu và dấu câu — nhận biết và sửa lỗi",
+        "Đại từ và kết từ — dùng đúng trong câu, đoạn văn",
+        "Từ đồng nghĩa, trái nghĩa, từ nhiều nghĩa — dùng đúng ngữ cảnh",
+        "Đọc hiểu truyện — tìm ý chính, tóm tắt, trả lời đủ ý",
+        "Câu ghép và cách nối các vế câu — quan hệ từ, cặp từ hô ứng",
+        "Liên kết câu trong đoạn văn — lặp từ, thay thế, từ nối",
+        "So sánh, nhân hóa, điệp từ — nhận biết và nêu tác dụng",
+        "Tả người (1) — lập dàn ý, viết mở bài và kết bài",
+        "Ôn giữa kì 2: đọc hiểu và luyện từ và câu",
+        "Thi thử giữa kì 2 (đọc hiểu, LTVC, viết đoạn) — chữa lỗi",
+        "Tả người (2) — ngoại hình, hoạt động, viết đoạn thân bài",
+        "Tả người (3) — viết hoàn chỉnh một bài văn và sửa lỗi",
+        "Đọc hiểu thơ và văn bản thông tin — tìm ý, rút bài học",
+        "Dấu câu (gạch ngang, ngoặc kép, hai chấm) — chính tả dễ sai",
+        "Luyện viết theo đề bất kỳ — lập dàn ý nhanh trong 5 phút",
+        "Ôn cuối kì 2 (1): đọc hiểu tổng hợp và luyện đọc thành tiếng",
+        "Ôn cuối kì 2 (2): luyện từ và câu tổng hợp",
+        "Ôn cuối kì 2 (3): tập làm văn tả người — đề 1 và chữa",
+        "Thi thử cuối kì 2 (70 phút) — chữa lỗi",
+        "Chốt lỗi, rèn chữ viết và kinh nghiệm làm bài trước kỳ thi"],
+      en: [
+        "Chữa đề thi CK1 — ôn từ vựng và mẫu câu Units 1–5",
+        "Ôn Units 6–10 — present simple, can, would like",
+        "Unit 11: Family time — từ vựng và mẫu câu",
+        "Unit 11: Family time — nghe, đọc, viết",
+        "Unit 12: Our Tet holiday — từ vựng và mẫu câu",
+        "Unit 12: Our Tet holiday — nghe, đọc, viết",
+        "Unit 13: Our special days — từ vựng và mẫu câu",
+        "Unit 14: Staying healthy — từ vựng và mẫu câu",
+        "Unit 15 (theo SGK) — từ vựng và mẫu câu",
+        "Ôn giữa kì 2: Units 11–15",
+        "Thi thử giữa kì 2 (Listening, Reading & Writing) — chữa lỗi",
+        "Unit 16 (theo SGK) — từ vựng và mẫu câu",
+        "Unit 17 (theo SGK) — từ vựng và mẫu câu",
+        "Unit 18 (theo SGK) — từ vựng và mẫu câu",
+        "Ôn Units 16–18 — nghe, đọc, viết",
+        "Unit 19: Places of interest — từ vựng và mẫu câu",
+        "Unit 20: Our summer holiday — từ vựng và mẫu câu",
+        "Ôn cuối kì 2: Units 11–20 — nghe và nói",
+        "Ôn cuối kì 2: Units 11–20 — đọc và viết",
+        "Thi thử cuối kì 2 (Listening, Reading & Writing) — chữa lỗi",
+        "Chốt từ vựng, mẫu câu hay sai và kinh nghiệm làm bài"]
+    };
+    function buildRoad() {
+      const cfg = { 0: { s: "Toán", t: "15:00", dur: 150, k: "toan" }, 2: { s: "Tiếng Việt", t: "19:00", dur: 120, k: "tv" }, 3: { s: "Tiếng Anh", t: "19:00", dur: 120, k: "en" } };
+      const idx = { 0: 0, 2: 0, 3: 0 }, out = []; let n = 4, i = 0;
+      for (let d = new Date(2026, 11, 20, 12); ; d = new Date(d.getTime() + 864e5)) {
+        const s = d.toLocaleDateString("sv"); if (s > ROAD_END) break;
+        const c = cfg[d.getDay()]; if (!c || (s >= TET_BREAK[0] && s <= TET_BREAK[1])) continue;
+        const [topic, goal] = (ROAD_TOPICS[c.k][idx[d.getDay()]++] || "Ôn tập tổng hợp").split(" — ");
+        n++; i++;
+        out.push({ id: "r" + i, sid: 100 + i, label: `Buổi ${String(n).padStart(2, "0")} – ${c.s}: ${topic}`, date: s, time: c.t, dur: c.dur, subj: c.s, goal: goal || "", status: "Chưa dạy", ...blankEntry() });
+      }
+      return out;
+    }
+    function ensureRoad(d) {
+      let changed = false;
+      const meta = { x0: { subj: "", time: "19:00", dur: 120 }, s1: { subj: "Toán", time: "15:00", dur: 150 }, s2: { subj: "Tiếng Việt", time: "19:00", dur: 120 }, s3: { subj: "Tiếng Anh", time: "19:00", dur: 70 }, s4: { subj: "Tổng duyệt", time: "20:10", dur: 50 } };
+      d.forEach(e => { const m = meta[e.id]; if (!m) return; if (e.subj === undefined) { e.subj = m.subj; changed = true; } if (!e.time) { e.time = m.time; changed = true; } if (!e.dur) { e.dur = m.dur; changed = true; } });
+      if (!d.some(e => e.id === "r1")) { buildRoad().forEach(e => d.push(e)); changed = true; }
+      if (changed) lsSet(LOG_KEY, JSON.stringify(d));
+      return d;
+    }
+
+    // ---- Dời lịch ----
+    const movedBadge = e => (e.moved && e.moved.length) ? `<div class="rd-moved">↪ Đã dời ${e.moved.length} lần (gần nhất từ ${fmtDate(e.moved[e.moved.length - 1].from)})</div>` : "";
+    function conflictOf(e, date, time) {
+      const a = toMin(time); if (a === null) return null;
+      return logData.find(x => x !== e && x.status !== "Nghỉ/Hủy" && x.date === date && toMin(x.time) !== null && a < toMin(x.time) + (Number(x.dur) || 120) && toMin(x.time) < a + (Number(e.dur) || 120)) || null;
+    }
+    function moveTo(e, date, time) {
+      const c = conflictOf(e, date, time);
+      if (c && !confirm(`Ngày ${fmtDate(date)} đã có “${c.label}” lúc ${c.time}. Vẫn dời vào khung giờ gần nhau?`)) return false;
+      if (date !== e.date) (e.moved = e.moved || []).push({ from: e.date, to: date });
+      e.date = date; e.date0 = date; e.time = time || e.time || ""; saveLog();
+      return true;
+    }
+    function freeDays(e) {
+      const base = new Date(e.date + "T12:00:00"), td = todayStr(), out = [];
+      for (let i = -2; i <= 10 && out.length < 6; i++) {
+        const s = new Date(base.getTime() + i * 864e5).toLocaleDateString("sv");
+        if (s === e.date || s < td || (s >= TET_BREAK[0] && s <= TET_BREAK[1])) continue;
+        if (logData.some(x => x !== e && x.date === s && x.status !== "Nghỉ/Hủy")) continue;
+        out.push(s);
+      }
+      return out;
+    }
+    let roadShow = "upcoming", roadOpen = "";
+    function roadSet(id, f, v) {
+      const e = logData.find(x => x.id === id); if (!e) return;
+      if (f === "status") { e.status = v; if (isTaught(e) && !e.fee && getDefaultFee()) e.fee = String(getDefaultFee()); saveLog(); }
+      else {
+        const d = f === "date" ? v : e.date, t = f === "time" ? v : (e.time || "");
+        if (!d) { toast("Hãy chọn ngày hợp lệ."); renderRoadPanel(); return; }
+        if (!moveTo(e, d, t)) { renderRoadPanel(); return; }
+        toast(`Đã dời sang ${fmtDow(d)} ${fmtDate(d)}${t ? " lúc " + t : ""}.`);
+      }
+      renderRoadPanel();
+    }
+    function roadToggle(id) { roadOpen = roadOpen === id ? "" : id; renderRoadPanel(); }
+    function roadPick(id, d) { const e = logData.find(x => x.id === id); if (e && moveTo(e, d, e.time)) { roadOpen = ""; toast(`Đã dời sang ${fmtDow(d)} ${fmtDate(d)}.`); } renderRoadPanel(); }
+    function roadRowHtml(e) {
+      const sug = roadOpen === e.id ? `<div class="rd-sug">Gợi ý ngày còn trống: ${freeDays(e).map(d => `<button class="chip" onclick="roadPick('${e.id}','${d}')">${fmtDow(d)} ${fmtDate(d).slice(0, 5)}</button>`).join("") || "không có"}</div>` : "";
+      return `<div class="rd-row ${e.status === "Nghỉ/Hủy" ? "cancel" : ""} ${isTaught(e) ? "done" : ""}">
+        <div class="rd-when"><b>${fmtDow(e.date)}</b><input type="date" value="${esc(e.date)}" onchange="roadSet('${e.id}','date',this.value)"><input type="time" value="${esc(e.time || "")}" onchange="roadSet('${e.id}','time',this.value)"></div>
+        <div class="rd-main"><div class="rd-title">${esc(e.label)}</div>${e.goal ? `<div class="rd-goal">🎯 ${esc(e.goal)}</div>` : ""}${movedBadge(e)}</div>
+        <div class="rd-side no-print"><select onchange="roadSet('${e.id}','status',this.value)">${LOG_STATUS.map(s => `<option${s === e.status ? " selected" : ""}>${s}</option>`).join("")}</select><button class="btn btn-outline" onclick="roadToggle('${e.id}')">↔ Dời lịch</button></div>${sug}</div>`;
+    }
+    function renderRoadPanel() {
+      logData = loadLog();
+      const td = todayStr(), ex = getExams();
+      const rows = [...logData.filter(e => e.date).map(e => ({ e, date: e.date, time: e.time || "" })), ...EXAM_DEFS.map(([k, n]) => ({ x: k, n, date: ex[k], time: "99:99" }))]
+        .filter(r => roadShow === "all" || r.date >= td).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+      let last = "", html = "";
+      rows.forEach(r => {
+        const m = monthKey(r.date); if (m !== last) { last = m; html += `<h4 class="rd-month">Tháng ${monthLabel(m)}</h4>`; }
+        html += r.x ? `<div class="rd-row rd-exam"><div class="rd-when"><b>${fmtDow(r.date)}</b><span>${fmtDate(r.date)}</span></div><div class="rd-main"><div class="rd-title">🎯 ${r.n}</div><div class="rd-goal">Còn ${Math.max(0, daysFromToday(r.date))} ngày</div></div></div>` : roadRowHtml(r.e);
+      });
+      $("renderArea").innerHTML = `<div class="road-panel">
+        <div class="log-top"><h3>📅 Lộ trình & Lịch học – cả năm lớp 5 (đến hết tháng 5/2027)</h3>
+          <p class="rd-note">Mỗi tuần 3 buổi: Chủ nhật chiều (Toán), Thứ Ba tối (Tiếng Việt), Thứ Tư tối (Tiếng Anh). Nghỉ Tết dự kiến 02/02–14/02/2027. Ngày thi bên dưới là <b>dự kiến</b> – hãy sửa theo lịch của trường. Muốn dời buổi nào, đổi ngày/giờ ngay trên dòng đó hoặc bấm “Dời lịch” để xem ngày còn trống; lịch sử dời được ghi lại và đồng bộ sang tab Chấm công.</p>
+          <div class="log-actions no-print">${EXAM_DEFS.map(([k, n]) => `<label class="control-inline">${n}: <input type="date" value="${esc(ex[k])}" onchange="examSet('${k}',this.value)"></label>`).join("")}
+            <label class="control-inline"><select onchange="roadShow=this.value;renderRoadPanel()"><option value="upcoming"${roadShow === "upcoming" ? " selected" : ""}>Từ hôm nay trở đi</option><option value="all"${roadShow === "all" ? " selected" : ""}>Tất cả (cả buổi đã qua)</option></select></label>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ In lịch</button></div></div>${html || '<p class="rd-note">Chưa có buổi nào trong khoảng này.</p>'}</div>`;
+    }
+
+    // ---- Chấm công theo tháng + học phí mặc định ----
+    const FEE_KEY = STORAGE_PREFIX + "default_fee", MONTH_SEEN_KEY = STORAGE_PREFIX + "month_seen";
+    const getDefaultFee = () => Number(lsGet(FEE_KEY)) || 0;
+    function setDefaultFee(v) { lsSet(FEE_KEY, String(Math.max(0, Number(v) || 0))); }
+    function applyDefaultFee() {
+      const f = getDefaultFee(); if (!f) { toast("Hãy nhập học phí mặc định trước."); return; }
+      let n = 0; logData.forEach(e => { if (isTaught(e) && !Number(e.fee)) { e.fee = String(f); n++; } });
+      saveLog(); renderLogPanel(); toast(`Đã điền ${fmtMoney(f)} đồng cho ${n} buổi đã dạy còn trống.`);
+    }
+    function monthStats() {
+      const m = {};
+      logData.forEach(e => {
+        const k = monthKey(e.date); if (!k) return;
+        const o = m[k] = m[k] || { n: 0, h: 0, f: 0, plan: 0, cancel: 0, miss: 0 };
+        if (isTaught(e)) { o.n++; o.h += logHours(e); o.f += Number(e.fee) || 0; if (!Number(e.fee)) o.miss++; }
+        else if (e.status === "Nghỉ/Hủy") o.cancel++; else o.plan++;
+      });
+      return m;
+    }
+    function monthReportHtml() {
+      const st = monthStats(), keys = Object.keys(st).sort(), cur = todayStr().slice(0, 7);
+      if (!keys.length) return "";
+      const prev = keys.filter(k => k < cur).pop(), p = prev && st[prev];
+      const banner = p ? `<div class="mr-banner">📌 <b>Tổng kết tháng ${monthLabel(prev)}:</b> ${p.n} buổi • ${fmtH(p.h)} giờ • <b>${fmtMoney(p.f)} đồng</b>${p.miss ? ` <span class="mr-warn">(còn ${p.miss} buổi chưa ghi học phí)</span>` : ""}</div>` : "";
+      const rows = keys.map(k => { const o = st[k], s = k < cur ? "✅ Đã kết thúc" : k === cur ? "⏳ Đang diễn ra" : "🗓️ Sắp tới";
+        return `<tr><td>${monthLabel(k)}</td><td>${o.n}</td><td>${fmtH(o.h)}</td><td><b>${fmtMoney(o.f)}</b>${o.miss ? ` <span class="mr-warn">⚠ ${o.miss} buổi thiếu học phí</span>` : ""}</td><td>${o.plan}</td><td>${o.cancel}</td><td>${s}</td></tr>`; }).join("");
+      return `${banner}<div class="mr-wrap"><table class="mr-table"><thead><tr><th>Tháng</th><th>Buổi đã dạy</th><th>Giờ dạy</th><th>Học phí nhận (đồng)</th><th>Còn lịch</th><th>Nghỉ/Hủy</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    let logMonth = "";
+    function logFilterHtml() {
+      const ms = [...new Set(logData.map(e => monthKey(e.date)).filter(Boolean))].sort(), cur = todayStr().slice(0, 7);
+      if (!logMonth || (logMonth !== "all" && !ms.includes(logMonth))) logMonth = ms.includes(cur) ? cur : "all";
+      return `<div class="log-top no-print"><div class="log-actions">
+        <label class="control-inline">Hiển thị tháng: <select onchange="logMonth=this.value;renderLogPanel()"><option value="all"${logMonth === "all" ? " selected" : ""}>Tất cả</option>${ms.map(m => `<option value="${m}"${m === logMonth ? " selected" : ""}>${monthLabel(m)}</option>`).join("")}</select></label>
+        <label class="control-inline">Học phí mặc định/buổi (đồng): <input type="number" min="0" step="1000" value="${getDefaultFee() || ""}" placeholder="VD: 200000" onchange="setDefaultFee(this.value)" style="width:120px"></label>
+        <button class="btn btn-outline" onclick="applyDefaultFee()">Điền cho các buổi đã dạy còn trống</button>
+        <button class="btn btn-outline" onclick="logExportMonthCsv()">📊 CSV theo tháng</button></div></div>`;
+    }
+    const logVisible = () => [...logData].sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || (a.time || "").localeCompare(b.time || "")).filter(e => logMonth === "all" || monthKey(e.date) === logMonth);
+    function logExportMonthCsv() {
+      const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`, st = monthStats();
+      const rows = Object.keys(st).sort().map(k => [monthLabel(k), st[k].n, fmtH(st[k].h), st[k].f, st[k].plan, st[k].cancel]);
+      saveBlob(new Blob(["\ufeff" + [["Tháng", "Buổi đã dạy", "Giờ", "Học phí (đồng)", "Còn lịch", "Nghỉ/Hủy"], ...rows].map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }), `BaoCaoThang_${slug(getStudentName())}.csv`);
+    }
+    function monthToast() {
+      const cur = todayStr().slice(0, 7); if (lsGet(MONTH_SEEN_KEY) === cur) return;
+      lsSet(MONTH_SEEN_KEY, cur); logData = loadLog();
+      const st = monthStats(), prev = Object.keys(st).sort().filter(k => k < cur).pop();
+      if (prev && st[prev].n) toast(`📌 Tháng ${monthLabel(prev)}: ${st[prev].n} buổi • ${fmtMoney(st[prev].f)} đồng. Xem chi tiết ở tab Chấm công.`);
+    }
+
+    // ---- KHO ĐỀ (cấu trúc theo đề VietJack / Lời Giải Hay; nội dung do gia sư biên soạn lại, không sao chép) ----
+    // Cú pháp: #tiêu đề phần | >đoạn văn | %ghi chú/đáp án riêng cho gia sư | "câu hỏi | A | B | C => đáp án {số dòng kẻ}"
+    const EXAM_BANK = [
+      { id: "toan-ck1", term: "ck1", subj: "Toán", mins: 40, title: "ĐỀ THI HỌC KÌ 1", book: "Kết nối tri thức với cuộc sống", raw: `
+#I. PHẦN TRẮC NGHIỆM (4,0 điểm) – Khoanh vào chữ cái đặt trước câu trả lời đúng
+Số thập phân “hai mươi lăm phẩy ba mươi sáu” được viết là: (M1 – 0,5đ) | A. 25,036 | B. 25,36 | C. 25,306 | D. 205,36 => B
+Chữ số 7 trong số 14,372 có giá trị là: (M1 – 0,5đ) | A. 7 | B. [[frac:7/10]] | C. [[frac:7/100]] | D. [[frac:7/1000]] => C
+5 ha 20 m<sup>2</sup> = … ha. Số thích hợp điền vào chỗ chấm là: (M1 – 0,5đ) | A. 5,2 | B. 5,02 | C. 5,002 | D. 5,0002 => C
+Kết quả của phép tính 12,5 × 0,4 là: (M2 – 0,5đ) | A. 0,5 | B. 5 | C. 50 | D. 500 => B
+Làm tròn số 27,486 đến hàng phần trăm ta được: (M2 – 0,5đ) | A. 27,4 | B. 27,49 | C. 27,5 | D. 27,48 => B
+Hình tam giác có đáy 12 cm, chiều cao 7 cm. Diện tích hình tam giác là: (M2 – 0,5đ) | A. 84 cm<sup>2</sup> | B. 42 cm<sup>2</sup> | C. 19 cm<sup>2</sup> | D. 38 cm<sup>2</sup> => B
+Hình thang có đáy lớn 14 cm, đáy bé 8 cm, chiều cao 5 cm. Diện tích hình thang là: (M2 – 0,5đ) | A. 110 cm<sup>2</sup> | B. 55 cm<sup>2</sup> | C. 22 cm<sup>2</sup> | D. 60 cm<sup>2</sup> => B
+Chu vi của hình tròn có đường kính 20 cm là: (M3 – 0,5đ) | A. 31,4 cm | B. 62,8 cm | C. 125,6 cm | D. 314 cm => B
+#II. PHẦN TỰ LUẬN (6,0 điểm)
+Đặt tính rồi tính: (M2 – 2,0đ)<br>a) 36,48 + 15,7 &emsp; b) 50,2 − 18,75 &emsp; c) 4,25 × 3,6 &emsp; d) 17,64 : 4,2 => a) 52,18  b) 31,45  c) 15,3  d) 4,2 {5}
+Tính giá trị của biểu thức: 8,4 : 2 + 3,5 × 2 (M2 – 1,0đ) => 4,2 + 7 = 11,2 {2}
+Một mảnh đất hình thang có đáy lớn 45 m, đáy bé 35 m, chiều cao 20 m. (M2 – 2,0đ)<br>a) Tính diện tích mảnh đất.<br>b) Biết cứ 100 m<sup>2</sup> thu hoạch được 85 kg rau. Hỏi cả mảnh đất thu hoạch được bao nhiêu ki-lô-gam rau? => a) (45 + 35) × 20 : 2 = 800 (m<sup>2</sup>). b) 800 : 100 × 85 = 680 (kg). Đáp số: a) 800 m<sup>2</sup>; b) 680 kg. {5}
+Một cái bàn hình tròn có đường kính 1,2 m. Tính diện tích mặt bàn. (M3 – 1,0đ) => r = 1,2 : 2 = 0,6 (m); S = 0,6 × 0,6 × 3,14 = 1,1304 (m<sup>2</sup>). {3}` },
+      { id: "tv-ck1", term: "ck1", subj: "Tiếng Việt", mins: 70, title: "ĐỀ THI HỌC KÌ 1", book: "Kết nối tri thức với cuộc sống", raw: `
+#A. TIẾNG VIỆT (6,0 điểm)
+#1. Đọc hiểu văn bản (2,0 điểm) – Đọc đoạn văn sau và trả lời các câu hỏi:
+>Sáng sớm, sương còn đọng trắng trên những thảm cỏ. Mặt trời nhô lên sau rặng tre, rải nắng vàng như mật ong lên cánh đồng lúa chín. Gió thu khẽ khàng đưa tay vuốt ve từng bông lúa, làm cả cánh đồng gợn sóng như biển vàng. Bác nông dân đã ra đồng từ lúc nào, gương mặt rạng rỡ niềm vui được mùa. Tiếng chim hót líu lo trên cành như chào đón một ngày mới bắt đầu.
+Cảnh vật trong đoạn văn được tả vào thời điểm nào trong ngày? (0,5đ) | A. Buổi sáng sớm | B. Buổi trưa | C. Buổi chiều | D. Buổi tối => A
+Cánh đồng lúa chín được so sánh với hình ảnh nào? (0,5đ) | A. Biển vàng | B. Mật ong | C. Tấm thảm | D. Tấm gương => A
+Vì sao gương mặt bác nông dân rạng rỡ? (0,5đ) => Vì bác nông dân đang được mùa. {2}
+Đọc xong đoạn văn, em cảm nhận được điều gì về cảnh quê? (0,5đ) => Gợi ý: cảnh quê yên bình, tươi đẹp; em yêu quý cảnh quê và trân trọng công lao của người nông dân. {2}
+#2. Luyện từ và câu (4,0 điểm)
+Tìm 2 từ đồng nghĩa với từ “rạng rỡ”. (1,0đ) => Ví dụ: tươi tắn, hớn hở, hân hoan, phấn khởi (mỗi từ đúng 0,5đ). {1}
+Câu “Gió thu khẽ khàng đưa tay vuốt ve từng bông lúa” sử dụng biện pháp nghệ thuật nào? (0,5đ) | A. So sánh | B. Nhân hóa | C. Điệp từ | D. Ẩn dụ => B
+Nêu tác dụng của biện pháp nghệ thuật em vừa chọn ở câu trên. (0,5đ) => Làm cho gió trở nên gần gũi, sinh động, có tình cảm như con người. {2}
+Gạch chân các đại từ xưng hô trong câu: “Mình rất thích cánh đồng quê hương, còn cậu thì thích nơi nào?” (1,0đ) => mình, cậu (mỗi từ đúng 0,5đ). {1}
+Điền cặp quan hệ từ thích hợp vào chỗ chấm: “… trời nắng đẹp … em sẽ cùng bố ra đồng.” (1,0đ) => Nếu … thì … (hoặc: Hễ … thì …) {1}
+#B. TẬP LÀM VĂN (4,0 điểm)
+Em hãy viết bài văn tả một cảnh đẹp mà em yêu thích (ví dụ: cảnh sân trường buổi sáng, cánh đồng quê, công viên…). => Chấm theo thang bên dưới. {14}
+%Thang điểm Tập làm văn: Mở bài 0,5đ; Thân bài 2,5đ (nội dung 1,5đ + dùng từ, đặt câu 0,5đ + cảm xúc, sáng tạo 0,5đ); Kết bài 0,5đ; Chữ viết, chính tả, trình bày 0,5đ.
+%Đọc thành tiếng (kiểm tra riêng ở nhiều trường): gia sư chọn một đoạn trong sách Tiếng Việt 5 tập 1 cho học sinh đọc 1–2 phút, chấm phát âm, ngắt nghỉ, tốc độ.` },
+      { id: "en-ck1", term: "ck1", subj: "Tiếng Anh", mins: 40, title: "ĐỀ THI HỌC KÌ 1", book: "Global Success", raw: `
+#PART I. LISTENING (2,0 điểm) – Gia sư đọc to hai lần (lời đọc nằm ở phần đáp án)
+#I. Listen and circle the correct answer. (4 × 0,5đ)
+Where does Nam live? | A. in the city | B. in the countryside | C. in a flat => B
+What is Mai’s favourite food? | A. pasta | B. sandwiches | C. noodles => C
+What does Tom do in his free time? | A. He plays table tennis. | B. He plays basketball. | C. He swims. => A
+What would Linh like to be in the future? | A. a teacher | B. a doctor | C. a farmer => A
+#PART II. READING AND WRITING (6,0 điểm)
+#II. Read and circle the correct answer. (4 × 0,5đ)
+Where ___ you live? – I live in the countryside. | A. do | B. does | C. is => A
+My brother ___ football every Sunday. | A. play | B. plays | C. playing => B
+Can you tell me about ___ ? – Sure. I’m in Class 5A. | A. yourself | B. myself | C. himself => A
+What would you like to be in the future? – I’d like to ___ a pilot. | A. is | B. am | C. be => C
+#III. Read the passage and answer the questions. (4 × 0,5đ)
+>My name is Lan. I am ten years old and I am in Class 5B. I live in a flat in the city with my parents and my brother. In my free time, I like reading books and playing table tennis. In the future, I would like to be a teacher.
+Is Lan in Class 5A? => No, she isn’t. She is in Class 5B. {1}
+Where does Lan live? => She lives in a flat in the city. {1}
+What does Lan like doing in her free time? => She likes reading books and playing table tennis. {1}
+What would Lan like to be in the future? => She would like to be a teacher. {1}
+#IV. Reorder the words to make correct sentences. (2 × 0,5đ)
+live / in / I / the / countryside / . => I live in the countryside. {1}
+is / favourite / pasta / My / food / . => My favourite food is pasta. {1}
+#V. Write 3 sentences about yourself (name, class, where you live, favourite things). (1,0đ)
+Write about yourself. => Gợi ý: My name is … I am in Class … I live in … My favourite food is … {3}
+#PART III. SPEAKING (2,0 điểm) – Gia sư hỏi, học sinh trả lời (mỗi câu 0,5đ)
+Can you tell me about yourself? => I’m … I’m in Class … I live in … 
+What is your favourite food? => My favourite food is …
+What do you do in your free time? => I play table tennis / read books …
+What would you like to be in the future? => I’d like to be a …
+%Lời đọc Listening (đọc 2 lần): 1) “Hi, I’m Nam. I’m in Class 5A. I live in the countryside.” 2) “My name’s Mai. I like noodles very much. They are my favourite food.” 3) “Hello, I’m Tom. In my free time, I play table tennis with my brother.” 4) “I’m Linh. I like helping people. In the future, I would like to be a teacher.”` }
+    ];
+    const bankState = { term: "ck1", sel: "", key: false };
+    function parseExam(raw) {
+      let n = 0; const blocks = [], key = [];
+      raw.split("\n").forEach(line => {
+        line = line.trim(); if (!line) return;
+        if (line[0] === "#") { blocks.push({ t: "h", x: line.slice(1).trim() }); return; }
+        if (line[0] === ">") { blocks.push({ t: "p", x: line.slice(1).trim() }); return; }
+        if (line[0] === "%") { key.push({ n: "", a: line.slice(1).trim() }); return; }
+        let ans = "", lines = 0; const i = line.lastIndexOf(" => ");
+        if (i >= 0) { ans = line.slice(i + 4).replace(/\s*\{(\d+)\}\s*$/, (_, k) => { lines = +k; return ""; }); line = line.slice(0, i); }
+        else line = line.replace(/\s*\{(\d+)\}\s*$/, (_, k) => { lines = +k; return ""; });
+        const parts = line.split(" | "); n++;
+        blocks.push({ t: "q", n, stem: parts[0], opts: parts.slice(1), lines }); key.push({ n, a: ans });
+      });
+      return { blocks, key };
+    }
+    function examSheetHtml(ex) {
+      const { blocks, key } = parseExam(ex.raw), fm = formatMathHtml, name = getStudentName();
+      let pending = "", out = "";
+      blocks.forEach(b => {
+        let h;
+        if (b.t === "h") { pending += `<div class="sec-header">${fm(b.x)}</div>`; return; }
+        if (b.t === "p") h = `<div class="reading-box">${fm(b.x)}</div>`;
+        else h = `<div class="question-item"><div class="question-stem">${fm(`<strong>Câu ${b.n}.</strong> ${b.stem}`)}</div>${b.opts.length ? `<div class="${b.opts.some(o => o.length > 26) ? "mcq-single" : "mcq-grid"}">${b.opts.map(o => `<div>${fm(o)}</div>`).join("")}</div>` : ""}${renderWritingLines(b.lines)}</div>`;
+        out += pending ? `<div class="sec-head-group">${pending}${h}</div>` : h; pending = "";
+      });
+      const keyHtml = bankState.key ? `<div class="answer-box"><h3 style="margin:0 0 8px;color:#065f46;">🔑 ĐÁP ÁN & HƯỚNG DẪN CHẤM (dành cho gia sư)</h3><ul style="margin:0;padding-left:20px;">${key.map(k => `<li>${k.n ? `<b>Câu ${k.n}:</b> ` : ""}${fm(k.a)}</li>`).join("")}</ul></div>` : "";
+      return `<article class="paper-sheet exam-sheet ${linesOn() ? "" : "hide-lines"}" id="examSheet">
+        <table class="exam-head"><tr><td>PHÒNG GIÁO DỤC VÀ ĐÀO TẠO ……………<br><b>TRƯỜNG TIỂU HỌC ……………</b></td><td><b>${ex.title} NĂM HỌC 2026–2027</b><br>MÔN: ${ex.subj.toUpperCase()} – LỚP 5 (Bộ sách: ${ex.book})<br><i>Thời gian làm bài: ${ex.mins} phút</i></td></tr></table>
+        <p>Họ và tên: <span data-student class="student-blank">${esc(name)}</span> &nbsp; Lớp: 5……… &nbsp; Điểm: ………</p>${out}${keyHtml}</article>`;
+    }
+    function renderBankPanel() {
+      const terms = [["ck1", "Cuối kì 1"], ["gk2", "Giữa kì 2"], ["ck2", "Cuối kì 2"]], subs = ["Toán", "Tiếng Việt", "Tiếng Anh"];
+      const list = EXAM_BANK.filter(x => x.term === bankState.term);
+      if (!list.some(x => x.id === bankState.sel)) bankState.sel = list[0] ? list[0].id : "";
+      const ex = EXAM_BANK.find(x => x.id === bankState.sel);
+      $("renderArea").innerHTML = `<div class="bank-top no-print">
+        <div class="bank-row">${terms.map(([k, n]) => `<button class="btn ${k === bankState.term ? "btn-primary" : "btn-outline"}" onclick="bankState.term='${k}';bankState.sel='';renderBankPanel()">${n}</button>`).join("")}</div>
+        <div class="bank-row">${subs.map(s => { const e = list.find(x => x.subj === s); return e ? `<button class="btn ${e.id === bankState.sel ? "btn-success" : "btn-outline"}" onclick="bankState.sel='${e.id}';renderBankPanel()">${s}</button>` : `<button class="btn btn-outline" disabled title="Đề này chưa có trong bản hiện tại">${s} (sắp bổ sung)</button>`; }).join("")}
+          <label class="control-inline"><input type="checkbox" ${bankState.key ? "checked" : ""} onchange="bankState.key=this.checked;renderBankPanel()"> Hiện đáp án (gia sư)</label>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ In đề</button></div>
+        <p class="rd-note">Cấu trúc đề (số câu, thang điểm 10, mức M1–M2–M3, thời gian) theo mẫu đề thi trên VietJack và Lời Giải Hay; nội dung câu hỏi do gia sư biên soạn lại. ${list.length ? "" : "Đề giữa kì 2 và cuối kì 2 chưa có trong bản này."}</p></div>${ex ? examSheetHtml(ex) : ""}`;
+      applyStudent($("renderArea"), getStudentName());
+    }
+    async function examExportDocx() {
+      const ex = EXAM_BANK.find(x => x.id === bankState.sel);
+      if (!ex) { toast("Hãy chọn một đề trong Kho đề."); return; }
+      if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Bạn có thể dùng 'In đề' → 'Lưu dưới dạng PDF'."); return; }
+      try {
+        const D = window.docx, mode = $("fracModeSelect").value, { blocks, key } = parseExam(ex.raw), name = getStudentName();
+        const P = (html, o = {}) => new D.Paragraph({ alignment: o.center ? D.AlignmentType.CENTER : undefined, keepNext: !!o.keepNext, keepLines: true, spacing: { after: o.after ?? 100, line: 340 }, shading: o.shade ? { type: D.ShadingType.CLEAR, fill: "EFEFEF", color: "auto" } : undefined, indent: o.indent ? { left: o.indent } : undefined, tabStops: o.tabs, children: htmlToRuns(html, { size: o.size || 26, bold: o.bold, fracMode: mode }) });
+        const line = () => new D.Paragraph({ spacing: { before: 60, after: 60, line: 360 }, tabStops: [{ type: D.TabStopType.RIGHT, position: 9600, leader: D.LeaderType.UNDERSCORE }], children: [new D.TextRun({ children: ["\t"], font: "Times New Roman", size: 26 })] });
+        const kids = [P("PHÒNG GIÁO DỤC VÀ ĐÀO TẠO ……………     TRƯỜNG TIỂU HỌC ……………", { size: 22 }), P(`${ex.title} NĂM HỌC 2026–2027`, { center: 1, bold: 1, size: 30, after: 40 }), P(`MÔN: ${ex.subj.toUpperCase()} – LỚP 5 (Bộ sách: ${ex.book}) – Thời gian làm bài: ${ex.mins} phút`, { center: 1, after: 120 }), P(`Họ và tên: ${name || "………………………………"}     Lớp: 5………     Điểm: ………`, { after: 160 })];
+        const four = [2500, 5000, 7500].map(position => ({ type: D.TabStopType.LEFT, position }));
+        blocks.forEach(b => {
+          if (b.t === "h") kids.push(P(b.x, { bold: 1, shade: 1, keepNext: 1 }));
+          else if (b.t === "p") kids.push(P(b.x, { indent: 200, after: 140 }));
+          else {
+            kids.push(P(`<strong>Câu ${b.n}.</strong> ${b.stem}`, { keepNext: !!(b.opts.length || b.lines) }));
+            if (b.opts.length) { if (b.opts.some(o => o.length > 26)) b.opts.forEach(o => kids.push(P(o, { indent: 400, after: 40 }))); else kids.push(P(b.opts.join("\t"), { tabs: four, indent: 400 })); }
+            if (linesOn()) for (let i = 0; i < b.lines; i++) kids.push(line());
+          }
+        });
+        if (bankState.key) { kids.push(new D.Paragraph({ children: [new D.PageBreak()] }), P("ĐÁP ÁN & HƯỚNG DẪN CHẤM (dành cho gia sư)", { bold: 1, shade: 1 })); key.forEach(k => kids.push(P((k.n ? `<strong>Câu ${k.n}:</strong> ` : "") + k.a, { after: 70 }))); }
+        const doc = new D.Document({ creator: "Sổ Tay Gia Sư", title: `${ex.title} ${ex.subj}`, styles: { default: { document: { run: { font: "Times New Roman", size: 26 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 800, right: 850, bottom: 800, left: 850 } } }, children: kids }] });
+        saveBlob(await D.Packer.toBlob(doc), `DeThi_${ex.term.toUpperCase()}_${slug(ex.subj)}${bankState.key ? "_DapAn" : ""}.docx`);
+      } catch (err) { console.error(err); alert("Xuất Word gặp lỗi: " + err.message); }
+    }
+
     // Khởi tạo giao diện
     (function init() {
       const savedName = lsGet(STORAGE_PREFIX + "student_name");
@@ -2441,6 +2853,8 @@
       applyStudent(document, getStudentName());
       renderSessionCards();
       renderWorksheet();
+      updateExamPill(); monthToast();
+      const rm = document.querySelector(".roadmap"); if (rm && getExams().ck1 < todayStr()) rm.style.display = "none";
     })();
   </script>
 </body>
