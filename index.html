@@ -715,9 +715,12 @@
     .exam-head td { width: 50%; text-align: center; vertical-align: top; padding: 2px 6px; }
     @media (max-width: 700px) { .rd-row { grid-template-columns: 1fr; } }
     @media print { .rd-row, .mr-table tr, .exam-head { break-inside: avoid; page-break-inside: avoid; } .rd-month { break-after: avoid; } }
+    .t24 { min-width: 110px; }
+    .rd-when .t24 { width: 96px; }
   </style>
 </head>
 <body>
+<datalist id="timeList"><option value="08:00"><option value="09:00"><option value="14:00"><option value="15:00"><option value="16:00"><option value="17:00"><option value="18:00"><option value="18:30"><option value="19:00"><option value="19:30"><option value="20:00"><option value="20:30"><option value="21:00"></datalist>
   <div class="app-shell">
     <!-- TOPBAR -->
     <header class="topbar no-print">
@@ -2310,7 +2313,9 @@
     }
 
     function logCardHtml(e) {
-      const inp = (f, label, type, ph) => `<label class="lg-f"><span>${label}</span><input data-id="${e.id}" data-f="${f}" type="${type || "text"}" value="${esc(e[f] ?? "")}" placeholder="${esc(ph || "")}"></label>`;
+      const inp = (f, label, type, ph) => type === "time"
+        ? `<label class="lg-f"><span>${label}</span><input class="t24" data-id="${e.id}" data-f="${f}" type="text" list="timeList" maxlength="8" autocomplete="off" value="${esc(e[f] ?? "")}" placeholder="VD: 18:00 hoặc 18h30"></label>`
+        : `<label class="lg-f"><span>${label}</span><input data-id="${e.id}" data-f="${f}" type="${type || "text"}" value="${esc(e[f] ?? "")}" placeholder="${esc(ph || "")}"></label>`;
       const area = (f, label, ph, rows) => `<label class="lg-f lg-wide"><span>${label}</span><textarea data-id="${e.id}" data-f="${f}" rows="${rows || 2}" placeholder="${esc(ph || "")}">${esc(e[f] || "")}</textarea></label>`;
       const sel = (f, label, opts) => `<label class="lg-f"><span>${label}</span><select data-id="${e.id}" data-f="${f}">${opts.map((o, i) => { const v = f === "rating" ? i : o; return `<option value="${esc(v)}" ${String(e[f]) === String(v) ? "selected" : ""}>${esc(o)}</option>`; }).join("")}</select></label>`;
       const custom = e.sid <= 0;
@@ -2373,6 +2378,12 @@
       const e = logData.find(x => x.id === t.dataset.id);
       if (!e) return;
       const f = t.dataset.f;
+      if (f === "time" || f === "start" || f === "end") {
+        if (ev.type !== "change") return;
+        const n = normTime(t.value);
+        if (n === null) { toast("Giờ chưa đúng. Hãy gõ kiểu 24 giờ, ví dụ 18:00 hoặc 18h30."); t.value = e[f] || ""; return; }
+        t.value = n;
+      }
       if (f === "date" && e.date0 === undefined) e.date0 = e.date;
       e[f] = (f === "rating" || f === "dur") ? Number(t.value) : t.value;
       if (f === "date" && ev.type === "change" && e.date0 && e.date0 !== e.date) { (e.moved = e.moved || []).push({ from: e.date0, to: e.date }); e.date0 = e.date; }
@@ -2481,6 +2492,23 @@
     // v4: CẢ NĂM HỌC – LỊCH/LỘ TRÌNH, DỜI LỊCH, BÁO CÁO THÁNG, KHO ĐỀ
     // =========================================================================
     const NOSHEET = ["tutor", "log", "road", "bank"];
+    // Chấp nhận: 18, 18h, 18h30, 18:30, 18.30, 1830, 6pm, 6h30ch, 6sa ... -> "HH:MM" (24 giờ); rỗng -> ""; sai -> null
+    function normTime(v) {
+      v = String(v || "").trim().toLowerCase().replace(/\s+/g, "");
+      if (!v) return "";
+      let h, mi = 0, ap = "", m;
+      if ((m = /^(\d{2})(\d{2})$/.exec(v))) { h = +m[1]; mi = +m[2]; }
+      else if ((m = /^(\d{1,2})(?:[:h.](\d{0,2}))?(am|pm|sa|ch)?$/.exec(v))) { h = +m[1]; mi = m[2] ? +m[2] : 0; ap = m[3] || ""; }
+      else return null;
+      if (ap === "pm" || ap === "ch") { if (h < 12) h += 12; } else if ((ap === "am" || ap === "sa") && h === 12) h = 0;
+      if (h > 23 || mi > 59) return null;
+      return String(h).padStart(2, "0") + ":" + String(mi).padStart(2, "0");
+    }
+    function roadTime(id, el) {
+      const n = normTime(el.value);
+      if (!n) { toast("Giờ chưa đúng. Hãy gõ kiểu 24 giờ, ví dụ 18:00 hoặc 18h30."); renderRoadPanel(); return; }
+      roadSet(id, "time", n);
+    }
     const todayStr = () => new Date().toLocaleDateString("sv", { timeZone: "Asia/Ho_Chi_Minh" });
     const monthKey = d => /^\d{4}-\d{2}/.test(d || "") ? d.slice(0, 7) : "";
     const monthLabel = k => k.slice(5) + "/" + k.slice(0, 4);
@@ -2636,7 +2664,7 @@
     function roadRowHtml(e) {
       const sug = roadOpen === e.id ? `<div class="rd-sug">Gợi ý ngày còn trống: ${freeDays(e).map(d => `<button class="chip" onclick="roadPick('${e.id}','${d}')">${fmtDow(d)} ${fmtDate(d).slice(0, 5)}</button>`).join("") || "không có"}</div>` : "";
       return `<div class="rd-row ${e.status === "Nghỉ/Hủy" ? "cancel" : ""} ${isTaught(e) ? "done" : ""}">
-        <div class="rd-when"><b>${fmtDow(e.date)}</b><input type="date" value="${esc(e.date)}" onchange="roadSet('${e.id}','date',this.value)"><input type="time" value="${esc(e.time || "")}" onchange="roadSet('${e.id}','time',this.value)"></div>
+        <div class="rd-when"><b>${fmtDow(e.date)}</b><input type="date" value="${esc(e.date)}" onchange="roadSet('${e.id}','date',this.value)"><input type="text" class="t24" list="timeList" maxlength="8" autocomplete="off" placeholder="18:00" value="${esc(e.time || "")}" onchange="roadTime('${e.id}',this)"></div>
         <div class="rd-main"><div class="rd-title">${esc(e.label)}</div>${e.goal ? `<div class="rd-goal">🎯 ${esc(e.goal)}</div>` : ""}${movedBadge(e)}</div>
         <div class="rd-side no-print"><select onchange="roadSet('${e.id}','status',this.value)">${LOG_STATUS.map(s => `<option${s === e.status ? " selected" : ""}>${s}</option>`).join("")}</select><button class="btn btn-outline" onclick="roadToggle('${e.id}')">↔ Dời lịch</button></div>${sug}</div>`;
     }
