@@ -2365,6 +2365,7 @@
           <div class="log-actions no-print">
             <button class="btn btn-outline" onclick="logDraftParent('${e.id}')">✨ Soạn nhanh nhận xét</button>
             <button class="btn btn-outline" onclick="logCopyParent('${e.id}')">📋 Sao chép nhận xét</button>
+            <button class="btn btn-success" onclick="logExportOneDocx('${e.id}')">📄 Xuất Word nhận xét buổi này</button>
           </div>
         </div>`;
     }
@@ -2378,7 +2379,6 @@
             <div class="log-sum" id="logSummary">${logSummaryInner()}</div>
             <div class="log-actions no-print">
               <button class="btn btn-outline" onclick="logAdd()">➕ Thêm buổi</button>
-              <button class="btn btn-outline" onclick="logExportCsv()">📊 Xuất CSV (Excel)</button>
               <button class="btn btn-success" onclick="logExportDocx()">📥 Xuất Word</button>
               <button class="btn btn-primary" onclick="window.print()">🖨️ In</button>
             </div>
@@ -2488,7 +2488,7 @@
         para("NHẬN XÉT TỪNG BUỔI", { size: 26, bold: true, after: 100, keepNext: true })
       ];
       logData.forEach(e => {
-        const items = [["Nội dung đã dạy", e.done], ["Mức độ tiếp thu", e.rating ? LOG_RATING[e.rating] : ""], ["Kết quả BTVN buổi trước", e.hwResult], ["Điểm mạnh", e.strong], ["Cần cải thiện", e.weak], ["BTVN đã giao", e.hw], ["Nhận xét gửi phụ huynh", e.parent], ["Ghi chú", e.note]].filter(x => x[1]);
+        const items = [["Nội dung đã dạy", e.done], ["Mức độ tiếp thu", e.rating ? LOG_RATING[e.rating] : ""], ["Kết quả BTVN buổi trước", e.hwResult], ["Điểm mạnh", e.strong], ["Cần cải thiện", e.weak], ["BTVN đã giao", e.hw], ["Nhận xét gửi phụ huynh", e.parent]].filter(x => x[1]);
         if (!items.length) return;
         kids.push(para(`${e.label} – ${fmtDow(e.date)} ${fmtDate(e.date)}`, { bold: true, after: 50, keepNext: true }));
         items.forEach(([k, v]) => kids.push(new D.Paragraph({ spacing: { after: 50 }, children: [run(k + ": ", { bold: true }), run(v)] })));
@@ -2501,7 +2501,7 @@
       });
     }
     async function logExportDocx() {
-      if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Hãy dùng Xuất CSV hoặc In."); return; }
+      if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Hãy dùng nút In."); return; }
       try { saveBlob(await window.docx.Packer.toBlob(buildLogDocx()), `ChamCong_NhanXet_${slug(getStudentName())}.docx`); }
       catch (err) { console.error(err); alert("Xuất Word gặp lỗi: " + err.message); }
     }
@@ -2740,7 +2740,7 @@
       return `<div class="log-top no-print"><div class="log-actions">
         <label class="control-inline">Hiển thị tháng: <select onchange="logMonth=this.value;renderLogPanel()"><option value="all"${logMonth === "all" ? " selected" : ""}>Tất cả</option>${ms.map(m => `<option value="${m}"${m === logMonth ? " selected" : ""}>${monthLabel(m)}</option>`).join("")}</select></label>
         ${rateControlsHtml()}
-        <button class="btn btn-outline" onclick="logExportMonthCsv()">📊 CSV theo tháng</button></div></div>`;
+        </div></div>`;
     }
     const logVisible = () => [...logData].sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || (a.time || "").localeCompare(b.time || "")).filter(e => logMonth === "all" || monthKey(e.date) === logMonth);
     function logExportMonthCsv() {
@@ -3205,7 +3205,7 @@ What would you like to be in the future? => I’d like to be a …
         <label class="control-inline">Tháng: <select onchange="stmtMonth=this.value;renderStmtPanel()">${opts.map(m => `<option value="${m}"${m === stmtMonth ? " selected" : ""}>${monthLabel(m)}</option>`).join("")}</select></label>
         ${rateControlsHtml()}
         <label class="control-inline">Gia sư: <input type="text" value="${esc(lsGet(TUTOR_KEY) || "")}" placeholder="Họ tên gia sư" onchange="lsSet(TUTOR_KEY,this.value.trim());renderStmtPanel()" style="width:160px"></label></div>
-        <div class="bank-row"><button class="btn btn-primary" onclick="window.print()">🖨️ In / Lưu PDF</button><button class="btn btn-success" onclick="stmtExportDocx()">📥 Xuất Word</button><button class="btn btn-outline" onclick="stmtExportCsv()">📊 CSV</button><button class="btn btn-outline" onclick="stmtCopy()">📋 Sao chép tin nhắn gửi phụ huynh</button></div>
+        <div class="bank-row"><button class="btn btn-primary" onclick="window.print()">🖨️ In / Lưu PDF</button><button class="btn btn-success" onclick="stmtExportDocx()">📥 Xuất Word</button><button class="btn btn-outline" onclick="stmtCopy()">📋 Sao chép tin nhắn gửi phụ huynh</button></div>
         <p class="rd-note">Bảng tự lấy các buổi “Đã dạy / Dạy bù” trong tháng ở tab Chấm công. Tiền buổi = số giờ × học phí mỗi giờ (làm tròn theo mục bên trên); buổi nào có nhập học phí tay thì lấy theo số đó.</p></div>${stmtSheetHtml(stmtMonth, stmtRows(stmtMonth))}`;
       applyStudent($("renderArea"), getStudentName());
     }
@@ -3240,6 +3240,29 @@ What would you like to be in the future? => I’d like to be a …
         kids.push(sign);
         const doc = new D.Document({ creator: "Sổ Tay Gia Sư", title: "Bảng chấm công", styles: { default: { document: { run: { font: "Times New Roman", size: 24 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 800, right: 850, bottom: 800, left: 850 } } }, children: kids }] });
         saveBlob(await D.Packer.toBlob(doc), `BangChamCong_${stmtMonth}_${slug(getStudentName())}.docx`);
+      } catch (err) { console.error(err); alert("Xuất Word gặp lỗi: " + err.message); }
+    }
+
+
+    // ---- Xuất Word nhận xét RIÊNG TỪNG BUỔI (gửi phụ huynh; không kèm ghi chú riêng của gia sư và không có tiền) ----
+    async function logExportOneDocx(id) {
+      logData = loadLog();
+      const e = logData.find(x => x.id === id); if (!e) return;
+      const items = [["Nội dung đã dạy", e.done], ["Mức độ tiếp thu", e.rating ? LOG_RATING[e.rating] : ""], ["Kết quả bài tập về nhà buổi trước", e.hwResult], ["Điểm mạnh", e.strong], ["Cần cải thiện", e.weak], ["Bài tập về nhà đã giao / dặn dò", e.hw], ["Nhận xét của gia sư", e.parent]].filter(x => x[1] && String(x[1]).trim());
+      if (!items.length) { toast("Buổi này chưa có nhận xét. Hãy nhập các ô phía trên hoặc bấm “Soạn nhanh nhận xét”."); return; }
+      if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Bạn có thể dùng nút “Sao chép nhận xét” để gửi qua tin nhắn."); return; }
+      try {
+        const D = window.docx, nm = getStudentName() || "………………………………", tm = timesOf(e);
+        const run = (text, o = {}) => new D.TextRun({ text: String(text), font: "Times New Roman", size: o.size || 26, bold: o.bold, italics: o.italics });
+        const para = (children, o = {}) => new D.Paragraph({ alignment: o.center ? D.AlignmentType.CENTER : undefined, spacing: { after: o.after ?? 100, line: 340 }, keepNext: !!o.keepNext, keepLines: true, children });
+        const kids = [para([run("NHẬN XÉT BUỔI HỌC", { size: 32, bold: true })], { center: 1, after: 160 }),
+          para([run("Học sinh: ", { bold: true }), run(nm), run("     Lớp: ", { bold: true }), run("5")]),
+          para([run("Buổi học: ", { bold: true }), run(e.label || "")]),
+          para([run("Ngày: ", { bold: true }), run(`${fmtDow(e.date)}, ${fmtDate(e.date)}`), ...(tm.from ? [run("     Thời gian: ", { bold: true }), run(`${tm.from} – ${tm.to}${tm.est ? " (dự kiến)" : ` (${fmtDur(minsOf(e))})`}`)] : [])], { after: 180 })];
+        items.forEach(([k, v]) => kids.push(para([run(k + ": ", { bold: true }), run(v)], { after: 120 })));
+        kids.push(para([run(" ")], { after: 200 }), para([run("Gia sư: ", { bold: true }), run(lsGet(TUTOR_KEY) || "………………………………")], { after: 60 }));
+        const doc = new D.Document({ creator: "Sổ Tay Gia Sư", title: "Nhận xét buổi học", styles: { default: { document: { run: { font: "Times New Roman", size: 26 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1000, right: 1000, bottom: 1000, left: 1100 } } }, children: kids }] });
+        saveBlob(await D.Packer.toBlob(doc), `NhanXet_${e.date}_${slug(e.label || "buoi").slice(0, 40)}.docx`);
       } catch (err) { console.error(err); alert("Xuất Word gặp lỗi: " + err.message); }
     }
 
