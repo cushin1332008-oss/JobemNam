@@ -717,6 +717,18 @@
     @media print { .rd-row, .mr-table tr, .exam-head { break-inside: avoid; page-break-inside: avoid; } .rd-month { break-after: avoid; } }
     .t24 { min-width: 110px; }
     .rd-when .t24 { width: 96px; }
+    /* ===== v6: bảng chấm công gửi phụ huynh ===== */
+    .stmt-sheet { background: #fff; border: 1px solid #d1d5db; border-radius: 10px; padding: 22px 26px; max-width: 900px; margin: 0 auto; font: 14px/1.5 "Times New Roman", serif; color: #111; }
+    .stmt-sheet h2 { text-align: center; margin: 0 0 10px; font-size: 18px; }
+    .stmt-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+    .stmt-table th, .stmt-table td { border: 1px solid #333; padding: 5px 6px; text-align: center; }
+    .stmt-table td.l { text-align: left; } .stmt-table td.r { text-align: right; }
+    .stmt-table th { background: #efefef; }
+    .stmt-note { font-size: 12.5px; margin: 4px 0; } .stmt-note.warn { color: #b45309; }
+    .stmt-sign { display: flex; justify-content: space-around; text-align: center; margin-top: 26px; min-height: 90px; }
+    .lg-hours small { color: #4b5563; font-weight: 400; }
+    @media (max-width: 700px) { .stmt-sheet { padding: 12px; overflow-x: auto; } }
+    @media print { .stmt-sheet { border: 0; padding: 0; max-width: none; } .stmt-table tr, .stmt-sign { break-inside: avoid; page-break-inside: avoid; } }
   </style>
 </head>
 <body>
@@ -752,6 +764,7 @@
           <button class="tab-btn" data-view="log" onclick="switchView('log')">📒 Chấm công & Nhận xét</button>
           <button class="tab-btn" data-view="road" onclick="switchView('road')">📅 Lộ trình & Lịch</button>
           <button class="tab-btn" data-view="bank" onclick="switchView('bank')">📚 Kho đề</button>
+          <button class="tab-btn" data-view="stmt" onclick="switchView('stmt')">🧾 Bảng chấm công</button>
         </div>
 
         <div class="action-group">
@@ -817,7 +830,7 @@
         date: "13/12/2026",
         dayName: "Chủ nhật (chiều), 13/12/2026",
         subject: "Ôn tập Toán 5 (Phần 1)",
-        shortTitle: "Ôn Toán: Phân số – Số thập phân – Đơn vị đo",
+        shortTitle: "Tổng ôn Toán HK1: Số thập phân – Phép tính – Đơn vị đo – Hình phẳng",
         topic: "Ôn HK1 (Chủ đề 1–4): Phân số, hỗn số, số thập phân, 4 phép tính, làm tròn & đổi đơn vị (ha, km²)",
         deadline: "Buổi học kế tiếp (Thứ Ba, 15/12/2026)",
         duration: "85 phút",
@@ -1050,7 +1063,7 @@
         date: "15/12/2026",
         dayName: "Thứ Ba (tối), 15/12/2026",
         subject: "Ôn tập Tiếng Việt 5 (Học kì 1)",
-        shortTitle: "Ôn Tiếng Việt: Đọc hiểu, LTVC & Tả phong cảnh",
+        shortTitle: "Tổng ôn Tiếng Việt HK1: Đọc hiểu, LTVC & Tả phong cảnh",
         topic: "Ôn HK1: Đọc hiểu • Đại từ • Từ đồng nghĩa • Từ đa nghĩa • Dấu gạch ngang • Điệp từ, điệp ngữ • Kết từ • Tả phong cảnh",
         deadline: "Buổi học kế tiếp (Thứ Tư, 16/12/2026)",
         duration: "120 phút",
@@ -1270,7 +1283,7 @@
         date: "16/12/2026",
         dayName: "Thứ Tư (tối), 16/12/2026 – phần 1",
         subject: "Ôn tập Tiếng Anh 5 (Unit 1–10)",
-        shortTitle: "Ôn Tiếng Anh: Global Success Unit 1–10",
+        shortTitle: "Tổng ôn Tiếng Anh HK1: Units 1–10",
         topic: "Ôn HK1: từ vựng & mẫu câu từ Unit 1 (All about me) đến Unit 10 (Our school trip)",
         deadline: "Làm xong trước giờ thi (18/12/2026)",
         duration: "70 phút",
@@ -1525,7 +1538,7 @@
         date: "13/12 & 16/12/2026",
         dayName: "Chủ nhật 13/12 (Hình học) & Thứ Tư 16/12 (Tổng duyệt)",
         subject: "Ôn tập Toán 5 (Phần 2) & Tổng duyệt",
-        shortTitle: "Ôn Hình học & Tổng duyệt trước giờ thi",
+        shortTitle: "Tổng duyệt HK1: Hình học & đề thi thử",
         topic: "Ôn HK1 (Chủ đề 5): Tam giác – Hình thang – Hình tròn & luyện đề tổng hợp trước ngày thi 18/12",
         deadline: "Sẵn sàng thi Cuối Kì 1 (18/12/2026)",
         duration: "65 phút (CN 13/12) + 50 phút (T4 16/12)",
@@ -1947,6 +1960,7 @@
       const s = SESSIONS.find(item => item.id === currentSessionId);
       const area = $("renderArea"), resetBtn = $("resetEditBtn"), name = getStudentName();
 
+      if (currentView === "stmt") { resetBtn.style.display = "none"; renderStmtPanel(); return; }
       if (currentView === "road") { resetBtn.style.display = "none"; renderRoadPanel(); return; }
       if (currentView === "bank") { resetBtn.style.display = "none"; renderBankPanel(); return; }
       if (currentView === "log") { resetBtn.style.display = "none"; renderLogPanel(); return; }
@@ -2255,6 +2269,7 @@
     }
 
     async function exportDocx() {
+      if (currentView === "stmt") return stmtExportDocx();
       if (currentView === "bank") return examExportDocx();
       if (NOSHEET.includes(currentView)) { toast("Hãy chọn tab phiếu (trên lớp hoặc BTVN) để xuất Word."); return; }
       if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Bạn có thể dùng 'In phiếu' → 'Lưu dưới dạng PDF'."); return; }
@@ -2306,7 +2321,7 @@
     const fmtDow = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? DOW[new Date(+m[1], +m[2] - 1, +m[3]).getDay()] : ""; };
     const isTaught = e => e.status === "Đã dạy" || e.status === "Dạy bù";
     const logTitle = e => `${fmtDow(e.date)} ${fmtDate(e.date)} • ${e.status}`;
-    function logTotals() { let n = 0, h = 0, f = 0; logData.forEach(e => { if (isTaught(e)) { n++; h += logHours(e); f += Number(e.fee) || 0; } }); return { n, h, f }; }
+    function logTotals() { let n = 0, h = 0, f = 0; logData.forEach(e => { if (isTaught(e)) { n++; h += logHours(e); f += feeOf(e); } }); return { n, h, f }; }
     function logSummaryInner() {
       const t = logTotals();
       return `<span><b>${t.n}</b> buổi đã dạy</span><span><b>${fmtH(t.h)}</b> giờ</span><span><b>${fmtMoney(t.f)}</b> đồng</span>`;
@@ -2331,7 +2346,9 @@
             ${inp("start", "Giờ bắt đầu", "time")}
             ${inp("end", "Giờ kết thúc", "time")}
             <div class="lg-f"><span>Số giờ</span><div class="lg-hours"><b id="h_${e.id}">${fmtH(logHours(e))}</b> giờ</div></div>
-            ${inp("fee", "Học phí buổi (đồng)", "number", "VD: 200000")}
+            ${inp("rate", "Giá mỗi giờ riêng (đồng) – để trống = dùng giá chung", "number", String(getHourRate() || "VD: 150000"))}
+            ${inp("fee", "Học phí nhập tay (đồng) – để trống = tự tính theo giờ", "number")}
+            <div class="lg-f"><span>Thành tiền buổi này</span><div class="lg-hours"><b id="f_${e.id}">${fmtMoney(feeOf(e))}</b> đồng<br><small id="fn_${e.id}">${esc(feeNote(e))}</small></div></div>
           </div>
           <div class="log-grid">
             ${area("done", "Nội dung đã dạy thực tế", "VD: Phép nhân số thập phân, bài 1–9 Phần III")}
@@ -2387,13 +2404,15 @@
       if (f === "date" && e.date0 === undefined) e.date0 = e.date;
       e[f] = (f === "rating" || f === "dur") ? Number(t.value) : t.value;
       if (f === "date" && ev.type === "change" && e.date0 && e.date0 !== e.date) { (e.moved = e.moved || []).push({ from: e.date0, to: e.date }); e.date0 = e.date; }
-      if (f === "status" && isTaught(e) && !Number(e.fee) && getDefaultFee()) { e.fee = String(getDefaultFee()); const fi = document.querySelector(`input[data-id="${e.id}"][data-f="fee"]`); if (fi) fi.value = e.fee; }
+      if (isTaught(e) && !e.rate && getHourRate() && (f === "status" || f === "start" || f === "end")) e.rate = String(getHourRate());
       if (t.tagName === "TEXTAREA") { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
       saveLog();
       const h = $("h_" + e.id); if (h) h.textContent = fmtH(logHours(e));
       const ti = $("t_" + e.id); if (ti) ti.textContent = logTitle(e);
       const sm = $("logSummary"); if (sm) sm.innerHTML = logSummaryInner();
       const mr = $("monthReport"); if (mr) mr.innerHTML = monthReportHtml();
+      const fe = $("f_" + e.id); if (fe) fe.textContent = fmtMoney(feeOf(e));
+      const fnn = $("fn_" + e.id); if (fnn) fnn.textContent = feeNote(e);
     }
     document.addEventListener("input", logInput);
     document.addEventListener("change", logInput);
@@ -2434,7 +2453,7 @@
     function logCsv() {
       const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const head = ["Buổi", "Ngày", "Giờ bắt đầu", "Giờ kết thúc", "Số giờ", "Trạng thái", "Học phí", "Nội dung đã dạy", "Mức tiếp thu", "Kết quả BTVN", "Điểm mạnh", "Cần cải thiện", "BTVN giao", "Nhận xét phụ huynh", "Ghi chú"];
-      const rows = logData.map(e => [e.label, fmtDate(e.date), e.start, e.end, fmtH(logHours(e)), e.status, e.fee, e.done, LOG_RATING[e.rating || 0], e.hwResult, e.strong, e.weak, e.hw, e.parent, e.note]);
+      const rows = logData.map(e => [e.label, fmtDate(e.date), e.start, e.end, fmtH(logHours(e)), e.status, feeOf(e) || "", e.done, LOG_RATING[e.rating || 0], e.hwResult, e.strong, e.weak, e.hw, e.parent, e.note]);
       return "\ufeff" + [head, ...rows].map(r => r.map(q).join(",")).join("\r\n");
     }
     function logExportCsv() { saveBlob(new Blob([logCsv()], { type: "text/csv;charset=utf-8" }), `ChamCong_${slug(getStudentName())}.csv`); }
@@ -2461,7 +2480,7 @@
           rows: [
             new D.TableRow({ tableHeader: true, cantSplit: true, children: ["Ngày", "Buổi / Nội dung", "Giờ", "Số giờ", "Trạng thái", "Học phí (đồng)"].map((h, i) => cell(h, W[i], true)) }),
             ...logData.map(e => new D.TableRow({ cantSplit: true, children: [
-              `${fmtDow(e.date)} ${fmtDate(e.date)}`, e.label, (e.start && e.end) ? `${e.start}–${e.end}` : "", fmtH(logHours(e)), e.status, e.fee ? fmtMoney(e.fee) : ""
+              `${fmtDow(e.date)} ${fmtDate(e.date)}`, e.label, (e.start && e.end) ? `${e.start}–${e.end}` : "", fmtH(logHours(e)), e.status, feeOf(e) ? fmtMoney(feeOf(e)) : ""
             ].map((v, i) => cell(v, W[i], false)) }))
           ]
         }),
@@ -2491,7 +2510,7 @@
     // =========================================================================
     // v4: CẢ NĂM HỌC – LỊCH/LỘ TRÌNH, DỜI LỊCH, BÁO CÁO THÁNG, KHO ĐỀ
     // =========================================================================
-    const NOSHEET = ["tutor", "log", "road", "bank"];
+    const NOSHEET = ["tutor", "log", "road", "bank", "stmt"];
     // Chấp nhận: 18, 18h, 18h30, 18:30, 18.30, 1830, 6pm, 6h30ch, 6sa ... -> "HH:MM" (24 giờ); rỗng -> ""; sai -> null
     function normTime(v) {
       v = String(v || "").trim().toLowerCase().replace(/\s+/g, "");
@@ -2617,8 +2636,8 @@
     }
     function ensureRoad(d) {
       let changed = false;
-      const meta = { x0: { subj: "", time: "19:00", dur: 120 }, s1: { subj: "Toán", time: "15:00", dur: 150 }, s2: { subj: "Tiếng Việt", time: "19:00", dur: 120 }, s3: { subj: "Tiếng Anh", time: "19:00", dur: 70 }, s4: { subj: "Tổng duyệt", time: "20:10", dur: 50 } };
-      d.forEach(e => { const m = meta[e.id]; if (!m) return; if (e.subj === undefined) { e.subj = m.subj; changed = true; } if (!e.time) { e.time = m.time; changed = true; } if (!e.dur) { e.dur = m.dur; changed = true; } });
+      const meta = { x0: { subj: "", time: "19:00", dur: 120 }, s1: { subj: "Toán", time: "15:00", dur: 150, goal: "Tổng ôn HK1 – Toán: số thập phân, 4 phép tính, đơn vị đo diện tích, hình phẳng" }, s2: { subj: "Tiếng Việt", time: "19:00", dur: 120, goal: "Tổng ôn HK1 – Tiếng Việt: đọc hiểu, luyện từ và câu, tả cảnh" }, s3: { subj: "Tiếng Anh", time: "19:00", dur: 70, goal: "Tổng ôn HK1 – Tiếng Anh: Units 1–10" }, s4: { subj: "Tổng duyệt", time: "20:10", dur: 50, goal: "Tổng duyệt HK1: hình học và đề thi thử trước ngày thi" } };
+      d.forEach(e => { const m = meta[e.id]; if (!m) return; if (e.subj === undefined) { e.subj = m.subj; changed = true; } if (!e.time) { e.time = m.time; changed = true; } if (!e.dur) { e.dur = m.dur; changed = true; } if (m.goal && e.goal === undefined) { e.goal = m.goal; changed = true; } });
       if (!d.some(e => e.id === "r1")) { buildRoad().forEach(e => d.push(e)); changed = true; }
       if (changed) lsSet(LOG_KEY, JSON.stringify(d));
       return d;
@@ -2650,7 +2669,7 @@
     let roadShow = "upcoming", roadOpen = "";
     function roadSet(id, f, v) {
       const e = logData.find(x => x.id === id); if (!e) return;
-      if (f === "status") { e.status = v; if (isTaught(e) && !e.fee && getDefaultFee()) e.fee = String(getDefaultFee()); saveLog(); }
+      if (f === "status") { e.status = v; if (isTaught(e) && !e.rate && getHourRate()) e.rate = String(getHourRate()); saveLog(); }
       else {
         const d = f === "date" ? v : e.date, t = f === "time" ? v : (e.time || "");
         if (!d) { toast("Hãy chọn ngày hợp lệ."); renderRoadPanel(); return; }
@@ -2666,7 +2685,7 @@
       return `<div class="rd-row ${e.status === "Nghỉ/Hủy" ? "cancel" : ""} ${isTaught(e) ? "done" : ""}">
         <div class="rd-when"><b>${fmtDow(e.date)}</b><input type="date" value="${esc(e.date)}" onchange="roadSet('${e.id}','date',this.value)"><input type="text" class="t24" list="timeList" maxlength="8" autocomplete="off" placeholder="18:00" value="${esc(e.time || "")}" onchange="roadTime('${e.id}',this)"></div>
         <div class="rd-main"><div class="rd-title">${esc(e.label)}</div>${e.goal ? `<div class="rd-goal">🎯 ${esc(e.goal)}</div>` : ""}${movedBadge(e)}</div>
-        <div class="rd-side no-print"><select onchange="roadSet('${e.id}','status',this.value)">${LOG_STATUS.map(s => `<option${s === e.status ? " selected" : ""}>${s}</option>`).join("")}</select><button class="btn btn-outline" onclick="roadToggle('${e.id}')">↔ Dời lịch</button></div>${sug}</div>`;
+        <div class="rd-side no-print"><select onchange="roadSet('${e.id}','status',this.value)">${LOG_STATUS.map(s => `<option${s === e.status ? " selected" : ""}>${s}</option>`).join("")}</select>${sheetBtns(e)}<button class="btn btn-outline" onclick="roadToggle('${e.id}')">↔ Dời lịch</button></div>${sug}</div>`;
     }
     function renderRoadPanel() {
       logData = loadLog();
@@ -2700,7 +2719,7 @@
       logData.forEach(e => {
         const k = monthKey(e.date); if (!k) return;
         const o = m[k] = m[k] || { n: 0, h: 0, f: 0, plan: 0, cancel: 0, miss: 0 };
-        if (isTaught(e)) { o.n++; o.h += logHours(e); o.f += Number(e.fee) || 0; if (!Number(e.fee)) o.miss++; }
+        if (isTaught(e)) { o.n++; o.h += logHours(e); o.f += feeOf(e); if (!feeOf(e)) o.miss++; }
         else if (e.status === "Nghỉ/Hủy") o.cancel++; else o.plan++;
       });
       return m;
@@ -2720,8 +2739,7 @@
       if (!logMonth || (logMonth !== "all" && !ms.includes(logMonth))) logMonth = ms.includes(cur) ? cur : "all";
       return `<div class="log-top no-print"><div class="log-actions">
         <label class="control-inline">Hiển thị tháng: <select onchange="logMonth=this.value;renderLogPanel()"><option value="all"${logMonth === "all" ? " selected" : ""}>Tất cả</option>${ms.map(m => `<option value="${m}"${m === logMonth ? " selected" : ""}>${monthLabel(m)}</option>`).join("")}</select></label>
-        <label class="control-inline">Học phí mặc định/buổi (đồng): <input type="number" min="0" step="1000" value="${getDefaultFee() || ""}" placeholder="VD: 200000" onchange="setDefaultFee(this.value)" style="width:120px"></label>
-        <button class="btn btn-outline" onclick="applyDefaultFee()">Điền cho các buổi đã dạy còn trống</button>
+        ${rateControlsHtml()}
         <button class="btn btn-outline" onclick="logExportMonthCsv()">📊 CSV theo tháng</button></div></div>`;
     }
     const logVisible = () => [...logData].sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || (a.time || "").localeCompare(b.time || "")).filter(e => logMonth === "all" || monthKey(e.date) === logMonth);
@@ -2804,7 +2822,7 @@ What do you do in your free time? => I play table tennis / read books …
 What would you like to be in the future? => I’d like to be a …
 %Lời đọc Listening (đọc 2 lần): 1) “Hi, I’m Nam. I’m in Class 5A. I live in the countryside.” 2) “My name’s Mai. I like noodles very much. They are my favourite food.” 3) “Hello, I’m Tom. In my free time, I play table tennis with my brother.” 4) “I’m Linh. I like helping people. In the future, I would like to be a teacher.”` }
     ];
-    const bankState = { term: "ck1", sel: "", key: false };
+    const bankState = { term: "ck1", subj: "Toán", n: 1, key: false, mode: "exam", sheet: null };
     function parseExam(raw) {
       let n = 0; const blocks = [], key = [];
       raw.split("\n").forEach(line => {
@@ -2832,31 +2850,18 @@ What would you like to be in the future? => I’d like to be a …
       });
       const keyHtml = bankState.key ? `<div class="answer-box"><h3 style="margin:0 0 8px;color:#065f46;">🔑 ĐÁP ÁN & HƯỚNG DẪN CHẤM (dành cho gia sư)</h3><ul style="margin:0;padding-left:20px;">${key.map(k => `<li>${k.n ? `<b>Câu ${k.n}:</b> ` : ""}${fm(k.a)}</li>`).join("")}</ul></div>` : "";
       return `<article class="paper-sheet exam-sheet ${linesOn() ? "" : "hide-lines"}" id="examSheet">
-        <table class="exam-head"><tr><td>PHÒNG GIÁO DỤC VÀ ĐÀO TẠO ……………<br><b>TRƯỜNG TIỂU HỌC ……………</b></td><td><b>${ex.title} NĂM HỌC 2026–2027</b><br>MÔN: ${ex.subj.toUpperCase()} – LỚP 5 (Bộ sách: ${ex.book})<br><i>Thời gian làm bài: ${ex.mins} phút</i></td></tr></table>
+        ${examHeadHtml(ex)}
         <p>Họ và tên: <span data-student class="student-blank">${esc(name)}</span> &nbsp; Lớp: 5……… &nbsp; Điểm: ………</p>${out}${keyHtml}</article>`;
     }
-    function renderBankPanel() {
-      const terms = [["ck1", "Cuối kì 1"], ["gk2", "Giữa kì 2"], ["ck2", "Cuối kì 2"]], subs = ["Toán", "Tiếng Việt", "Tiếng Anh"];
-      const list = EXAM_BANK.filter(x => x.term === bankState.term);
-      if (!list.some(x => x.id === bankState.sel)) bankState.sel = list[0] ? list[0].id : "";
-      const ex = EXAM_BANK.find(x => x.id === bankState.sel);
-      $("renderArea").innerHTML = `<div class="bank-top no-print">
-        <div class="bank-row">${terms.map(([k, n]) => `<button class="btn ${k === bankState.term ? "btn-primary" : "btn-outline"}" onclick="bankState.term='${k}';bankState.sel='';renderBankPanel()">${n}</button>`).join("")}</div>
-        <div class="bank-row">${subs.map(s => { const e = list.find(x => x.subj === s); return e ? `<button class="btn ${e.id === bankState.sel ? "btn-success" : "btn-outline"}" onclick="bankState.sel='${e.id}';renderBankPanel()">${s}</button>` : `<button class="btn btn-outline" disabled title="Đề này chưa có trong bản hiện tại">${s} (sắp bổ sung)</button>`; }).join("")}
-          <label class="control-inline"><input type="checkbox" ${bankState.key ? "checked" : ""} onchange="bankState.key=this.checked;renderBankPanel()"> Hiện đáp án (gia sư)</label>
-          <button class="btn btn-primary" onclick="window.print()">🖨️ In đề</button></div>
-        <p class="rd-note">Cấu trúc đề (số câu, thang điểm 10, mức M1–M2–M3, thời gian) theo mẫu đề thi trên VietJack và Lời Giải Hay; nội dung câu hỏi do gia sư biên soạn lại. ${list.length ? "" : "Đề giữa kì 2 và cuối kì 2 chưa có trong bản này."}</p></div>${ex ? examSheetHtml(ex) : ""}`;
-      applyStudent($("renderArea"), getStudentName());
-    }
     async function examExportDocx() {
-      const ex = EXAM_BANK.find(x => x.id === bankState.sel);
+      const ex = currentExam();
       if (!ex) { toast("Hãy chọn một đề trong Kho đề."); return; }
       if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Bạn có thể dùng 'In đề' → 'Lưu dưới dạng PDF'."); return; }
       try {
         const D = window.docx, mode = $("fracModeSelect").value, { blocks, key } = parseExam(ex.raw), name = getStudentName();
         const P = (html, o = {}) => new D.Paragraph({ alignment: o.center ? D.AlignmentType.CENTER : undefined, keepNext: !!o.keepNext, keepLines: true, spacing: { after: o.after ?? 100, line: 340 }, shading: o.shade ? { type: D.ShadingType.CLEAR, fill: "EFEFEF", color: "auto" } : undefined, indent: o.indent ? { left: o.indent } : undefined, tabStops: o.tabs, children: htmlToRuns(html, { size: o.size || 26, bold: o.bold, fracMode: mode }) });
         const line = () => new D.Paragraph({ spacing: { before: 60, after: 60, line: 360 }, tabStops: [{ type: D.TabStopType.RIGHT, position: 9600, leader: D.LeaderType.UNDERSCORE }], children: [new D.TextRun({ children: ["\t"], font: "Times New Roman", size: 26 })] });
-        const kids = [P("PHÒNG GIÁO DỤC VÀ ĐÀO TẠO ……………     TRƯỜNG TIỂU HỌC ……………", { size: 22 }), P(`${ex.title} NĂM HỌC 2026–2027`, { center: 1, bold: 1, size: 30, after: 40 }), P(`MÔN: ${ex.subj.toUpperCase()} – LỚP 5 (Bộ sách: ${ex.book}) – Thời gian làm bài: ${ex.mins} phút`, { center: 1, after: 120 }), P(`Họ và tên: ${name || "………………………………"}     Lớp: 5………     Điểm: ………`, { after: 160 })];
+        const kids = ex.sheet ? [P(ex.title, { center: 1, bold: 1, size: 30, after: 40 }), P(`MÔN: ${ex.subj.toUpperCase()} – LỚP 5 – ${ex.topic}`, { center: 1, after: 60 }), P(`Ngày: ${fmtDate(ex.date)}     Họ và tên: ${name || "………………………………"}     Điểm: ………`, { after: 160 })] : [P("PHÒNG GIÁO DỤC VÀ ĐÀO TẠO ……………     TRƯỜNG TIỂU HỌC ……………", { size: 22 }), P(`${ex.title} NĂM HỌC 2026–2027`, { center: 1, bold: 1, size: 30, after: 40 }), P(`MÔN: ${ex.subj.toUpperCase()} – LỚP 5 (Bộ sách: ${ex.book}) – Thời gian làm bài: ${ex.mins} phút`, { center: 1, after: 120 }), P(`Họ và tên: ${name || "………………………………"}     Lớp: 5………     Điểm: ………`, { after: 160 })];
         const four = [2500, 5000, 7500].map(position => ({ type: D.TabStopType.LEFT, position }));
         blocks.forEach(b => {
           if (b.t === "h") kids.push(P(b.x, { bold: 1, shade: 1, keepNext: 1 }));
@@ -2869,7 +2874,372 @@ What would you like to be in the future? => I’d like to be a …
         });
         if (bankState.key) { kids.push(new D.Paragraph({ children: [new D.PageBreak()] }), P("ĐÁP ÁN & HƯỚNG DẪN CHẤM (dành cho gia sư)", { bold: 1, shade: 1 })); key.forEach(k => kids.push(P((k.n ? `<strong>Câu ${k.n}:</strong> ` : "") + k.a, { after: 70 }))); }
         const doc = new D.Document({ creator: "Sổ Tay Gia Sư", title: `${ex.title} ${ex.subj}`, styles: { default: { document: { run: { font: "Times New Roman", size: 26 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 800, right: 850, bottom: 800, left: 850 } } }, children: kids }] });
-        saveBlob(await D.Packer.toBlob(doc), `DeThi_${ex.term.toUpperCase()}_${slug(ex.subj)}${bankState.key ? "_DapAn" : ""}.docx`);
+        saveBlob(await D.Packer.toBlob(doc), `${ex.sheet ? "Phieu_" + (ex.kind === "ws" ? "TrenLop_" : "VeNha_") + slug(ex.topic).slice(0, 40) : "DeThi_" + ex.id}${bankState.key ? "_DapAn" : ""}.docx`);
+      } catch (err) { console.error(err); alert("Xuất Word gặp lỗi: " + err.message); }
+    }
+
+
+    // =========================================================================
+    // v5: BỘ CÂU HỎI TỰ SINH – phiếu từng buổi (trên lớp / về nhà) + nhiều đề mỗi kỳ
+    // =========================================================================
+    function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+    let RN = rng(1);
+    const ri = (a, b) => a + Math.floor(RN() * (b - a + 1)), pk = a => a[Math.floor(RN() * a.length)];
+    const sh = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(RN() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const nm = (x, d = 3) => String(+Number(x).toFixed(d)).replace(".", ",");
+    const big = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    const hashStr = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
+    const L4 = "ABCD", U2 = "<sup>2</sup>", U3 = "<sup>3</sup>";
+    function mq(stem, ok, bad) {
+      ok = String(ok);
+      const set = [...new Set(bad.map(String).filter(b => b !== ok))];
+      const m = /^([\d\s.,]+)(.*)$/.exec(ok), v = m ? parseFloat(m[1].replace(/\s/g, "").replace(",", ".")) : NaN;
+      for (let j = 1; set.length < 3 && j < 20; j++) { const c = isNaN(v) ? ok + "?".repeat(j) : nm(v + j) + m[2]; if (c !== ok && !set.includes(c)) set.push(c); }
+      const o = sh([ok, ...set.slice(0, 3)]);
+      return `${stem} | ${o.map((x, i) => L4[i] + ". " + x).join(" | ")} => ${L4[o.indexOf(ok)]}`;
+    }
+    const withPts = (line, p) => { const c = [line.indexOf(" | "), line.indexOf(" => ")].filter(x => x >= 0), i = Math.min(...c); return i < 0 ? `${line} (${p})` : `${line.slice(0, i)} (${p})${line.slice(i)}`; };
+
+    // ---- TOÁN: mỗi chủ đề có q (câu trắc nghiệm → dùng cho Trắc nghiệm / Đúng-Sai / Điền) và t (tự luận / lời văn) ----
+    const TOAN = {
+      ph: { q: [
+        () => { const p = ri(0, 2), ds = [0, 0, 0].map(() => pk([1, 2, 3, 4, 6, 7, 8, 9])); ds[p] = 5; const f = [10, 100, 1000].map(k => `[[frac:5/${k}]]`); return [`Chữ số 5 trong số ${ri(1, 4) * 10 + pk([1, 2, 3, 4, 6, 7, 8, 9])},${ds.join("")} có giá trị là:`, f[p], [...f.filter((_, i) => i !== p), "5"]]; },
+        () => { const b = ri(1, 9), a = [...new Set([0, 1, 2, 3, 4, 5].map(() => b + pk([ri(1, 9) / 10, ri(11, 99) / 100, ri(101, 999) / 1000])))].slice(0, 4), mx = Math.max(...a); return ["Số lớn nhất trong các số sau là:" + ` ${a.map(x => nm(x)).join(" ; ")}.`, nm(mx), a.filter(x => x !== mx).map(x => nm(x))]; },
+        () => { let n; do n = ri(1001, 9999); while (n % 10 === 0 || n % 10 === 5); const r = Math.round(n / 10); return [`Làm tròn số ${nm(n / 1000)} đến hàng phần trăm ta được:`, nm(r / 100), [nm(Math.floor(n / 10) / 100), nm(Math.round(n / 100) / 10), nm((r + 1) / 100), nm((r - 1) / 100)]]; }
+      ], t: [() => { const a = [...new Set([0, 1, 2, 3, 4].map(() => nm(ri(10, 99) / pk([10, 100]))))].slice(0, 4), f = x => parseFloat(x.replace(",", ".")); return [`Sắp xếp các số sau theo thứ tự từ bé đến lớn: ${a.join(" ; ")}`, [...a].sort((x, y) => f(x) - f(y)).join(" < ")]; }] },
+      ct: { q: [
+        () => { const a = ri(100, 999), b = ri(100, 999), s = a * 10 + b; return [`${nm(a / 10)} + ${nm(b / 100)} =`, nm(s / 100), [nm(s / 10), nm(s / 1000), nm((a + b) / 100), nm((a + b) / 10)]]; },
+        () => { const x = ri(11, 99), y = ri(11, 99), p = x * y; return [`${nm(x / 10)} × ${nm(y / 10)} =`, nm(p / 100), [nm(p / 10), nm(p / 1000), nm(p), nm((p + 10) / 100)]]; },
+        () => { const b = ri(2, 9), k = ri(11, 99), c = ri(11, 99), d = ri(2, 9); return [`Giá trị của biểu thức ${nm(b * k / 10)} : ${b} + ${nm(c / 10)} × ${d} là:`, nm((k + c * d) / 10), [nm((k + c) * d / 10), nm(k / 10 + c / 10 + d), nm((k + c * d) / 100), nm((k * 10 + c * d) / 10)]]; }
+      ], t: [() => { const A = ri(1000, 9999), B = ri(100, 999), C = ri(5000, 9999), D = ri(1000, 4999), E = ri(11, 99), F = ri(11, 99), H = ri(2, 9), k = ri(11, 99); return [`Đặt tính rồi tính:<br>a) ${nm(A / 100)} + ${nm(B / 10)} &emsp; b) ${nm(C / 100)} − ${nm(D / 100)} &emsp; c) ${nm(E / 10)} × ${nm(F / 10)} &emsp; d) ${nm(H * k / 10)} : ${H}`, `a) ${nm((A + B * 10) / 100)}  b) ${nm((C - D) / 100)}  c) ${nm(E * F / 100)}  d) ${nm(k / 10)}`]; }] },
+      dt: { q: [
+        () => { const a = ri(11, 95); return [`${nm(a / 10)} ha = … m${U2}. Số thích hợp là:`, big(a * 1000), [big(a * 100), big(a * 10000), big(a * 100000)]]; },
+        () => { const x = ri(2, 9), y = ri(10, 90); return [`${x} m${U2} ${y} dm${U2} = … dm${U2}. Số thích hợp là:`, String(x * 100 + y), [String(x * 10 + y), String(x * 1000 + y), String(x * 100 + y * 10)]]; },
+        () => { const x = ri(2, 12); return [`${x} km${U2} = … ha. Số thích hợp là:`, String(x * 100), [String(x * 10), String(x * 1000), String(x * 10000)]]; }
+      ], t: [() => { const a = ri(2, 9) * 100, b = ri(2, 9) * 100, s = a * b; return [`Một khu đất hình chữ nhật dài ${a} m, rộng ${b} m. Tính diện tích khu đất đó theo đơn vị m${U2} và héc-ta.`, `S = ${a} × ${b} = ${big(s)} (m${U2}) = ${nm(s / 10000)} ha`]; }] },
+      hp: { q: [
+        () => { const a = ri(4, 24), h = ri(3, 20); return [`Hình tam giác có đáy ${a} cm, chiều cao ${h} cm. Diện tích hình tam giác là:`, `${nm(a * h / 2)} cm${U2}`, [`${nm(a * h)} cm${U2}`, `${nm(a + h)} cm${U2}`, `${nm(a * h * 2)} cm${U2}`]]; },
+        () => { const b = ri(3, 12), a = b + ri(2, 9), h = ri(3, 15); return [`Hình thang có đáy lớn ${a} cm, đáy bé ${b} cm, chiều cao ${h} cm. Diện tích hình thang là:`, `${nm((a + b) * h / 2)} cm${U2}`, [`${nm((a + b) * h)} cm${U2}`, `${nm(a * b * h / 2)} cm${U2}`, `${nm((a + b) / 2)} cm${U2}`]]; },
+        () => { const a = ri(3, 12) * 2, h = ri(3, 15); return [`Hình tam giác có diện tích ${a * h / 2} cm${U2}, đáy ${a} cm. Chiều cao của hình tam giác là:`, `${h} cm`, [`${nm(h / 2)} cm`, `${a * h} cm`, `${a + h} cm`]]; }
+      ], t: [() => { const H = ri(2, 9) * 10, s = ri(5, 12) * 10, B = ri(2, 4) * 5, A = s - B, K = ri(2, 9), S = s * H / 2; return [`Một thửa ruộng hình thang có đáy lớn ${A} m, đáy bé ${B} m, chiều cao ${H} m. Cứ 10 m${U2} thu hoạch được ${K} kg thóc.<br>a) Tính diện tích thửa ruộng.<br>b) Hỏi cả thửa ruộng thu hoạch được bao nhiêu ki-lô-gam thóc?`, `a) S = (${A} + ${B}) × ${H} : 2 = ${big(S)} (m${U2}). b) ${big(S)} : 10 × ${K} = ${big(S / 10 * K)} (kg).`]; }] },
+      tr: { q: [
+        () => { const r = ri(2, 15); return [`Hình tròn có bán kính ${r} cm. Chu vi hình tròn là:`, `${nm(r * 6.28, 2)} cm`, [`${nm(r * 3.14, 2)} cm`, `${nm(r * r * 3.14, 2)} cm`, `${nm(r * 12.56, 2)} cm`]]; },
+        () => { const r = ri(2, 12); return [`Hình tròn có bán kính ${r} cm. Diện tích hình tròn là:`, `${nm(r * r * 3.14, 2)} cm${U2}`, [`${nm(r * 6.28, 2)} cm${U2}`, `${nm(r * 3.14, 2)} cm${U2}`, `${nm(r * r * 6.28, 2)} cm${U2}`]]; },
+        () => { const d = ri(2, 12) * 2; return [`Hình tròn có đường kính ${d} cm. Diện tích hình tròn là:`, `${nm(d * d / 4 * 3.14, 2)} cm${U2}`, [`${nm(d * d * 3.14, 2)} cm${U2}`, `${nm(d * 3.14, 2)} cm${U2}`, `${nm(d / 2 * 3.14, 2)} cm${U2}`]]; }
+      ], t: [() => { const D = pk([0.4, 0.5, 0.6, 0.8, 1, 1.2]); return [`Một bánh xe hình tròn có đường kính ${nm(D)} m.<br>a) Tính chu vi bánh xe.<br>b) Bánh xe lăn 10 vòng thì đi được bao nhiêu mét?`, `a) C = ${nm(D)} × 3,14 = ${nm(D * 3.14)} (m). b) ${nm(D * 3.14)} × 10 = ${nm(D * 31.4)} (m).`]; }] },
+      ts: { q: [
+        () => { const [m, n] = pk([[2, 3], [3, 5], [1, 4], [5, 7], [3, 4], [2, 5], [4, 9]]), k = ri(2, 9); return [`Rút gọn tỉ số ${m * k} : ${n * k} ta được:`, `${m} : ${n}`, [`${n} : ${m}`, `${m + 1} : ${n}`, `${m} : ${n + 1}`]]; },
+        () => { const [m, n] = pk([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5]]), k = ri(3, 12); return [`Tổng của hai số là ${(m + n) * k}, tỉ số của hai số là ${m} : ${n}. Số lớn là:`, String(n * k), [String(m * k), String(k), String((m + n) * k / 2), String(n * k + m)]]; },
+        () => { const [m, n] = pk([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5]]), k = ri(3, 12); return [`Hiệu của hai số là ${(n - m) * k}, tỉ số của hai số là ${m} : ${n}. Số bé là:`, String(m * k), [String(n * k), String(k + 1), String((n - m) * k * m), String(m * k + n)]]; }
+      ], t: [() => { const [m, n] = pk([[2, 3], [3, 5], [1, 4], [3, 4]]), k = ri(5, 12); return [`Một mảnh vườn hình chữ nhật có nửa chu vi ${(m + n) * k} m, chiều rộng bằng [[frac:${m}/${n}]] chiều dài. Tính chiều dài và chiều rộng mảnh vườn.`, `Tổng số phần bằng nhau: ${m} + ${n} = ${m + n} (phần). Chiều dài: ${(m + n) * k} : ${m + n} × ${n} = ${n * k} (m). Chiều rộng: ${(m + n) * k} − ${n * k} = ${m * k} (m).`]; }] },
+      bd: { q: [
+        () => { const T = pk([1000, 5000, 10000, 100000, 200000]); return [`Một bản đồ có tỉ lệ 1 : ${big(T)}. Độ dài thật ứng với 1 cm trên bản đồ là:`, `${big(T)} cm`, [`${big(T / 10)} cm`, `${big(T * 10)} cm`, `${big(T / 100)} cm`]]; },
+        () => { const T = pk([1000, 10000, 100000]), x = ri(2, 9); return [`Trên bản đồ tỉ lệ 1 : ${big(T)}, quãng đường dài ${x} cm. Độ dài thật của quãng đường là:`, `${big(x * T)} cm`, [`${big(x * T / 10)} cm`, `${big(x * T * 10)} cm`, `${big(T / x)} cm`]]; },
+        () => { const T = pk([1000, 10000, 100000]), x = ri(2, 9); return [`Một quãng đường dài ${big(x * T)} cm được vẽ trên bản đồ tỉ lệ 1 : ${big(T)}. Độ dài trên bản đồ là:`, `${x} cm`, [`${x * 10} cm`, `${nm(x / 10)} cm`, `${big(x * T)} cm`]]; }
+      ], t: [() => { const T = pk([10000, 100000]), x = ri(3, 9); return [`Trên bản đồ tỉ lệ 1 : ${big(T)}, khoảng cách giữa hai thành phố là ${x} cm. Hỏi khoảng cách thật giữa hai thành phố là bao nhiêu ki-lô-mét?`, `${x} × ${big(T)} = ${big(x * T)} (cm) = ${nm(x * T / 100000)} (km).`]; }] },
+      pt: { q: [
+        () => { const b = pk([20, 40, 60, 80, 120, 200]), p = pk([5, 10, 15, 20, 25, 30, 40, 45, 60, 75]); return [`Tỉ số phần trăm của ${nm(b * p / 100)} và ${b} là:`, `${p}%`, [`${p * 2}%`, `${100 - p}%`, `${p + 10}%`, `${nm(p / 2)}%`]]; },
+        () => { const y = pk([40, 60, 80, 120, 150, 200, 250, 300, 400, 500]), x = pk([5, 10, 15, 20, 25, 30, 40, 50, 60, 75]); return [`${x}% của ${y} là:`, nm(x * y / 100), [nm(x * y), nm(x * y / 10), nm(y - x * y / 100), nm(y / x)]]; },
+        () => { const n = pk([40, 60, 80, 120, 200, 300, 400]), x = pk([5, 10, 20, 25, 30, 40, 50, 60]); return [`Một số biết ${x}% của số đó là ${nm(n * x / 100)}. Số đó là:`, String(n), [nm(n * x / 100 * x), nm(n * x / 10), nm(n + x), nm(n / 2)]]; }
+      ], t: [() => { let N, P; do { N = pk([120, 150, 200, 250, 300, 400, 500]); P = pk([15, 20, 25, 30, 40, 60]); } while ((N * P) % 100); const b = N * P / 100; return [`Một cửa hàng có ${N} quyển vở, đã bán ${P}% số quyển vở đó. Hỏi cửa hàng còn lại bao nhiêu quyển vở?`, `Số quyển vở đã bán: ${N} × ${P} : 100 = ${b} (quyển). Số quyển vở còn lại: ${N} − ${b} = ${N - b} (quyển).`]; }] },
+      hh: { q: [
+        () => { const a = ri(4, 15), b = ri(3, 10), h = ri(2, 9); return [`Hình hộp chữ nhật có chiều dài ${a} cm, chiều rộng ${b} cm, chiều cao ${h} cm. Diện tích xung quanh là:`, `${(a + b) * 2 * h} cm${U2}`, [`${a * b * h} cm${U2}`, `${(a + b) * 2 * h + 2 * a * b} cm${U2}`, `${(a + b) * h} cm${U2}`]]; },
+        () => { const a = ri(4, 15), b = ri(3, 10), h = ri(2, 9); return [`Hình hộp chữ nhật có chiều dài ${a} cm, chiều rộng ${b} cm, chiều cao ${h} cm. Diện tích toàn phần là:`, `${(a + b) * 2 * h + 2 * a * b} cm${U2}`, [`${(a + b) * 2 * h} cm${U2}`, `${2 * (a * b + a * h + b * h) + a * b} cm${U2}`, `${a * b * h} cm${U2}`]]; },
+        () => { const a = ri(2, 12); return [`Hình lập phương có cạnh ${a} cm. Diện tích toàn phần là:`, `${6 * a * a} cm${U2}`, [`${4 * a * a} cm${U2}`, `${a * a} cm${U2}`, `${a * a * a} cm${U2}`]]; }
+      ], t: [() => { const a = ri(4, 9) * 10, b = ri(3, 6) * 10, h = ri(2, 5) * 10; return [`Một thùng tôn không nắp dạng hình hộp chữ nhật có chiều dài ${a} cm, chiều rộng ${b} cm, chiều cao ${h} cm. Tính diện tích tôn dùng để làm thùng (không tính mép hàn).`, `Sxq = (${a} + ${b}) × 2 × ${h} = ${big((a + b) * 2 * h)} (cm${U2}). Diện tích đáy = ${a} × ${b} = ${big(a * b)} (cm${U2}). Diện tích tôn = ${big((a + b) * 2 * h + a * b)} (cm${U2}).`]; }] },
+      tt: { q: [
+        () => { const a = ri(3, 12), b = ri(2, 9), h = ri(2, 8); return [`Hình hộp chữ nhật có chiều dài ${a} cm, chiều rộng ${b} cm, chiều cao ${h} cm. Thể tích là:`, `${a * b * h} cm${U3}`, [`${(a + b) * 2 * h} cm${U3}`, `${a * b + h} cm${U3}`, `${(a * b + a * h + b * h) * 2} cm${U3}`]]; },
+        () => { const x = ri(2, 12); return [`${x} dm${U3} = … cm${U3}. Số thích hợp là:`, big(x * 1000), [big(x * 100), big(x * 10), big(x * 10000)]]; },
+        () => { const a = ri(2, 9); return [`Hình lập phương có cạnh ${a} cm. Thể tích hình lập phương là:`, `${a * a * a} cm${U3}`, [`${a * a * 6} cm${U3}`, `${a * 3} cm${U3}`, `${a * a} cm${U3}`]]; }
+      ], t: [() => { const a = ri(10, 25), b = ri(8, 20), h = ri(6, 15); return [`Một bể nước dạng hình hộp chữ nhật có chiều dài ${a} dm, chiều rộng ${b} dm, chiều cao ${h} dm. Hỏi bể chứa được bao nhiêu lít nước? (1 dm${U3} = 1 lít)`, `V = ${a} × ${b} × ${h} = ${big(a * b * h)} (dm${U3}) = ${big(a * b * h)} lít.`]; }] },
+      tg: { q: [
+        () => { const g = ri(1, 5), p = ri(5, 55); return [`${g} giờ ${p} phút = … phút. Số thích hợp là:`, String(g * 60 + p), [String(g * 100 + p), String(g * 10 + p), String(g + p)]]; },
+        () => { const a = ri(1, 4), b = ri(30, 55), c = ri(1, 4), d = ri(20, 50), s = a * 60 + b + c * 60 + d, g = Math.floor(s / 60), p = s % 60; return [`${a} giờ ${b} phút + ${c} giờ ${d} phút = ?`, `${g} giờ ${p} phút`, [`${a + c} giờ ${b + d} phút`, `${g + 1} giờ ${p} phút`, `${g} giờ ${(p + 10) % 60} phút`, `${g + 2} giờ ${p} phút`]]; },
+        () => { const x = pk([1.5, 2.5, 3.5, 0.5, 4.5]); return [`${nm(x)} giờ = … phút. Số thích hợp là:`, String(x * 60), [String(x * 100), String(x * 10), String(x * 30)]]; }
+      ], t: [() => { const h = ri(1, 2), m = pk([10, 20, 30, 40]), n = ri(2, 4), s = (h * 60 + m) * n; return [`Một người thợ làm xong một sản phẩm hết ${h} giờ ${m} phút. Hỏi làm xong ${n} sản phẩm như thế hết bao nhiêu giờ, bao nhiêu phút?`, `${h} giờ ${m} phút × ${n} = ${Math.floor(s / 60)} giờ ${s % 60} phút.`]; }] },
+      vt: { q: [
+        () => { const v = pk([36, 40, 45, 48, 50, 60]), t = pk([2, 3, 4]); return [`Một ô tô đi quãng đường ${v * t} km hết ${t} giờ. Vận tốc của ô tô là:`, `${v} km/giờ`, [`${v * t * t} km/giờ`, `${v * t + t} km/giờ`, `${nm(v / t)} km/giờ`]]; },
+        () => { const v = pk([12, 15, 18, 24, 30, 45]), t = pk([2, 3, 4, 5]); return [`Một xe máy đi với vận tốc ${v} km/giờ trong ${t} giờ. Quãng đường xe đi được là:`, `${v * t} km`, [`${nm(v / t)} km`, `${v + t} km`, `${v * t * 2} km`]]; },
+        () => { const v = pk([20, 30, 40, 45, 60]), t = pk([2, 3, 4, 5]); return [`Một người đi quãng đường ${v * t} km với vận tốc ${v} km/giờ. Thời gian đi là:`, `${t} giờ`, [`${v * t * v} giờ`, `${t + 1} giờ`, `${nm(t / 2)} giờ`]]; }
+      ], t: [() => { const v = pk([40, 45, 50, 60]), t = pk([1.5, 2.5, 3.5]), s = v * t; return [`Một ô tô đi từ A đến B với vận tốc ${v} km/giờ hết ${nm(t)} giờ. Tính độ dài quãng đường AB. Nếu đi với vận tốc ${v + 10} km/giờ thì hết bao nhiêu giờ? (làm tròn đến phần trăm)`, `Quãng đường AB: ${v} × ${nm(t)} = ${nm(s)} (km). Thời gian đi với vận tốc ${v + 10} km/giờ: ${nm(s)} : ${v + 10} ≈ ${nm(s / (v + 10), 2)} (giờ).`]; }] }
+    };
+    function toanSheet(keys) {
+      const pool = sh(keys.flatMap(k => TOAN[k].q)), tls = sh(keys.flatMap(k => TOAN[k].t));
+      let i = 0; const nx = () => pool[i++ % pool.length]();
+      const out = ["#I. TRẮC NGHIỆM – Khoanh vào chữ cái đặt trước đáp án đúng"];
+      for (let n = 0; n < 4; n++) { const [s, ok, bad] = nx(); out.push(mq(s, ok, bad)); }
+      out.push("#II. ĐÚNG HAY SAI? – Khoanh vào Đúng hoặc Sai");
+      for (let n = 0; n < 2; n++) { const [s, ok, bad] = nx(), t = RN() < 0.5; out.push(`${s} ${t ? ok : pk(bad)} (Đúng hay Sai?) | Đúng | Sai => ${t ? "Đúng" : "Sai"}`); }
+      out.push("#III. ĐIỀN VÀO CHỖ CHẤM");
+      for (let n = 0; n < 2; n++) { const [s, ok] = nx(); out.push(`${s} … => ${ok} {0}`); }
+      out.push("#IV. TỰ LUẬN – Trình bày lời giải");
+      for (let n = 0; n < 2; n++) { const [s, a] = tls[n % tls.length](); out.push(`${s} => ${a} {4}`); }
+      return out.join("\n");
+    }
+    const TOAN_EXAM = { ck1: { tn: ["ph", "ph", "ct", "dt", "hp", "hp", "tr", "ct"], tl: ["ct", "ph", "hp", "tr"] }, gk2: { tn: ["ts", "ts", "bd", "pt", "pt", "ts", "pt", "ct"], tl: ["ct", "ts", "pt", "bd"] }, ck2: { tn: ["pt", "hh", "tt", "tg", "vt", "vt", "tt", "ts"], tl: ["tg", "pt", "tt", "vt"] } };
+    function toanExam(term) {
+      const c = TOAN_EXAM[term], lv = ["M1", "M1", "M1", "M2", "M2", "M2", "M2", "M3"], pts = [2, 1, 2, 1];
+      const out = ["#I. PHẦN TRẮC NGHIỆM (4,0 điểm) – Khoanh vào chữ cái đặt trước câu trả lời đúng"];
+      c.tn.forEach((k, i) => { const T = TOAN[k].q, [s, ok, bad] = T[ri(0, T.length - 1)](); out.push(withPts(mq(s, ok, bad), `${lv[i]} – 0,5đ`)); });
+      out.push("#II. PHẦN TỰ LUẬN (6,0 điểm)");
+      c.tl.forEach((k, i) => { const T = TOAN[k].t, [s, a] = T[ri(0, T.length - 1)](); out.push(withPts(`${s} => ${a} {${i % 2 === 0 ? 5 : 3}}`, `${i === 3 ? "M3" : "M2"} – ${pts[i]},0đ`)); });
+      return out.join("\n");
+    }
+
+    // ---- TIẾNG VIỆT: đoạn đọc hiểu + ngân hàng luyện từ và câu + đề Tập làm văn ----
+    const TV_PASSAGES = [
+      ["Bà em năm nay đã bảy mươi tuổi. Mái tóc bà bạc trắng như cước, đôi mắt hiền từ luôn ánh lên nụ cười. Sáng nào bà cũng dậy sớm quét sân, tưới cây rồi nấu cho cả nhà bữa sáng thơm lừng. Bàn tay bà gầy guộc nhưng chưa bao giờ ngừng làm việc. Em yêu bà biết bao!", ["Bà của bạn nhỏ bao nhiêu tuổi? | A. Sáu mươi | B. Bảy mươi | C. Tám mươi | D. Năm mươi => B", "Mái tóc của bà được so sánh với hình ảnh nào? => Mái tóc bạc trắng như cước. {2}", "Sáng nào bà cũng làm những việc gì? => Dậy sớm quét sân, tưới cây và nấu bữa sáng cho cả nhà. {2}", "Qua đoạn văn, em thấy tình cảm của bạn nhỏ với bà như thế nào? => Yêu quý, kính trọng và biết ơn bà. {2}"]],
+      ["Trời vừa tạnh mưa, con đường làng ngập mùi đất ngai ngái. Những giọt nước còn đọng trên lá chuối, long lanh như những viên ngọc nhỏ. Đàn gà con lích chích chạy theo mẹ tìm mồi. Ở đằng xa, cầu vồng bảy sắc vắt ngang bầu trời như một chiếc cổng khổng lồ.", ["Cảnh vật trong đoạn văn xảy ra vào lúc nào? | A. Khi trời vừa tạnh mưa | B. Giữa trưa nắng | C. Lúc hoàng hôn | D. Đêm khuya => A", "Những giọt nước đọng trên lá chuối được so sánh với gì? => Với những viên ngọc nhỏ. {2}", "Hình ảnh nào cho thấy cảnh vật rất sinh động? => Đàn gà con lích chích chạy theo mẹ tìm mồi (hoặc cầu vồng vắt ngang bầu trời). {2}", "Tìm một từ láy trong đoạn văn. => Ví dụ: ngai ngái, long lanh, lích chích. {1}"]],
+      ["Nam rất thích đọc sách. Mỗi tuần, bạn đều đến thư viện mượn một cuốn mới. Bạn đọc kĩ từng trang, ghi lại những câu hay vào cuốn sổ nhỏ. Nhờ đó, vốn từ của Nam ngày càng phong phú và bài văn của bạn thường được cô giáo khen.", ["Mỗi tuần Nam làm gì ở thư viện? | A. Mượn một cuốn sách mới | B. Chép bài | C. Chơi cờ | D. Ngủ => A", "Nam ghi lại những gì vào cuốn sổ nhỏ? => Những câu hay trong sách. {2}", "Việc đọc sách giúp Nam điều gì? => Vốn từ phong phú hơn và bài văn được cô giáo khen. {2}", "Em rút ra bài học gì từ bạn Nam? => Nên chăm đọc sách và ghi chép những điều hay. {2}"]],
+      ["Bác bảo vệ trường em có dáng người cao gầy, nước da rám nắng. Bác luôn mỉm cười chào từng học sinh mỗi sớm mai. Trời mưa to, bác vẫn đứng ở cổng, che ô cho các em nhỏ vào lớp. Ai cũng quý mến bác.", ["Dáng người bác bảo vệ như thế nào? | A. Cao gầy | B. Thấp béo | C. Cao to | D. Thấp bé => A", "Mỗi sớm mai bác làm gì? => Mỉm cười chào từng học sinh. {2}", "Hành động nào cho thấy bác rất tận tụy? => Trời mưa to bác vẫn đứng ở cổng, che ô cho các em nhỏ. {2}", "Em có suy nghĩ gì về bác bảo vệ? => Quý mến, biết ơn bác. {2}"]]
+    ];
+    const TV_L = {
+      lt: ["Từ nào là động từ? | A. chạy | B. xinh | C. bàn | D. đỏ => A", "Từ nào là tính từ? | A. đọc | B. cao | C. sách | D. viết => B", "Từ nào là danh từ? | A. bàn | B. nhanh | C. nói | D. vui => A", "Xác định danh từ, động từ, tính từ trong câu: “Chú mèo nhỏ nhảy lên bàn.” => Danh từ: mèo, bàn; động từ: nhảy; tính từ: nhỏ. {2}", "Trong câu “Bé hát rất hay.”, từ chỉ hoạt động là: | A. bé | B. hát | C. rất | D. hay => B"],
+      dt: ["Từ nào là đại từ xưng hô trong câu “Tớ sẽ giúp cậu làm bài.”? | A. giúp | B. bài | C. tớ | D. sẽ => C", "Điền kết từ thích hợp: “Trời mưa to … em vẫn đến lớp đúng giờ.” | A. nhưng | B. vì | C. và | D. nếu => A", "Điền cặp quan hệ từ thích hợp: “… trời đẹp … chúng ta sẽ đi dã ngoại.” => Nếu … thì … {1}", "Câu nào có chứa đại từ? | A. Cô ấy là giáo viên. | B. Trời hôm nay nắng đẹp. | C. Bố đọc báo. | D. Con mèo ngủ. => A", "Quan hệ từ trong câu “Em thích mèo và chó.” là: | A. thích | B. và | C. mèo | D. chó => B"],
+      tu: ["Từ nào đồng nghĩa với “chăm chỉ”? | A. lười biếng | B. siêng năng | C. vui vẻ | D. buồn bã => B", "Từ nào trái nghĩa với “rộng rãi”? | A. chật hẹp | B. thênh thang | C. bao la | D. mênh mông => A", "Tìm một từ đồng nghĩa với “xinh đẹp”. => Ví dụ: đẹp, xinh xắn, tươi đẹp, duyên dáng. {1}", "Tìm một từ trái nghĩa với “siêng năng”. => Lười biếng, lười nhác. {1}", "Cặp từ nào là cặp từ trái nghĩa? | A. cao – thấp | B. nhanh – mau | C. to – lớn | D. đẹp – xinh => A"],
+      cg: ["Câu nào là câu ghép? | A. Mưa rơi. | B. Trời mưa, đường trơn. | C. Em đi học. | D. Bố đọc báo. => B", "Điền cặp từ thích hợp: “Không những Lan học giỏi … bạn còn hát rất hay.” | A. mà | B. nhưng | C. nên | D. thì => A", "Tách các vế câu trong câu ghép: “Mặt trời lên, sương tan dần.” => Vế 1: Mặt trời lên; vế 2: sương tan dần. {1}", "Điền từ ngữ thích hợp để nối hai câu: “Trời mưa to. … em vẫn đi học.” => Tuy vậy (hoặc: Nhưng). {1}", "Để các câu trong đoạn văn liên kết với nhau, ta có thể dùng cách nào? | A. Lặp từ ngữ | B. Viết hoa | C. Chấm câu | D. Xuống dòng => A"],
+      bp: ["Câu “Mặt trăng tròn như quả bóng.” sử dụng biện pháp nào? | A. So sánh | B. Nhân hóa | C. Điệp từ | D. Đảo ngữ => A", "Câu “Cây bàng đứng gác ở cổng trường.” sử dụng biện pháp nào? | A. So sánh | B. Nhân hóa | C. Liệt kê | D. Điệp từ => B", "Đặt một câu có hình ảnh so sánh về “dòng sông”. => Ví dụ: Dòng sông uốn lượn như một dải lụa. {1}", "Trong câu “Gió ru lá ngủ.”, từ nào được dùng như hành động của con người? | A. gió | B. ru | C. lá | D. ngủ => B", "Tìm hình ảnh so sánh trong câu: “Đôi mắt bé tròn như hạt nhãn.” => Đôi mắt bé được so sánh với hạt nhãn. {1}"],
+      dc: ["Dấu gạch ngang trong câu “– Con làm xong bài chưa? – Mẹ hỏi.” dùng để: | A. Đánh dấu lời nói của nhân vật | B. Nối các từ | C. Liệt kê | D. Giải thích => A", "Điền dấu câu vào cuối câu: “Hôm nay bạn đi học bằng gì …” => Dấu chấm hỏi (?). {1}", "Từ nào viết đúng chính tả? | A. chăm chỉ | B. trăm chỉ | C. chăm chĩ | D. trăm chĩ => A", "Từ nào viết đúng chính tả? | A. sung sướng | B. xung xướng | C. sung xướng | D. xung sướng => A", "Điền “s” hoặc “x” vào chỗ trống: “… ân trường” => sân. {1}"]
+    };
+    const TV_PROMPT = {
+      canh: ["Tả cảnh sân trường vào giờ ra chơi.", "Tả một buổi sáng ở quê em.", "Tả cảnh một công viên mà em thường đến.", "Tả cảnh buổi chiều sau cơn mưa."],
+      nguoi: ["Tả một người thân trong gia đình em (ông, bà, bố, mẹ…).", "Tả cô giáo (thầy giáo) mà em quý mến.", "Tả một người bạn thân của em.", "Tả một người hàng xóm mà em yêu quý.", "Tả một người lao động mà em gặp hằng ngày (bác bảo vệ, cô lao công…).", "Tả một bác nông dân (hoặc một người thợ) đang làm việc."]
+    };
+    const TV_RUBRIC = "%Thang điểm Tập làm văn (4,0đ): Mở bài 0,5đ; Thân bài 2,5đ (nội dung 1,5đ + dùng từ, đặt câu 0,5đ + cảm xúc, sáng tạo 0,5đ); Kết bài 0,5đ; Chữ viết, chính tả, trình bày 0,5đ.";
+    function tvSheet(skills, full) {
+      const [pt, qs] = pk(TV_PASSAGES), pool = sh(skills.flatMap(k => TV_L[k])), pr = pk([...TV_PROMPT.canh, ...TV_PROMPT.nguoi]);
+      const out = ["#I. ĐỌC HIỂU – Đọc đoạn văn rồi trả lời câu hỏi", ">" + pt, ...qs, "#II. LUYỆN TỪ VÀ CÂU"];
+      for (let i = 0; i < 5; i++) out.push(pool[i % pool.length]);
+      out.push("#III. VIẾT", full ? `Viết bài văn: ${pr} => Chấm theo dàn ý: Mở bài – Thân bài – Kết bài. {14}` : `Viết mở bài và một đoạn thân bài cho đề: ${pr} => Gợi ý: mở bài giới thiệu người/cảnh; thân bài tả đặc điểm nổi bật bằng 4–5 câu có từ ngữ gợi tả. {8}`);
+      return out.join("\n");
+    }
+    const TV_EXAM = { ck1: { sk: ["lt", "dt", "tu", "bp"], pr: "canh" }, gk2: { sk: ["dt", "cg", "tu", "bp"], pr: "nguoi" }, ck2: { sk: ["cg", "bp", "dc", "dt"], pr: "nguoi" } };
+    function tvExam(term, n) {
+      const c = TV_EXAM[term], [pt, qs] = TV_PASSAGES[(n - 1) % TV_PASSAGES.length];
+      const out = ["#A. TIẾNG VIỆT (6,0 điểm)", "#1. Đọc hiểu văn bản (2,0 điểm) – Đọc đoạn văn sau và trả lời các câu hỏi:", ">" + pt, ...qs.map(q => withPts(q, "0,5đ")), "#2. Luyện từ và câu (4,0 điểm)"];
+      c.sk.forEach(k => out.push(withPts(pk(TV_L[k]), "1,0đ")));
+      out.push("#B. TẬP LÀM VĂN (4,0 điểm)", `${TV_PROMPT[c.pr][(n - 1) % TV_PROMPT[c.pr].length]} => Chấm theo thang điểm bên dưới. {14}`, TV_RUBRIC);
+      return out.join("\n");
+    }
+
+    // ---- TIẾNG ANH (Global Success 5): u1 = Units 1–10, u11 = Family time & Our Tet holiday, u13 = special days & Staying healthy, u15 = ôn chung Units 15–18, u19 = Places of interest & Our summer holiday ----
+    const EN_MCQ = {
+      u1: ["Where ___ you live? | A. do | B. does | C. are => A", "She ___ English every Monday. | A. have | B. has | C. having => B", "What would you like to be in the future? – I’d like to be a ___. | A. doctor | B. read | C. swim => A", "___ you tell me about yourself? | A. Can | B. Does | C. Is => A", "My friend is from Japan. He is ___. | A. Japanese | B. Japan | C. Japans => A", "I ___ table tennis in my free time. | A. plays | B. play | C. playing => B", "We have English ___ Tuesday and Thursday. | A. in | B. at | C. on => C", "My new house is ___ the city centre. | A. in | B. at | C. on => A", "What does your father do? – He is a ___. | A. farmer | B. farm | C. farming => A", "How many rooms ___ your house have? | A. do | B. does | C. is => B", "They ___ playing football now. | A. is | B. am | C. are => C"],
+      u11: ["We often ___ our house before Tet. | A. clean | B. cleans | C. cleaning => A", "What do you do at Tet? – We give ___ money to children. | A. lucky | B. luck | C. lucked => A", "My parents ___ dinner together every day. | A. have | B. has | C. having => A", "My grandparents ___ in the countryside. | A. live | B. lives | C. living => A", "We ___ banh chung at Tet. | A. makes | B. make | C. making => B", "What did you do last Tet? – I ___ my grandparents. | A. visit | B. visited | C. visiting => B", "Who do you spend time ___ at the weekend? | A. with | B. for | C. of => A", "At Tet, children often ___ new clothes. | A. wear | B. wears | C. wearing => A"],
+      u13: ["When is Teachers’ Day? – It’s ___ the twentieth of November. | A. in | B. on | C. at => B", "What’s the matter with you? – I have a ___. | A. headache | B. headed | C. head => A", "You should ___ a doctor. | A. see | B. sees | C. seeing => A", "You shouldn’t eat too many ___. | A. sweets | B. vegetables | C. fruit => A", "We have a party ___ Children’s Day. | A. on | B. at | C. in => A", "She has a toothache. She should go to the ___. | A. dentist | B. teacher | C. farmer => A", "To stay healthy, you should ___ plenty of water. | A. drink | B. drinks | C. drinking => A", "How often do you brush your teeth? – ___ a day. | A. Twice | B. Two | C. Second => A"],
+      u15: ["Last summer, we ___ to Da Nang. | A. go | B. went | C. going => B", "How ___ is it from your house to school? – About two kilometres. | A. far | B. long | C. many => A", "I’m ___ than my brother. | A. taller | B. tall | C. tallest => A", "This is the ___ building in my town. | A. tallest | B. taller | C. tall => A", "Which is more interesting, TV ___ sports? | A. and | B. or | C. but => B", "We ___ visit Hue next month. | A. will | B. did | C. are => A", "What would you like to eat? – I’d like some ___. | A. rice | B. read | C. run => A", "She ___ her homework yesterday evening. | A. does | B. did | C. doing => B"],
+      u19: ["Have you ___ been to Ha Long Bay? | A. ever | B. never | C. yet => A", "Where did you go last summer? – I ___ to Hue. | A. go | B. went | C. going => B", "It was a ___ place with many beautiful beaches. | A. wonderful | B. wonder | C. wonderfully => A", "We ___ many photos at the museum. | A. take | B. took | C. taking => B", "What was the weather like? – It was ___ and sunny. | A. hot | B. hat | C. hit => A", "I would like to ___ Sa Pa next winter. | A. visit | B. visits | C. visiting => A", "How did you get there? – We went ___ coach. | A. by | B. on | C. at => A", "Who did you go with? – I went ___ my family. | A. with | B. for | C. of => A"]
+    };
+    const EN_RO = {
+      u1: ["live / I / in / a / flat / . => I live in a flat. {1}", "would / like / I / to / be / a / teacher / . => I would like to be a teacher. {1}", "Nam / playing / likes / table tennis / . => Nam likes playing table tennis. {1}"],
+      u11: ["we / Tet / at / lucky money / give / . => We give lucky money at Tet. {1}", "my parents / dinner / have / together / . => My parents have dinner together. {1}"],
+      u13: ["should / you / see / a doctor / . => You should see a doctor. {1}", "matter / what’s / the / with / you / ? => What’s the matter with you? {1}"],
+      u15: ["went / we / to / Da Nang / last summer / . => We went to Da Nang last summer. {1}", "is / bigger / This house / than / that house / . => This house is bigger than that house. {1}"],
+      u19: ["visited / we / the museum / yesterday / . => We visited the museum yesterday. {1}", "like / would / I / to visit / Sa Pa / . => I would like to visit Sa Pa. {1}"]
+    };
+    const EN_WR = {
+      u1: ["Write 3 sentences about your free-time activities. => Gợi ý: I like … I play … at the weekend. {3}"],
+      u11: ["Write 3 sentences about what your family does at Tet. => Gợi ý: We clean the house. We make … We give lucky money … {3}"],
+      u13: ["Write 3 sentences to give advice to a friend who has a cold. => Gợi ý: You should … You shouldn’t … {3}"],
+      u15: ["Write 3 sentences about your last holiday. => Gợi ý: Last summer, I went to … I … It was … {3}"],
+      u19: ["Write 3 sentences about a place you would like to visit. => Gợi ý: I would like to visit … It is … I want to … {3}"]
+    };
+    const EN_RD = [
+      ["My name is Tom. I live in a flat in the city with my family. At Tet, we clean the house and give lucky money to children. I like Tet because I can visit my grandparents.", ["Where does Tom live? => He lives in a flat in the city. {1}", "What does his family do at Tet? => They clean the house and give lucky money to children. {1}", "Why does Tom like Tet? => Because he can visit his grandparents. {1}", "Does Tom live in the countryside? => No, he doesn’t. {1}"]],
+      ["Linh has a headache today. Her mother says, “You should rest and drink warm water.” Linh stays at home and does not go to school. She feels better in the evening.", ["What’s the matter with Linh? => She has a headache. {1}", "What does her mother say? => She should rest and drink warm water. {1}", "Does Linh go to school today? => No, she doesn’t. {1}", "How does she feel in the evening? => She feels better. {1}"]],
+      ["Last summer, Nam went to Da Nang with his parents. They went there by plane. They visited a museum and swam in the sea. Nam took many photos. He had a great time.", ["Where did Nam go last summer? => He went to Da Nang. {1}", "How did they go there? => By plane. {1}", "What did they do there? => They visited a museum and swam in the sea. {1}", "Did Nam have a good time? => Yes, he did. {1}"]]
+    ];
+    const EN_LS = [
+      ["I’m Nam. I live in the countryside.", "Where does Nam live? | A. in the city | B. in the countryside | C. in a flat => B"],
+      ["I like noodles. They are my favourite food.", "What is the speaker’s favourite food? | A. pasta | B. noodles | C. sandwiches => B"],
+      ["I get up at six o’clock every day.", "What time does the speaker get up? | A. at 6:00 | B. at 7:00 | C. at 8:00 => A"],
+      ["I’d like to be a teacher in the future.", "What would the speaker like to be? | A. a doctor | B. a teacher | C. a farmer => B"],
+      ["I have a toothache. I’m going to see the dentist.", "What’s the matter with the speaker? | A. a headache | B. a toothache | C. a cold => B"],
+      ["Last summer I went to Da Nang with my family.", "Where did the speaker go last summer? | A. Hue | B. Da Nang | C. Sa Pa => B"],
+      ["At Tet, we give lucky money to children.", "What do they give at Tet? | A. lucky money | B. cakes | C. flowers => A"],
+      ["My birthday is on the fifth of May.", "When is the speaker’s birthday? | A. 5th May | B. 15th May | C. 25th May => A"]
+    ];
+    const EN_SP = ["What’s your name? How old are you? => My name is … I’m … years old.", "Where do you live? => I live in …", "What do you do in your free time? => I … (play football / read books …)", "What would you like to be in the future? => I’d like to be a …"];
+    function enSheet(tags) {
+      const m = sh(tags.flatMap(t => EN_MCQ[t])), r = sh(tags.flatMap(t => EN_RO[t])), w = sh(tags.flatMap(t => EN_WR[t]));
+      const out = ["#I. Choose the correct answer."];
+      for (let i = 0; i < 7; i++) out.push(m[i % m.length]);
+      out.push("#II. Reorder the words to make correct sentences.", r[0], r[1 % r.length], "#III. Write.", w[0]);
+      return out.join("\n");
+    }
+    const EN_EXAM = { ck1: { tags: ["u1"], ls: [0, 1, 2, 3], rd: 0 }, gk2: { tags: ["u11", "u13", "u1"], ls: [4, 6, 7, 2], rd: 0 }, ck2: { tags: ["u13", "u15", "u19"], ls: [5, 4, 6, 7], rd: 2 } };
+    function enExam(term, n) {
+      const c = EN_EXAM[term], m = sh(c.tags.flatMap(t => EN_MCQ[t])), r = sh(c.tags.flatMap(t => EN_RO[t])), w = sh(c.tags.flatMap(t => EN_WR[t])), [rp, rq] = EN_RD[(c.rd + n - 1) % EN_RD.length];
+      const ls = c.ls.map(i => EN_LS[(i + n - 1) % EN_LS.length]);
+      return ["#PART I. LISTENING (2,0 điểm) – Gia sư đọc to hai lần (lời đọc nằm ở phần đáp án)", "#I. Listen and circle the correct answer. (4 × 0,5đ)", ...ls.map(x => x[1]), "#PART II. READING AND WRITING (6,0 điểm)", "#II. Read and circle the correct answer. (4 × 0,5đ)", ...m.slice(0, 4), "#III. Read the passage and answer the questions. (4 × 0,5đ)", ">" + rp, ...rq, "#IV. Reorder the words to make correct sentences. (2 × 0,5đ)", r[0], r[1 % r.length], "#V. Write 3 sentences. (1,0đ)", w[0], "#PART III. SPEAKING (2,0 điểm) – Gia sư hỏi, học sinh trả lời (mỗi câu 0,5đ)", ...EN_SP, `%Lời đọc Listening (đọc 2 lần): ${ls.map((x, i) => `${i + 1}) “${x[0]}”`).join(" ")}`].join("\n");
+    }
+
+    // ---- Gắn vào Lộ trình (phiếu từng buổi) và Kho đề (nhiều đề mỗi kỳ) ----
+    const SUBJ_KEY = { "Toán": "toan", "Tiếng Việt": "tv", "Tiếng Anh": "en" }, SUBJ_NAME = { toan: "Toán", tv: "Tiếng Việt", en: "Tiếng Anh" };
+    const TERM_NAME = { ck1: "HỌC KÌ 1", gk2: "GIỮA HỌC KÌ 2", ck2: "HỌC KÌ 2" }, GEN_N = 4;
+    function genExam(term, subj, n) {
+      const k = SUBJ_KEY[subj]; RN = rng(hashStr(term + k) + n * 97);
+      const raw = k === "toan" ? toanExam(term) : k === "tv" ? tvExam(term, n) : enExam(term, n);
+      return { id: `g-${term}-${k}-${n}`, term, subj, mins: k === "tv" ? 70 : 40, title: `ĐỀ THI ${TERM_NAME[term]} – ĐỀ ${n}`, book: k === "en" ? "Global Success" : "Kết nối tri thức với cuộc sống", raw };
+    }
+    const SHEET_MAP = {
+      toan: [["ph", "ct", "dt", "hp", "tr"], ["ph", "ct"], ["ts"], ["ts"], ["ts"], ["bd"], ["pt"], ["pt"], ["pt"], ["ts", "bd", "pt"], "gk2", ["hh"], ["tt"], ["tt"], ["tg"], ["vt"], ["vt"], ["pt"], ["ct", "dt", "hp", "tr", "tt"], ["ts", "pt", "vt"], "ck2"],
+      tv: ["lt,dt,tu,bp,dc", "lt,dc", "dt", "tu", "tu,lt", "cg", "cg", "bp", "w:bp,lt", "cg,bp,tu", "gk2", "w:lt,tu", "w:cg,bp", "tu,dt,lt", "dc", "w:dc,tu", "tu,dt,cg", "cg,bp,dc,tu", "w:cg,bp", "ck2", "dc,lt"],
+      en: ["u1", "u1", "u11", "u11", "u11", "u11", "u13", "u13", "u15", "u11,u13,u15", "gk2", "u15", "u15", "u15", "u15", "u19", "u19", "u13,u15,u19", "u11,u13,u15,u19", "ck2", "u1,u11,u13,u15,u19"]
+    };
+    const SHEET_FIX = { s1: { k: "toan", keys: ["ph", "ct", "dt", "hp", "tr"] }, s2: { k: "tv", keys: ["lt", "dt", "tu", "bp", "dc"], w: 1 }, s3: { k: "en", keys: ["u1"] }, s4: { k: "toan", keys: ["hp", "tr", "dt", "ph", "ct"] } };
+    function sheetPlan(e) {
+      if (SHEET_FIX[e.id]) return SHEET_FIX[e.id];
+      const k = SUBJ_KEY[e.subj]; if (!k || !/^r\d+$/.test(e.id)) return null;
+      const idx = logData.filter(x => /^r\d+$/.test(x.id) && x.subj === e.subj && +x.id.slice(1) <= +e.id.slice(1)).length - 1, m = SHEET_MAP[k][idx] || SHEET_MAP[k][SHEET_MAP[k].length - 1];
+      if (m === "gk2" || m === "ck2") return { k, exam: m };
+      if (k === "toan") return { k, keys: m };
+      const w = m.startsWith("w:");
+      return { k, keys: (w ? m.slice(2) : m).split(","), w };
+    }
+    const sheetSeed = (id, kind) => hashStr(id) * 3 + (kind === "hw" ? 11 : 1);
+    function sheetExam(st) {
+      const e = logData.find(x => x.id === st.id), p = e && sheetPlan(e); if (!p || p.exam) return null;
+      RN = rng(st.seed);
+      const raw = p.k === "toan" ? toanSheet(p.keys) : p.k === "tv" ? tvSheet(p.keys, p.w) : enSheet(p.keys);
+      return { sheet: true, kind: st.kind, subj: SUBJ_NAME[p.k], topic: e.label, date: e.date, title: st.kind === "ws" ? "PHIẾU ÔN TẬP TRÊN LỚP" : "PHIẾU BÀI TẬP VỀ NHÀ", mins: st.kind === "ws" ? 60 : 20, book: p.k === "en" ? "Global Success" : "Kết nối tri thức với cuộc sống", raw };
+    }
+    function currentExam() {
+      if (bankState.mode === "sheet" && bankState.sheet) { logData = loadLog(); return sheetExam(bankState.sheet); }
+      if (bankState.n === 0) return EXAM_BANK.find(x => x.term === bankState.term && x.subj === bankState.subj) || null;
+      return genExam(bankState.term, bankState.subj, bankState.n);
+    }
+    function openSheet(id, kind) {
+      logData = loadLog(); const e = logData.find(x => x.id === id), p = e && sheetPlan(e);
+      if (!p) { toast("Buổi này chưa có phiếu tự động."); return; }
+      if (p.exam) Object.assign(bankState, { mode: "exam", term: p.exam, subj: SUBJ_NAME[p.k], n: 1 });
+      else Object.assign(bankState, { mode: "sheet", sheet: { id, kind, seed: sheetSeed(id, kind) } });
+      switchView("bank");
+    }
+    const sheetBtns = e => { const p = sheetPlan(e); return !p ? "" : p.exam ? `<button class="btn btn-outline" onclick="openSheet('${e.id}','ws')">📄 Mở đề thi thử</button>` : `<button class="btn btn-outline" onclick="openSheet('${e.id}','ws')">📝 Phiếu lớp</button><button class="btn btn-outline" onclick="openSheet('${e.id}','hw')">🏠 Phiếu về nhà</button>`; };
+    function sheetKind(k) { const st = bankState.sheet; st.kind = k; st.seed = sheetSeed(st.id, k); renderBankPanel(); }
+    function sheetShuffle() { bankState.sheet.seed += 1; renderBankPanel(); }
+    function bankPick(o) { Object.assign(bankState, { mode: "exam" }, o); renderBankPanel(); }
+    function examHeadHtml(ex) {
+      return ex.sheet
+        ? `<table class="exam-head"><tr><td style="text-align:left"><b>${ex.title}</b><br>${esc(ex.topic)}</td><td><b>MÔN: ${ex.subj.toUpperCase()} – LỚP 5</b><br><i>Ngày: ${fmtDate(ex.date)} • Thời gian: ${ex.mins} phút</i></td></tr></table>`
+        : `<table class="exam-head"><tr><td>PHÒNG GIÁO DỤC VÀ ĐÀO TẠO ……………<br><b>TRƯỜNG TIỂU HỌC ……………</b></td><td><b>${ex.title} NĂM HỌC 2026–2027</b><br>MÔN: ${ex.subj.toUpperCase()} – LỚP 5 (Bộ sách: ${ex.book})<br><i>Thời gian làm bài: ${ex.mins} phút</i></td></tr></table>`;
+    }
+    function renderBankPanel() {
+      const terms = [["ck1", "Cuối kì 1"], ["gk2", "Giữa kì 2"], ["ck2", "Cuối kì 2"]], subs = ["Toán", "Tiếng Việt", "Tiếng Anh"], sheet = bankState.mode === "sheet", ex = currentExam();
+      const tail = `<label class="control-inline"><input type="checkbox" ${bankState.key ? "checked" : ""} onchange="bankState.key=this.checked;renderBankPanel()"> Hiện đáp án (gia sư)</label><button class="btn btn-primary" onclick="window.print()">🖨️ In</button>`;
+      let top;
+      if (sheet) {
+        const st = bankState.sheet;
+        top = `<div class="bank-row"><button class="btn btn-outline" onclick="switchView('road')">← Về Lộ trình & Lịch</button><button class="btn ${st.kind === "ws" ? "btn-success" : "btn-outline"}" onclick="sheetKind('ws')">📝 Phiếu trên lớp</button><button class="btn ${st.kind === "hw" ? "btn-success" : "btn-outline"}" onclick="sheetKind('hw')">🏠 Phiếu về nhà</button><button class="btn btn-outline" onclick="sheetShuffle()">🔀 Đổi bộ câu hỏi khác</button>${tail}</div>
+          <p class="rd-note">Mỗi phiếu gồm 10 câu theo các dạng trong đề thi VietJack/Lời Giải Hay (trắc nghiệm, đúng–sai, điền, tự luận/viết). Bấm “Đổi bộ câu hỏi khác” để ra bộ mới; số liệu và đáp án Toán được tính tự động.</p>`;
+      } else {
+        const hasMau = EXAM_BANK.some(x => x.term === bankState.term && x.subj === bankState.subj);
+        top = `<div class="bank-row">${terms.map(([k, n]) => `<button class="btn ${k === bankState.term ? "btn-primary" : "btn-outline"}" onclick="bankPick({term:'${k}',n:1})">${n}</button>`).join("")}</div>
+          <div class="bank-row">${subs.map(s => `<button class="btn ${s === bankState.subj ? "btn-success" : "btn-outline"}" onclick="bankPick({subj:'${s}',n:1})">${s}</button>`).join("")}</div>
+          <div class="bank-row">${Array.from({ length: GEN_N }, (_, i) => `<button class="btn ${bankState.n === i + 1 ? "btn-primary" : "btn-outline"}" onclick="bankPick({n:${i + 1}})">Đề ${i + 1}</button>`).join("")}${hasMau ? `<button class="btn ${bankState.n === 0 ? "btn-primary" : "btn-outline"}" onclick="bankPick({n:0})">Đề mẫu</button>` : ""}${tail}</div>
+          <p class="rd-note">Cấu trúc đề (thang 10, mức M1–M2–M3, thời gian) theo mẫu đề VietJack và Lời Giải Hay; nội dung do gia sư biên soạn lại. Mỗi kỳ có ${GEN_N} đề mỗi môn, số liệu các đề Toán được tính tự động nên đáp án luôn khớp.</p>`;
+      }
+      $("renderArea").innerHTML = `<div class="bank-top no-print">${top}</div>${ex ? examSheetHtml(ex) : '<p class="rd-note">Chưa có nội dung cho lựa chọn này.</p>'}`;
+      applyStudent($("renderArea"), getStudentName());
+    }
+
+
+
+    // =========================================================================
+    // v6: HỌC PHÍ THEO GIỜ + BẢNG CHẤM CÔNG GỬI PHỤ HUYNH
+    // =========================================================================
+    const RATE_KEY = STORAGE_PREFIX + "hour_rate", ROUND_KEY = STORAGE_PREFIX + "fee_round", TUTOR_KEY = STORAGE_PREFIX + "tutor_name";
+    const getHourRate = () => Number(lsGet(RATE_KEY)) || 0;
+    const getRound = () => { const v = lsGet(ROUND_KEY); return v == null || v === "" ? 1000 : Number(v) || 0; };
+    function refreshPay() { if (currentView === "log") renderLogPanel(); else if (currentView === "stmt") renderStmtPanel(); else if (currentView === "road") renderRoadPanel(); }
+    function setHourRate(v) {
+      const old = getHourRate(), nv = Math.max(0, Math.round(Number(v) || 0));
+      if (old && old !== nv) { logData = loadLog(); logData.forEach(e => { if (isTaught(e) && !e.rate && !(Number(e.fee) > 0)) e.rate = String(old); }); saveLog(); }
+      lsSet(RATE_KEY, String(nv)); refreshPay();
+    }
+    function setRound(v) { lsSet(ROUND_KEY, String(Number(v) || 0)); refreshPay(); }
+    const roundFee = x => { const s = getRound(); return s ? Math.round(x / s) * s : Math.round(x); };
+    const minsOf = e => Math.round(logHours(e) * 60);
+    const fmtDur = m => { const h = Math.floor(m / 60), r = m % 60; return h && r ? `${h} giờ ${r} phút` : h ? `${h} giờ` : r ? `${r} phút` : "0"; };
+    function timesOf(e) {
+      const a = toMin(e.start), b = toMin(e.end);
+      if (a !== null && b !== null && b > a) return { from: e.start, to: e.end, est: false };
+      const t = toMin(e.time), d = Number(e.dur) || 0, hh = n => String(Math.floor(n / 60) % 24).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
+      return (t !== null && d > 0) ? { from: hh(t), to: hh(t + d), est: true } : { from: "", to: "", est: true };
+    }
+    const rateOf = e => Number(e.rate) || getHourRate();
+    function feeOf(e) { if (Number(e.fee) > 0) return Number(e.fee); const r = rateOf(e), m = minsOf(e); return r && m ? roundFee(m / 60 * r) : 0; }
+    function feeNote(e) {
+      if (Number(e.fee) > 0) return "(học phí nhập tay)";
+      const r = rateOf(e), m = minsOf(e);
+      if (!r) return "Chưa nhập học phí mỗi giờ";
+      if (!m) return "Nhập giờ bắt đầu và kết thúc để tính";
+      return `${fmtH(m / 60)} giờ × ${fmtMoney(r)} đ/giờ${timesOf(e).est ? " (tạm tính theo giờ dự kiến)" : ""}`;
+    }
+    const rateControlsHtml = () => `<label class="control-inline">💰 Học phí mỗi giờ (đồng): <input type="number" min="0" step="1000" value="${getHourRate() || ""}" placeholder="VD: 150000" onchange="setHourRate(this.value)" style="width:120px"></label>
+        <label class="control-inline">Làm tròn: <select onchange="setRound(this.value)">${[[1000, "1.000đ"], [5000, "5.000đ"], [10000, "10.000đ"], [0, "Không làm tròn"]].map(([v, n]) => `<option value="${v}"${getRound() === v ? " selected" : ""}>${n}</option>`).join("")}</select></label>`;
+
+    // ---- Bảng chấm công gửi phụ huynh ----
+    let stmtMonth = "";
+    const stmtRows = m => logData.filter(e => isTaught(e) && monthKey(e.date) === m).sort((a, b) => (a.date + timesOf(a).from).localeCompare(b.date + timesOf(b).from));
+    const stmtTotals = rows => rows.reduce((t, e) => ({ n: t.n + 1, h: t.h + logHours(e), m: t.m + minsOf(e), f: t.f + feeOf(e) }), { n: 0, h: 0, m: 0, f: 0 });
+    function stmtSheetHtml(m, rows) {
+      const t = stmtTotals(rows), est = rows.some(e => timesOf(e).est), miss = rows.filter(e => !feeOf(e)).length;
+      const body = rows.map((e, i) => { const tm = timesOf(e), s = tm.est && tm.from ? "*" : ""; return `<tr><td>${i + 1}</td><td>${fmtDow(e.date)}, ${fmtDate(e.date)}</td><td class="l">${esc(e.label)}</td><td>${tm.from ? tm.from + s : "—"}</td><td>${tm.to ? tm.to + s : "—"}</td><td>${fmtDur(minsOf(e))}</td><td>${rateOf(e) ? fmtMoney(rateOf(e)) : "—"}</td><td class="r"><b>${feeOf(e) ? fmtMoney(feeOf(e)) + (Number(e.fee) > 0 ? "†" : "") : "—"}</b></td></tr>`; }).join("");
+      return `<article class="stmt-sheet" id="stmtSheet"><h2>BẢNG CHẤM CÔNG VÀ HỌC PHÍ – THÁNG ${monthLabel(m)}</h2>
+        <p><b>Học sinh:</b> <span data-student class="student-blank">${esc(getStudentName())}</span> &nbsp;•&nbsp; <b>Lớp:</b> 5 &nbsp;•&nbsp; <b>Gia sư:</b> ${esc(lsGet(TUTOR_KEY) || "………………………")}</p>
+        <table class="stmt-table"><thead><tr><th>STT</th><th>Ngày dạy</th><th>Nội dung buổi học</th><th>Từ giờ</th><th>Đến giờ</th><th>Thời lượng</th><th>Giá/giờ (đ)</th><th>Thành tiền (đ)</th></tr></thead>
+        <tbody>${body || '<tr><td colspan="8">Chưa có buổi nào đã dạy trong tháng này.</td></tr>'}</tbody>
+        <tfoot><tr><td colspan="5" class="r"><b>Tổng cộng: ${t.n} buổi</b></td><td><b>${fmtDur(t.m)}</b></td><td></td><td class="r"><b>${fmtMoney(t.f)} đ</b></td></tr></tfoot></table>
+        <p class="stmt-note">Thành tiền = thời lượng (tính theo giờ) × giá/giờ${getRound() ? `, làm tròn đến ${fmtMoney(getRound())}đ` : ""}.${rows.some(e => Number(e.fee) > 0) ? " † Buổi có học phí thỏa thuận riêng." : ""}</p>
+        ${est ? '<p class="stmt-note">* Giờ dự kiến theo lịch (chưa nhập giờ bắt đầu/kết thúc thực tế).</p>' : ""}${miss ? `<p class="stmt-note warn no-print">⚠ ${miss} buổi chưa tính được học phí – hãy nhập học phí mỗi giờ và giờ bắt đầu/kết thúc ở tab Chấm công.</p>` : ""}
+        <div class="stmt-sign"><div>Phụ huynh xác nhận<br><i>(ký, ghi rõ họ tên)</i></div><div>Gia sư<br><i>(ký, ghi rõ họ tên)</i></div></div></article>`;
+    }
+    function renderStmtPanel() {
+      logData = loadLog();
+      const ms = [...new Set(logData.filter(isTaught).map(e => monthKey(e.date)).filter(Boolean))].sort(), cur = todayStr().slice(0, 7);
+      if (!stmtMonth || (ms.length && !ms.includes(stmtMonth))) stmtMonth = ms.includes(cur) ? cur : (ms[ms.length - 1] || cur);
+      const opts = [...new Set([...ms, stmtMonth])].sort();
+      $("renderArea").innerHTML = `<div class="stmt-top no-print"><div class="bank-row">
+        <label class="control-inline">Tháng: <select onchange="stmtMonth=this.value;renderStmtPanel()">${opts.map(m => `<option value="${m}"${m === stmtMonth ? " selected" : ""}>${monthLabel(m)}</option>`).join("")}</select></label>
+        ${rateControlsHtml()}
+        <label class="control-inline">Gia sư: <input type="text" value="${esc(lsGet(TUTOR_KEY) || "")}" placeholder="Họ tên gia sư" onchange="lsSet(TUTOR_KEY,this.value.trim());renderStmtPanel()" style="width:160px"></label></div>
+        <div class="bank-row"><button class="btn btn-primary" onclick="window.print()">🖨️ In / Lưu PDF</button><button class="btn btn-success" onclick="stmtExportDocx()">📥 Xuất Word</button><button class="btn btn-outline" onclick="stmtExportCsv()">📊 CSV</button><button class="btn btn-outline" onclick="stmtCopy()">📋 Sao chép tin nhắn gửi phụ huynh</button></div>
+        <p class="rd-note">Bảng tự lấy các buổi “Đã dạy / Dạy bù” trong tháng ở tab Chấm công. Tiền buổi = số giờ × học phí mỗi giờ (làm tròn theo mục bên trên); buổi nào có nhập học phí tay thì lấy theo số đó.</p></div>${stmtSheetHtml(stmtMonth, stmtRows(stmtMonth))}`;
+      applyStudent($("renderArea"), getStudentName());
+    }
+    function stmtExportCsv() {
+      const rows = stmtRows(stmtMonth), q = v => `"${String(v ?? "").replace(/"/g, '""')}"`, t = stmtTotals(rows);
+      const data = [["STT", "Ngày dạy", "Nội dung", "Từ giờ", "Đến giờ", "Thời lượng", "Giá/giờ", "Thành tiền"], ...rows.map((e, i) => { const tm = timesOf(e); return [i + 1, `${fmtDow(e.date)} ${fmtDate(e.date)}`, e.label, tm.from, tm.to, fmtDur(minsOf(e)), rateOf(e), feeOf(e)]; }), ["", "", "Tổng cộng", "", "", fmtDur(t.m), "", t.f]];
+      saveBlob(new Blob(["\ufeff" + data.map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }), `BangChamCong_${stmtMonth}_${slug(getStudentName())}.csv`);
+    }
+    async function stmtCopy() {
+      const rows = stmtRows(stmtMonth), t = stmtTotals(rows), nm = getStudentName();
+      const txt = `📒 Bảng chấm công tháng ${monthLabel(stmtMonth)}${nm ? " – em " + nm : ""}\n` + rows.map((e, i) => { const tm = timesOf(e); return `${i + 1}) ${fmtDow(e.date)} ${fmtDate(e.date)}: ${tm.from || "?"}–${tm.to || "?"} (${fmtDur(minsOf(e))}) – ${feeOf(e) ? fmtMoney(feeOf(e)) + "đ" : "chưa tính"}`; }).join("\n") + `\nTổng: ${t.n} buổi • ${fmtDur(t.m)} • ${fmtMoney(t.f)}đ\nAnh/chị kiểm tra giúp em, nếu có gì chưa đúng anh/chị báo để em chỉnh ạ.`;
+      try { await navigator.clipboard.writeText(txt); toast("Đã sao chép! Dán vào Zalo/tin nhắn gửi phụ huynh."); } catch (err) { prompt("Sao chép đoạn tin nhắn này:", txt); }
+    }
+    async function stmtExportDocx() {
+      if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Bạn có thể dùng 'In / Lưu PDF'."); return; }
+      try {
+        const D = window.docx, rows = stmtRows(stmtMonth), t = stmtTotals(rows), nm = getStudentName() || "………………………………", est = rows.some(e => timesOf(e).est);
+        const run = (text, o = {}) => new D.TextRun({ text: String(text), font: "Times New Roman", size: o.size || 24, bold: o.bold, italics: o.italics });
+        const para = (text, o = {}) => new D.Paragraph({ alignment: o.center ? D.AlignmentType.CENTER : undefined, spacing: { after: o.after ?? 80 }, keepNext: !!o.keepNext, children: [run(text, o)] });
+        const line = { style: D.BorderStyle.SINGLE, size: 4, color: "333333" }, none = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" }, W = [650, 1400, 2050, 850, 850, 1400, 1100, 1906];
+        const cell = (txt, w, o = {}) => new D.TableCell({ width: { size: w, type: D.WidthType.DXA }, columnSpan: o.span, margins: { top: 50, bottom: 50, left: 70, right: 70 }, shading: o.head ? { type: D.ShadingType.CLEAR, fill: "EFEFEF", color: "auto" } : undefined, children: [new D.Paragraph({ alignment: o.right ? D.AlignmentType.RIGHT : o.left ? D.AlignmentType.LEFT : D.AlignmentType.CENTER, children: [run(txt, { size: 22, bold: o.head || o.bold })] })] });
+        const trs = rows.map((e, i) => { const tm = timesOf(e), s = tm.est && tm.from ? "*" : ""; return new D.TableRow({ cantSplit: true, children: [String(i + 1), `${fmtDow(e.date)}, ${fmtDate(e.date)}`, e.label, tm.from ? tm.from + s : "—", tm.to ? tm.to + s : "—", fmtDur(minsOf(e)), rateOf(e) ? fmtMoney(rateOf(e)) : "—", feeOf(e) ? fmtMoney(feeOf(e)) + (Number(e.fee) > 0 ? "†" : "") : "—"].map((v, k) => cell(v, W[k], { left: k === 2, right: k === 7, bold: k === 7 })) }); });
+        const sign = new D.Table({ width: { size: 10206, type: D.WidthType.DXA }, columnWidths: [5103, 5103], borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none }, rows: [new D.TableRow({ cantSplit: true, children: ["Phụ huynh xác nhận", "Gia sư"].map(h => new D.TableCell({ width: { size: 5103, type: D.WidthType.DXA }, children: [para(h, { center: 1, bold: 1, after: 40 }), para("(ký, ghi rõ họ tên)", { center: 1, italics: 1, size: 22, after: 900 })] })) })] });
+        const kids = [para(`BẢNG CHẤM CÔNG VÀ HỌC PHÍ – THÁNG ${monthLabel(stmtMonth)}`, { size: 30, bold: true, center: 1, after: 120 }), para(`Học sinh: ${nm}   •   Lớp 5   •   Gia sư: ${lsGet(TUTOR_KEY) || "………………………"}`, { after: 140 }),
+          new D.Table({ width: { size: 10206, type: D.WidthType.DXA }, columnWidths: W, layout: D.TableLayoutType.FIXED, borders: { top: line, bottom: line, left: line, right: line, insideHorizontal: line, insideVertical: line }, rows: [
+            new D.TableRow({ tableHeader: true, cantSplit: true, children: ["STT", "Ngày dạy", "Nội dung buổi học", "Từ giờ", "Đến giờ", "Thời lượng", "Giá/giờ (đ)", "Thành tiền (đ)"].map((h, k) => cell(h, W[k], { head: true })) }),
+            ...trs,
+            new D.TableRow({ cantSplit: true, children: [cell(`Tổng cộng: ${t.n} buổi`, 5800, { span: 5, right: true, bold: true }), cell(fmtDur(t.m), W[5], { bold: true }), cell("", W[6]), cell(`${fmtMoney(t.f)} đ`, W[7], { right: true, bold: true })] })] }),
+          para(" ", { after: 80 })];
+        kids.push(para(`Thành tiền = thời lượng (tính theo giờ) × giá/giờ${getRound() ? `, làm tròn đến ${fmtMoney(getRound())}đ` : ""}.${rows.some(e => Number(e.fee) > 0) ? " † Buổi có học phí thỏa thuận riêng." : ""}`, { size: 22, italics: 1, after: 60 }));
+        if (est) kids.push(para("* Giờ dự kiến theo lịch (chưa nhập giờ thực tế).", { size: 22, italics: 1, after: 120 }));
+        kids.push(sign);
+        const doc = new D.Document({ creator: "Sổ Tay Gia Sư", title: "Bảng chấm công", styles: { default: { document: { run: { font: "Times New Roman", size: 24 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 800, right: 850, bottom: 800, left: 850 } } }, children: kids }] });
+        saveBlob(await D.Packer.toBlob(doc), `BangChamCong_${stmtMonth}_${slug(getStudentName())}.docx`);
       } catch (err) { console.error(err); alert("Xuất Word gặp lỗi: " + err.message); }
     }
 
