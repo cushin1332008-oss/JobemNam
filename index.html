@@ -2379,7 +2379,6 @@
             <div class="log-sum" id="logSummary">${logSummaryInner()}</div>
             <div class="log-actions no-print">
               <button class="btn btn-outline" onclick="logAdd()">➕ Thêm buổi</button>
-              <button class="btn btn-success" onclick="logExportDocx()">📥 Xuất Word</button>
               <button class="btn btn-primary" onclick="window.print()">🖨️ In</button>
             </div>
           </div>
@@ -2458,7 +2457,7 @@
     }
     function logExportCsv() { saveBlob(new Blob([logCsv()], { type: "text/csv;charset=utf-8" }), `ChamCong_${slug(getStudentName())}.csv`); }
 
-    function buildLogDocx() {
+    function buildLogDocx(m, list) {
       const D = window.docx;
       const run = (text, o = {}) => new D.TextRun({ text, font: "Times New Roman", size: o.size || 24, bold: o.bold, italics: o.italics });
       const para = (text, o = {}) => new D.Paragraph({ spacing: { after: o.after ?? 80 }, keepNext: !!o.keepNext, children: [run(text, o)] });
@@ -2469,9 +2468,9 @@
         shading: head ? { type: D.ShadingType.CLEAR, fill: "EFEFEF", color: "auto" } : undefined,
         children: [new D.Paragraph({ children: [run(String(txt), { size: 22, bold: head })] })]
       });
-      const t = logTotals(), nm = getStudentName() || "………………………………";
+      const t = list.reduce((a, e) => isTaught(e) ? { n: a.n + 1, h: a.h + logHours(e), f: a.f + feeOf(e) } : a, { n: 0, h: 0, f: 0 }), nm = getStudentName() || "………………………………";
       const kids = [
-        para("BẢNG CHẤM CÔNG & NHẬN XÉT TỪNG BUỔI", { size: 30, bold: true, after: 100 }),
+        para(`BẢNG CHẤM CÔNG & NHẬN XÉT TỪNG BUỔI – THÁNG ${monthLabel(m)}`, { size: 30, bold: true, after: 100 }),
         para(`Học sinh: ${nm}`, { bold: true }),
         para(`Tổng: ${t.n} buổi đã dạy • ${fmtH(t.h)} giờ • ${fmtMoney(t.f)} đồng`, { after: 140 }),
         new D.Table({
@@ -2479,7 +2478,7 @@
           borders: { top: line, bottom: line, left: line, right: line, insideHorizontal: line, insideVertical: line },
           rows: [
             new D.TableRow({ tableHeader: true, cantSplit: true, children: ["Ngày", "Buổi / Nội dung", "Giờ", "Số giờ", "Trạng thái", "Học phí (đồng)"].map((h, i) => cell(h, W[i], true)) }),
-            ...logData.map(e => new D.TableRow({ cantSplit: true, children: [
+            ...list.map(e => new D.TableRow({ cantSplit: true, children: [
               `${fmtDow(e.date)} ${fmtDate(e.date)}`, e.label, (e.start && e.end) ? `${e.start}–${e.end}` : "", fmtH(logHours(e)), e.status, feeOf(e) ? fmtMoney(feeOf(e)) : ""
             ].map((v, i) => cell(v, W[i], false)) }))
           ]
@@ -2487,7 +2486,7 @@
         para(" ", { after: 120 }),
         para("NHẬN XÉT TỪNG BUỔI", { size: 26, bold: true, after: 100, keepNext: true })
       ];
-      logData.forEach(e => {
+      list.forEach(e => {
         const items = [["Nội dung đã dạy", e.done], ["Mức độ tiếp thu", e.rating ? LOG_RATING[e.rating] : ""], ["Kết quả BTVN buổi trước", e.hwResult], ["Điểm mạnh", e.strong], ["Cần cải thiện", e.weak], ["BTVN đã giao", e.hw], ["Nhận xét gửi phụ huynh", e.parent]].filter(x => x[1]);
         if (!items.length) return;
         kids.push(para(`${e.label} – ${fmtDow(e.date)} ${fmtDate(e.date)}`, { bold: true, after: 50, keepNext: true }));
@@ -2500,9 +2499,14 @@
         sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 800, right: 850, bottom: 800, left: 850 } } }, children: kids }]
       });
     }
+    const logHasText = e => ["done", "strong", "weak", "hw", "hwResult", "parent"].some(k => e[k] && String(e[k]).trim());
+    function logExportMonth() { if (logMonth && logMonth !== "all") return logMonth; const ms = logData.filter(isTaught).map(e => monthKey(e.date)).filter(Boolean).sort(); return ms.length ? ms[ms.length - 1] : todayStr().slice(0, 7); }
+    const logMonthList = m => logData.filter(e => monthKey(e.date) === m && (e.status !== "Chưa dạy" || logHasText(e))).sort((a, b) => (a.date + (a.start || a.time || "")).localeCompare(b.date + (b.start || b.time || "")));
     async function logExportDocx() {
+      logData = loadLog(); const m = logExportMonth(), list = logMonthList(m);
+      if (!list.length) { toast(`Tháng ${monthLabel(m)} chưa có buổi nào đã dạy để xuất.`); return; }
       if (!window.docx) { alert("Không tải được thư viện docx (cần internet lần đầu). Hãy dùng nút In."); return; }
-      try { saveBlob(await window.docx.Packer.toBlob(buildLogDocx()), `ChamCong_NhanXet_${slug(getStudentName())}.docx`); }
+      try { saveBlob(await window.docx.Packer.toBlob(buildLogDocx(m, list)), `ChamCong_NhanXet_${m}_${slug(getStudentName())}.docx`); }
       catch (err) { console.error(err); alert("Xuất Word gặp lỗi: " + err.message); }
     }
 
@@ -2739,6 +2743,7 @@
       if (!logMonth || (logMonth !== "all" && !ms.includes(logMonth))) logMonth = ms.includes(cur) ? cur : "all";
       return `<div class="log-top no-print"><div class="log-actions">
         <label class="control-inline">Hiển thị tháng: <select onchange="logMonth=this.value;renderLogPanel()"><option value="all"${logMonth === "all" ? " selected" : ""}>Tất cả</option>${ms.map(m => `<option value="${m}"${m === logMonth ? " selected" : ""}>${monthLabel(m)}</option>`).join("")}</select></label>
+        <button class="btn btn-success" onclick="logExportDocx()">📥 Xuất Word tháng ${monthLabel(logExportMonth())} (chấm công + nhận xét)</button>
         ${rateControlsHtml()}
         </div></div>`;
     }
