@@ -448,7 +448,7 @@
 
     .w-line {
       border-bottom: 1px solid #444;
-      height: 26px;
+      height: 28px;
       width: 100%;
     }
 
@@ -1781,7 +1781,10 @@
       `).join("");
     }
 
+    // Số dòng kẻ thực tế = số khai báo được nhân rộng, để học sinh có chỗ viết nháp và chữa bài ngay trên phiếu
+    function wl(n) { n = Number(n) || 0; if (n <= 0) return 0; return Math.min(32, n <= 4 ? n * 2 : Math.ceil(n * 1.65) + 1); }
     function renderWritingLines(count) {
+      count = wl(count);
       if (!count || count <= 0) return "";
       let html = '<div class="writing-lines">';
       for (let i = 0; i < count; i++) {
@@ -2173,7 +2176,7 @@
       const blank = n => {
         if (!showLines) return;
         // Dòng kẻ bằng tab có đường gạch dưới (không dùng viền đoạn văn vì Word gộp các đoạn liền nhau thành 1 dòng)
-        for (let i = 0; i < (n || 0); i++) kids.push(new Paragraph({
+        for (let i = 0; i < wl(n); i++) kids.push(new Paragraph({
           spacing: { before: 60, after: 60, line: 360 },
           tabStops: [{ type: TabStopType.RIGHT, position: 9600, leader: window.docx.LeaderType.UNDERSCORE }],
           children: [new TextRun({ children: ["\t"], font: "Times New Roman", size: 26 })]
@@ -2793,7 +2796,7 @@ Nêu tác dụng của biện pháp nghệ thuật em vừa chọn ở câu trê
 Gạch chân các đại từ xưng hô trong câu: “Mình rất thích cánh đồng quê hương, còn cậu thì thích nơi nào?” (1 điểm) => mình, cậu (mỗi từ đúng 0,5 điểm). {1}
 Điền cặp quan hệ từ thích hợp vào chỗ chấm: “… trời nắng đẹp … em sẽ cùng bố ra đồng.” (1 điểm) => Nếu … thì … (hoặc: Hễ … thì …) {1}
 #B. TẬP LÀM VĂN (4,0 điểm)
-Em hãy viết bài văn tả một cảnh đẹp mà em yêu thích (ví dụ: cảnh sân trường buổi sáng, cánh đồng quê, công viên…). => Chấm theo thang bên dưới. {14}
+Em hãy viết bài văn tả một cảnh đẹp mà em yêu thích (ví dụ: cảnh sân trường buổi sáng, cánh đồng quê, công viên…). => Chấm theo thang bên dưới. {17}
 %Thang điểm Tập làm văn: Mở bài 0,5 điểm; Thân bài 2,5 điểm (nội dung 1,5 điểm + dùng từ, đặt câu 0,5 điểm + cảm xúc, sáng tạo 0,5 điểm); Kết bài 0,5 điểm; Chữ viết, chính tả, trình bày 0,5 điểm.
 %Đọc thành tiếng (kiểm tra riêng ở nhiều trường): gia sư chọn một đoạn trong sách Tiếng Việt 5 tập 1 cho học sinh đọc 1–2 phút, chấm phát âm, ngắt nghỉ, tốc độ.` },
       { id: "en-ck1", term: "ck1", subj: "Tiếng Anh", mins: 40, title: "ĐỀ THI HỌC KÌ 1", book: "Global Success", raw: `
@@ -2874,7 +2877,7 @@ What would you like to be in the future? => I’d like to be a …
           else {
             kids.push(P(`<strong>Câu ${b.n}.</strong> ${b.stem}`, { keepNext: !!(b.opts.length || b.lines) }));
             if (b.opts.length) { if (b.opts.some(o => o.length > 26)) b.opts.forEach(o => kids.push(P(o, { indent: 400, after: 40 }))); else kids.push(P(b.opts.join("\t"), { tabs: four, indent: 400 })); }
-            if (linesOn()) for (let i = 0; i < b.lines; i++) kids.push(line());
+            if (linesOn()) for (let i = 0; i < wl(b.lines); i++) kids.push(line());
           }
         });
         if (bankState.key) { kids.push(new D.Paragraph({ children: [new D.PageBreak()] }), P("ĐÁP ÁN & HƯỚNG DẪN CHẤM (dành cho gia sư)", { bold: 1, shade: 1 })); key.forEach(k => kids.push(P((k.n ? `<strong>Câu ${k.n}:</strong> ` : "") + k.a, { after: 70 }))); }
@@ -2972,13 +2975,13 @@ What would you like to be in the future? => I’d like to be a …
       const pool = sh(keys.flatMap(k => TOAN[k].q)), tls = sh(keys.flatMap(k => TOAN[k].t));
       let i = 0; const nx = () => pool[i++ % pool.length]();
       const out = ["#I. TRẮC NGHIỆM – Khoanh vào chữ cái đặt trước đáp án đúng"];
-      for (let n = 0; n < 4; n++) { const [s, ok, bad] = nx(); out.push(mq(s, ok, bad)); }
+      for (let n = 0; n < 4; n++) { const [s, ok, bad] = nx(); out.push(mq(s, ok, bad) + " {1}"); }
       out.push("#II. ĐÚNG HAY SAI? – Khoanh vào Đúng hoặc Sai");
-      for (let n = 0; n < 2; n++) { const [s, ok, bad] = nx(), t = RN() < 0.5; out.push(`${s} ${t ? ok : pk(bad)} (Đúng hay Sai?) | Đúng | Sai => ${t ? "Đúng" : "Sai"}`); }
+      for (let n = 0; n < 2; n++) { const [s, ok, bad] = nx(), t = RN() < 0.5; out.push(`${s} ${t ? ok : pk(bad)} (Đúng hay Sai?) | Đúng | Sai => ${t ? "Đúng" : "Sai"} {1}`); }
       out.push("#III. ĐIỀN VÀO CHỖ CHẤM");
-      for (let n = 0; n < 2; n++) { const [s, ok] = nx(); out.push(`${s} … => ${ok} {0}`); }
+      for (let n = 0; n < 2; n++) { const [s, ok] = nx(); out.push(`${s} … => ${ok} {2}`); }
       out.push("#IV. TỰ LUẬN – Trình bày lời giải");
-      for (let n = 0; n < 2; n++) { const [s, a] = tls[n % tls.length](); out.push(`${s} => ${a} {4}`); }
+      for (let n = 0; n < 2; n++) { const [s, a] = tls[n % tls.length](); out.push(`${s} => ${a} {${s.length > 110 ? 7 : s.includes("a)") ? 6 : 3}}`); }
       return out.join("\n");
     }
     const TOAN_EXAM = { ck1: { tn: ["ph", "ph", "ct", "dt", "hp", "hp", "tr", "ct"], tl: ["ct", "ph", "hp", "tr"] }, gk2: { tn: ["ts", "ts", "bd", "pt", "pt", "ts", "pt", "ct"], tl: ["ct", "ts", "pt", "bd"] }, ck2: { tn: ["pt", "hh", "tt", "tg", "vt", "vt", "tt", "ts"], tl: ["tg", "pt", "tt", "vt"] } };
@@ -2987,7 +2990,7 @@ What would you like to be in the future? => I’d like to be a …
       const out = ["#I. PHẦN TRẮC NGHIỆM (4,0 điểm) – Khoanh vào chữ cái đặt trước câu trả lời đúng"];
       c.tn.forEach((k, i) => { const T = TOAN[k].q, [s, ok, bad] = T[ri(0, T.length - 1)](); out.push(withPts(mq(s, ok, bad), "0,5 điểm")); });
       out.push("#II. PHẦN TỰ LUẬN (6,0 điểm)");
-      c.tl.forEach((k, i) => { const T = TOAN[k].t, [s, a] = T[ri(0, T.length - 1)](); out.push(withPts(`${s} => ${a} {${i % 2 === 0 ? 5 : 3}}`, `${pts[i]} điểm`)); });
+      c.tl.forEach((k, i) => { const T = TOAN[k].t, [s, a] = T[ri(0, T.length - 1)](); out.push(withPts(`${s} => ${a} {${[5, 3, 6, 4][i]}}`, `${pts[i]} điểm`)); });
       return out.join("\n");
     }
 
@@ -3015,7 +3018,7 @@ What would you like to be in the future? => I’d like to be a …
       const [pt, qs] = pk(TV_PASSAGES), pool = sh(skills.flatMap(k => TV_L[k])), pr = pk([...TV_PROMPT.canh, ...TV_PROMPT.nguoi]);
       const out = ["#I. ĐỌC HIỂU – Đọc đoạn văn rồi trả lời câu hỏi", ">" + pt, ...qs, "#II. LUYỆN TỪ VÀ CÂU"];
       for (let i = 0; i < 5; i++) out.push(pool[i % pool.length]);
-      out.push("#III. VIẾT", full ? `Viết bài văn: ${pr} => Chấm theo dàn ý: Mở bài – Thân bài – Kết bài. {14}` : `Viết mở bài và một đoạn thân bài cho đề: ${pr} => Gợi ý: mở bài giới thiệu người/cảnh; thân bài tả đặc điểm nổi bật bằng 4–5 câu có từ ngữ gợi tả. {8}`);
+      out.push("#III. VIẾT", full ? `Viết bài văn: ${pr} => Chấm theo dàn ý: Mở bài – Thân bài – Kết bài. {16}` : `Viết mở bài và một đoạn thân bài cho đề: ${pr} => Gợi ý: mở bài giới thiệu người/cảnh; thân bài tả đặc điểm nổi bật bằng 4–5 câu có từ ngữ gợi tả. {10}`);
       return out.join("\n");
     }
     const TV_EXAM = { ck1: { sk: ["lt", "dt", "tu", "bp"], pr: "canh" }, gk2: { sk: ["dt", "cg", "tu", "bp"], pr: "nguoi" }, ck2: { sk: ["cg", "bp", "dc", "dt"], pr: "nguoi" } };
@@ -3023,7 +3026,7 @@ What would you like to be in the future? => I’d like to be a …
       const c = TV_EXAM[term], [pt, qs] = TV_PASSAGES[(n - 1) % TV_PASSAGES.length];
       const out = ["#A. TIẾNG VIỆT (6,0 điểm)", "#1. Đọc hiểu văn bản (2,0 điểm) – Đọc đoạn văn sau và trả lời các câu hỏi:", ">" + pt, ...qs.map(q => withPts(q, "0,5 điểm")), "#2. Luyện từ và câu (4,0 điểm)"];
       c.sk.forEach(k => out.push(withPts(pk(TV_L[k]), "1 điểm")));
-      out.push("#B. TẬP LÀM VĂN (4,0 điểm)", `${TV_PROMPT[c.pr][(n - 1) % TV_PROMPT[c.pr].length]} => Chấm theo thang điểm bên dưới. {14}`, TV_RUBRIC);
+      out.push("#B. TẬP LÀM VĂN (4,0 điểm)", `${TV_PROMPT[c.pr][(n - 1) % TV_PROMPT[c.pr].length]} => Chấm theo thang điểm bên dưới. {17}`, TV_RUBRIC);
       return out.join("\n");
     }
 
@@ -3036,18 +3039,18 @@ What would you like to be in the future? => I’d like to be a …
       u19: ["Have you ___ been to Ha Long Bay? | A. ever | B. never | C. yet => A", "Where did you go last summer? – I ___ to Hue. | A. go | B. went | C. going => B", "It was a ___ place with many beautiful beaches. | A. wonderful | B. wonder | C. wonderfully => A", "We ___ many photos at the museum. | A. take | B. took | C. taking => B", "What was the weather like? – It was ___ and sunny. | A. hot | B. hat | C. hit => A", "I would like to ___ Sa Pa next winter. | A. visit | B. visits | C. visiting => A", "How did you get there? – We went ___ coach. | A. by | B. on | C. at => A", "Who did you go with? – I went ___ my family. | A. with | B. for | C. of => A"]
     };
     const EN_RO = {
-      u1: ["live / I / in / a / flat / . => I live in a flat. {1}", "would / like / I / to / be / a / teacher / . => I would like to be a teacher. {1}", "Nam / playing / likes / table tennis / . => Nam likes playing table tennis. {1}"],
-      u11: ["we / Tet / at / lucky money / give / . => We give lucky money at Tet. {1}", "my parents / dinner / have / together / . => My parents have dinner together. {1}"],
-      u13: ["should / you / see / a doctor / . => You should see a doctor. {1}", "matter / what’s / the / with / you / ? => What’s the matter with you? {1}"],
-      u15: ["went / we / to / Da Nang / last summer / . => We went to Da Nang last summer. {1}", "is / bigger / This house / than / that house / . => This house is bigger than that house. {1}"],
-      u19: ["visited / we / the museum / yesterday / . => We visited the museum yesterday. {1}", "like / would / I / to visit / Sa Pa / . => I would like to visit Sa Pa. {1}"]
+      u1: ["live / I / in / a / flat / . => I live in a flat. {2}", "would / like / I / to / be / a / teacher / . => I would like to be a teacher. {2}", "Nam / playing / likes / table tennis / . => Nam likes playing table tennis. {2}"],
+      u11: ["we / Tet / at / lucky money / give / . => We give lucky money at Tet. {2}", "my parents / dinner / have / together / . => My parents have dinner together. {2}"],
+      u13: ["should / you / see / a doctor / . => You should see a doctor. {2}", "matter / what’s / the / with / you / ? => What’s the matter with you? {2}"],
+      u15: ["went / we / to / Da Nang / last summer / . => We went to Da Nang last summer. {2}", "is / bigger / This house / than / that house / . => This house is bigger than that house. {2}"],
+      u19: ["visited / we / the museum / yesterday / . => We visited the museum yesterday. {2}", "like / would / I / to visit / Sa Pa / . => I would like to visit Sa Pa. {2}"]
     };
     const EN_WR = {
-      u1: ["Write 3 sentences about your free-time activities. => Gợi ý: I like … I play … at the weekend. {3}"],
-      u11: ["Write 3 sentences about what your family does at Tet. => Gợi ý: We clean the house. We make … We give lucky money … {3}"],
-      u13: ["Write 3 sentences to give advice to a friend who has a cold. => Gợi ý: You should … You shouldn’t … {3}"],
-      u15: ["Write 3 sentences about your last holiday. => Gợi ý: Last summer, I went to … I … It was … {3}"],
-      u19: ["Write 3 sentences about a place you would like to visit. => Gợi ý: I would like to visit … It is … I want to … {3}"]
+      u1: ["Write 3 sentences about your free-time activities. => Gợi ý: I like … I play … at the weekend. {5}"],
+      u11: ["Write 3 sentences about what your family does at Tet. => Gợi ý: We clean the house. We make … We give lucky money … {5}"],
+      u13: ["Write 3 sentences to give advice to a friend who has a cold. => Gợi ý: You should … You shouldn’t … {5}"],
+      u15: ["Write 3 sentences about your last holiday. => Gợi ý: Last summer, I went to … I … It was … {5}"],
+      u19: ["Write 3 sentences about a place you would like to visit. => Gợi ý: I would like to visit … It is … I want to … {5}"]
     };
     const EN_RD = [
       ["My name is Tom. I live in a flat in the city with my family. At Tet, we clean the house and give lucky money to children. I like Tet because I can visit my grandparents.", ["Where does Tom live? => He lives in a flat in the city. {1}", "What does his family do at Tet? => They clean the house and give lucky money to children. {1}", "Why does Tom like Tet? => Because he can visit his grandparents. {1}", "Does Tom live in the countryside? => No, he doesn’t. {1}"]],
